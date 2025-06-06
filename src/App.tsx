@@ -1,9 +1,12 @@
 
 import { StorySelection } from './components/StorySelection';
 import { mockData } from './mockData';
-import { useState, useEffect } from 'react';
+import { useState, useEffect, useContext } from 'react';
+import { context } from './provider/Provider';
 
 function App() {
+  const { getMetadata } = useContext(context);
+
   const [darkMode, setDarkMode] = useState(() => {
     // Check if user has a dark mode preference
     if (typeof window !== 'undefined') {
@@ -16,6 +19,18 @@ function App() {
     // Update the document class when dark mode changes
     document.documentElement.classList.toggle('dark', darkMode);
   }, [darkMode]);
+
+  useEffect(() => {
+    async function fetchData() {
+      const metadata = await getMetadata();
+      console.log("Metadata:", metadata);
+
+      // const chapter = await getChapter("wolf-mate", 1);
+      // console.log("Chapter:", chapter);
+    }
+
+    fetchData();
+  }, []);
 
   const handleCallToAction = () => {
     alert('Call to action clicked! In a real app, this would trigger the app install or continue reading.');

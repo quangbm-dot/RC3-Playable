@@ -63,6 +63,15 @@ function inlinePlugin(): Plugin {
 
 // https://vite.dev/config/
 export default defineConfig({
+  server: {
+    proxy: {
+      '/api': {
+        target: 'https://v4--redchaptersdb.netlify.app',
+        changeOrigin: true,
+        rewrite: path => path.replace(/^\/api/, ''),
+      },
+    },
+  },
   plugins: [
     react(),
     inlinePlugin()

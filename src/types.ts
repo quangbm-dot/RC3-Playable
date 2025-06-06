@@ -12,3 +12,10 @@ export interface AppData {
   titleText: string;
   stories: Story[];
 } 
+
+
+export interface StoryPath {
+  name: string;
+  image: string;
+  chapter1: string;
+} 
