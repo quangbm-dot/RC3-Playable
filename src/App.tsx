@@ -1,5 +1,6 @@
 
 import { StorySelection } from './components/StorySelection';
+import openLinkApp from './data/openLinkApp';
 import { MockData } from './mockData';
 import { useState, useEffect } from 'react';
 // import { context } from './provider/Provider';
@@ -33,7 +34,7 @@ function App() {
   // }, []);
 
   const handleCallToAction = () => {
-    alert('Call to action clicked! In a real app, this would trigger the app install or continue reading.');
+    openLinkApp();
   };
 
   return (

@@ -1,12 +1,12 @@
-import { useState, useContext } from 'react';
-import type { AppData, Story } from '../types';
-import { StoryCard } from './StoryCard';
-import { StoryView } from './StoryView';
-import { AnimatePresence, motion } from 'framer-motion';
-import clsx from 'clsx';
+import { useState, useContext } from "react";
+import type { AppData, Story } from "../types";
+import { StoryCard } from "./StoryCard";
+import { StoryView } from "./StoryView";
+import { AnimatePresence, motion } from "framer-motion";
+import clsx from "clsx";
 import styles from "./StorySelection.module.scss";
 import { context } from "../provider/Provider";
-import { CONFIGS } from '../data/configs';
+import { CONFIGS } from "../data/configs";
 
 interface StorySelectionProps {
   data: AppData;
@@ -15,12 +15,16 @@ interface StorySelectionProps {
   onDarkModeToggle: () => void;
 }
 
-export function StorySelection({ data, onCallToAction, darkMode, onDarkModeToggle }: StorySelectionProps) {
+export function StorySelection({
+  data,
+  onCallToAction,
+  darkMode,
+  onDarkModeToggle,
+}: StorySelectionProps) {
   const [selectedStory, setSelectedStory] = useState<Story | null>(null);
   const { webResponsiveStyle } = useContext(context);
 
   CONFIGS.Dev.isDebug && console.log(webResponsiveStyle);
-
 
   const handleStoryClick = (story: Story) => {
     setSelectedStory(story);
@@ -50,17 +54,28 @@ export function StorySelection({ data, onCallToAction, darkMode, onDarkModeToggl
             animate={{ opacity: 1 }}
             exit={{ opacity: 0 }}
             transition={{ duration: 0.3, ease: "easeInOut" }}
-            className={clsx(styles.wrapper, "min-h-screen h-screen w-screen bg-gray-100 dark:bg-gray-900")}
+            className={clsx(
+              styles.wrapper,
+              "min-h-screen h-screen w-screen bg-gray-100 dark:bg-gray-900"
+            )}
           >
-            <div className={clsx(styles.inner, "mx-auto h-full max-w-[820px] p-2 sm:p-4 flex flex-col justify-center items-center gap-6")}>
+            <div
+              className={clsx(
+                styles.inner,
+                "mx-auto h-full max-w-[820px] p-2 sm:p-4 flex flex-col justify-center items-center gap-6"
+              )}
+            >
               {/* Header */}
               <motion.div
-                className={clsx(styles.header, "flex flex-col sm:flex-row items-center justify-center gap-4 w-full")}
+                className={clsx(
+                  styles.header,
+                  "flex flex-col sm:flex-row items-center justify-center gap-4 w-full"
+                )}
                 initial={{ opacity: 0, y: 20 }}
                 animate={{ opacity: 1, y: 0 }}
                 transition={{ delay: 0.1 }}
               >
-                <div className='flex items-center gap-4'>
+                <div className="flex items-center gap-4">
                   <motion.img
                     src={data.appIcon}
                     alt={data.appName}
@@ -69,12 +84,17 @@ export function StorySelection({ data, onCallToAction, darkMode, onDarkModeToggl
                     transition={{ duration: 0.2 }}
                   />
                   <div>
-                    <h1 className="text-3xl sm:text-4xl font-bold text-gray-900 dark:text-white">{data.appName}</h1>
-                    <p className="text-gray-600 dark:text-gray-400 text-xl sm:text-2xl">{data.appSubtitle}</p>
+                    <h1 className="text-3xl sm:text-4xl font-bold text-gray-900 dark:text-white">
+                      {data.appName}
+                    </h1>
+                    <p className="text-gray-600 dark:text-gray-400 text-xl sm:text-2xl">
+                      {data.appSubtitle}
+                    </p>
                   </div>
                 </div>
 
-                {(webResponsiveStyle === "is-pc" || webResponsiveStyle === "is-tablet") && (
+                {(webResponsiveStyle === "is-pc" ||
+                  webResponsiveStyle === "is-tablet") && (
                   <div className={clsx(styles.header_btnCTA)}>
                     <motion.div
                       className="flex justify-center mt-auto"
@@ -84,9 +104,9 @@ export function StorySelection({ data, onCallToAction, darkMode, onDarkModeToggl
                     >
                       <motion.button
                         onClick={onCallToAction}
-                     className="ml-auto rounded-full bg-red-500 px-4 py-2 text-base font-semibold text-white shadow-lg transition-all animate-[scale_1s_ease-in-out_infinite]"
-  whileHover={{ scale: 1.05 }}
-  whileTap={{ scale: 0.95 }}
+                        className="ml-auto rounded-full bg-red-500 px-4 py-2 text-base font-semibold text-white shadow-lg transition-all animate-[scale_1s_ease-in-out_infinite]"
+                        whileHover={{ scale: 1.05 }}
+                        whileTap={{ scale: 0.95 }}
                       >
                         Install Now
                       </motion.button>
@@ -107,7 +127,10 @@ export function StorySelection({ data, onCallToAction, darkMode, onDarkModeToggl
 
               {/* Stories Grid */}
               <motion.div
-                className={clsx(styles.storyContainer, "story-grid mb-2 px-2 grid grid-cols-1 sm:grid-cols-2 gap-2 max-w-[700px] mx-auto")}
+                className={clsx(
+                  styles.storyContainer,
+                  "story-grid mb-2 px-2 grid grid-cols-1 sm:grid-cols-2 gap-2 max-w-[700px] mx-auto"
+                )}
                 initial={{ opacity: 0 }}
                 animate={{ opacity: 1 }}
                 transition={{ delay: 0.2 }}
