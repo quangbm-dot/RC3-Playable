@@ -1,6 +1,6 @@
 export class CONFIGS {
     static Dev = {
-        isDebug: true,
+        isDebug: false,
     }
 
     static Story = {
