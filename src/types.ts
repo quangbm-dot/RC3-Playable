@@ -13,7 +13,6 @@ export interface AppData {
   stories: Story[];
 } 
 
-
 export interface StoryPath {
   name: string;
   image: string;

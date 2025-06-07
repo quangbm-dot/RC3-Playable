@@ -1,11 +1,11 @@
 
 import { StorySelection } from './components/StorySelection';
-import { mockData } from './mockData';
-import { useState, useEffect, useContext } from 'react';
-import { context } from './provider/Provider';
+import { MockData } from './mockData';
+import { useState, useEffect } from 'react';
+// import { context } from './provider/Provider';
 
 function App() {
-  const { getMetadata } = useContext(context);
+  // const { getMetadata } = useContext(context);
 
   const [darkMode, setDarkMode] = useState(() => {
     // Check if user has a dark mode preference
@@ -20,17 +20,17 @@ function App() {
     document.documentElement.classList.toggle('dark', darkMode);
   }, [darkMode]);
 
-  useEffect(() => {
-    async function fetchData() {
-      const metadata = await getMetadata();
-      console.log("Metadata:", metadata);
+  // useEffect(() => {
+  //   async function fetchData() {
+  //     const metadata = await getMetadata();
+  //     console.log("Metadata:", metadata);
 
-      // const chapter = await getChapter("wolf-mate", 1);
-      // console.log("Chapter:", chapter);
-    }
+  //     // const chapter = await getChapter("wolf-mate", 1);
+  //     // console.log("Chapter:", chapter);
+  //   }
 
-    fetchData();
-  }, []);
+  //   fetchData();
+  // }, []);
 
   const handleCallToAction = () => {
     alert('Call to action clicked! In a real app, this would trigger the app install or continue reading.');
@@ -39,7 +39,7 @@ function App() {
   return (
     // <div></div>
     <StorySelection
-      data={mockData}
+      data={MockData}
       onCallToAction={handleCallToAction}
       darkMode={darkMode}
       onDarkModeToggle={() => setDarkMode(!darkMode)}

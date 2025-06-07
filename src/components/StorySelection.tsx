@@ -6,6 +6,7 @@ import { AnimatePresence, motion } from 'framer-motion';
 import clsx from 'clsx';
 import styles from "./StorySelection.module.scss";
 import { context } from "../provider/Provider";
+import { CONFIGS } from '../data/configs';
 
 interface StorySelectionProps {
   data: AppData;
@@ -18,7 +19,7 @@ export function StorySelection({ data, onCallToAction, darkMode, onDarkModeToggl
   const [selectedStory, setSelectedStory] = useState<Story | null>(null);
   const { webResponsiveStyle } = useContext(context);
 
-  console.log(webResponsiveStyle);
+  CONFIGS.Dev.isDebug && console.log(webResponsiveStyle);
 
 
   const handleStoryClick = (story: Story) => {
