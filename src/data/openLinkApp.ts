@@ -1,6 +1,6 @@
 const storeUrl = {
-    Android: "",
-    IOS: ""
+    Android: "https://play.google.com/store/apps/details?id=com.red.chapters",
+    IOS: "https://apps.apple.com/us/app/redchapters/id6741507676"
 }
 
 export default function openLinkApp() {
