@@ -3,22 +3,29 @@ export class CONFIGS {
         isDebug: false,
     }
 
-    
+
     /**
+     * @param isUseBgGradient có dùng bg gradient ko (từ trên xuống dưới có 1 lớp mờ trắng)
+     * @param isUseDarkMode dùng dark mode ko?
      * @param isHasNav có muốn hiện Nav (thanh điều hướng không?)
      * @param refUrl chỉ để check giao diện sẽ ntn, dont touch!
      * @param isUse là có dùng layout này ko?
      * @returns dùng layout nào thì set thành layout đó
      */
     static Layout = {
-        isHasNav: false,
+        Options: {
+            isUseBgGradient: false,
+            isUseDarkMode: false,
+            isHasNav: false,
+        },
+
         fullCorverBook: {
             refUrl: "https://docs.google.com/presentation/d/1KEYMxnmJQllIuC7738B4Xu45T9J64Psk3fSDnV2fbYk/edit?slide=id.g36be8455fe1_0_16#slide=id.g36be8455fe1_0_16",
-            isUse: false,
+            isUse: true,
         },
         halfCoverBook: {
             refUrl: "https://docs.google.com/presentation/d/1KEYMxnmJQllIuC7738B4Xu45T9J64Psk3fSDnV2fbYk/edit?slide=id.g36be8455fe1_0_1#slide=id.g36be8455fe1_0_1",
-            isUse: true,
+            isUse: false,
         }
     }
 

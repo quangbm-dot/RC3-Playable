@@ -1,0 +1,16 @@
+.CTA_Button {
+    background-color: #fff;
+    padding: 12px;
+  animation: scaleBounce 1.5s ease-in-out infinite;
+  display: inline-block; /* đảm bảo transform hoạt động đúng */
+  transform-origin: center;
+}
+
+@keyframes scaleBounce {
+  0%, 100% {
+    transform: scale(1);
+  }
+  50% {
+    transform: scale(1.05); /* nhẹ, có thể chỉnh thành 1.01 hoặc 1.05 */
+  }
+}

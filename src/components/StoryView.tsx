@@ -1,9 +1,16 @@
-import type { AppData, Story } from '../types';
-import { motion, useTransform, useScroll, useSpring, useMotionValueEvent } from 'framer-motion';
-import '../styles/animations.css';
-import { CONFIGS } from '../data/configs';
-import { useState } from 'react';
-
+import type { AppData, Story } from "../types";
+import {
+  motion,
+  useTransform,
+  useScroll,
+  useSpring,
+  useMotionValueEvent,
+} from "framer-motion";
+import "../styles/animations.css";
+import { CONFIGS } from "../data/configs";
+import { useState } from "react";
+import clsx from "clsx";
+import styles from "./StoryView.module.scss";
 
 interface StoryViewProps {
   data: AppData;
@@ -12,11 +19,16 @@ interface StoryViewProps {
   onCallToAction: () => void;
 }
 
-export function StoryView({ data, story, onBack, onCallToAction }: StoryViewProps) {
+export function StoryView({
+  data,
+  story,
+  onBack,
+  onCallToAction,
+}: StoryViewProps) {
   const [headerImage, setHeaderImage] = useState(story.image);
   const { scrollY } = useScroll();
 
-  useMotionValueEvent(scrollY, 'change', (latest) => {
+  useMotionValueEvent(scrollY, "change", (latest) => {
     if (latest >= 400) {
       setHeaderImage(story.titleImage);
     } else {
@@ -25,7 +37,7 @@ export function StoryView({ data, story, onBack, onCallToAction }: StoryViewProp
   });
 
   // height: 50vh -> 10vh khi scroll từ 0 -> 400px
-  const rawHeight = useTransform(scrollY, [0, 400], ['50vh', '10vh']);
+  const rawHeight = useTransform(scrollY, [0, 400], ["50vh", "10vh"]);
   const smoothHeight = useSpring(rawHeight, { damping: 20, stiffness: 100 });
   const scale = useSpring(useTransform(scrollY, [0, 200], [1, 1]), {
     damping: 20,
@@ -37,18 +49,17 @@ export function StoryView({ data, story, onBack, onCallToAction }: StoryViewProp
 
   return (
     <motion.div
-      className="min-h-screen w-screen bg-white dark:bg-gray-900 pt-[50vh]"
+      className={"min-h-screen w-screen bg-white dark:bg-gray-900 pt-[50vh]"}
       initial={{ opacity: 0 }}
       animate={{ opacity: 1 }}
       exit={{ opacity: 0 }}
       transition={{ duration: 0.3, ease: "easeInOut" }}
     >
-
       {
         //#region Nav
       }
       {/* App Info Header */}
-      {CONFIGS.Layout.isHasNav && (
+      {CONFIGS.Layout.Options.isHasNav && (
         <motion.div
           className={"bg-white dark:bg-gray-900 sticky top-0 z-20 shadow-sm"}
           initial={{ y: -20, opacity: 0 }}
@@ -77,8 +88,12 @@ export function StoryView({ data, story, onBack, onCallToAction }: StoryViewProp
                 transition={{ duration: 0.2 }}
               />
               <div>
-                <h1 className="text-xl sm:text-2xl font-bold text-gray-900 dark:text-white">{data.appName}</h1>
-                <p className="text-gray-600 dark:text-gray-400 text-sm sm:text-base">{data.appSubtitle}</p>
+                <h1 className="text-xl sm:text-2xl font-bold text-gray-900 dark:text-white">
+                  {data.appName}
+                </h1>
+                <p className="text-gray-600 dark:text-gray-400 text-sm sm:text-base">
+                  {data.appSubtitle}
+                </p>
               </div>
             </div>
 
@@ -110,41 +125,60 @@ export function StoryView({ data, story, onBack, onCallToAction }: StoryViewProp
         </motion.div>
       )}
 
-      <div className="fixed h-[20vh] bottom-0 left-0 right-0 z-9 inset-x-0 bg-gradient-to-t from-white dark:from-gray-900 to-transparent" />
+      {CONFIGS.Layout.Options.isUseBgGradient ? (
+        <div className="fixed h-[20vh] bottom-0 left-0 right-0 z-9 inset-x-0 bg-gradient-to-t from-white dark:from-gray-900 to-transparent" />
+      ) : (
+        <div className="fixed h-[20vh] bottom-0 left-0 right-0 z-9 inset-x-0" />
+      )}
+
       {
         //#endregion
       }
-
 
       {
         //#region Story Image Banner
       }
-      {/* Story Header Image */}
-      <motion.div
-        className="fixed top-0 left-0 right-0 z-10 overflow-hidden"
-        style={{ height: smoothHeight }}
-      >
-        <motion.img
-          src={headerImage}
-          alt={story.name}
-          className="h-full w-full object-cover"
-          style={{ scale }}
-        />
-
-        <div className="absolute inset-0 bg-gradient-to-t from-black/80 via-black/20 to-black/30" />
-
-        <motion.h1
-          className="absolute bottom-0 left-0 right-0 text-3xl sm:text-5xl font-semibold text-center my-3 px-4 text-white"
-          style={{ opacity: titleOpacity, y: titleY }}
+      {/* Fixed background nếu fullCoverBook */}
+      {CONFIGS.Layout.fullCorverBook.isUse && (
+        <motion.div
+          className={clsx(styles.fullCoverBook, "fixed inset-0 w-full h-[100vh]")}
         >
-          {story.name}
-        </motion.h1>
-      </motion.div>
+          {/* <motion.img
+            src={story.image}
+            alt={story.name}
+            className="w-full h-full object-cover"
+          /> */}
+          {/* <div className="absolute inset-0 bg-black/30" /> */}
+        </motion.div>
+      )}
+
+      {/* Story Header Image */}
+      {CONFIGS.Layout.halfCoverBook.isUse && (
+        <motion.div
+          className="fixed top-0 left-0 right-0 z-10 overflow-hidden"
+          style={{ height: smoothHeight }}
+        >
+          <motion.img
+            src={headerImage}
+            alt={story.name}
+            className="h-full w-full object-cover"
+            style={{ scale }}
+          />
+
+          <div className="absolute inset-0 bg-gradient-to-t from-black/80 via-black/20 to-black/30" />
+
+          <motion.h1
+            className="absolute bottom-0 left-0 right-0 text-3xl sm:text-5xl font-semibold text-center my-3 px-4 text-white"
+            style={{ opacity: titleOpacity, y: titleY }}
+          >
+            {story.name}
+          </motion.h1>
+        </motion.div>
+      )}
 
       {
         //#endregion
       }
-
 
       {
         //#region Chapter Content
@@ -158,7 +192,9 @@ export function StoryView({ data, story, onBack, onCallToAction }: StoryViewProp
       >
         {CONFIGS.Story.isShowChapterText && (
           <motion.h2
-            className={`mb-6 text-3xl font-bold text-gray-900 dark:text-white ${CONFIGS.Story.isChapterHasUnderLine && "underline"}`}
+            className={`mb-6 text-3xl font-bold text-gray-900 dark:text-white ${
+              CONFIGS.Story.isChapterHasUnderLine && "underline"
+            }`}
             initial={{ opacity: 0, x: -20 }}
             animate={{ opacity: 1, x: 0 }}
             transition={{ duration: 0.3, delay: 0.3 }}
@@ -168,12 +204,12 @@ export function StoryView({ data, story, onBack, onCallToAction }: StoryViewProp
         )}
 
         <div className="space-y-4 text-lg sm:text-xl leading-normal text-gray-800 dark:text-gray-200 text-justify">
-          {story.chapter1.split('\n').map((paragraph, index) => (
+          {story.chapter1.split("\n").map((paragraph, index) => (
             <motion.p
               key={index}
               initial={{ opacity: 0, y: 10 }}
               animate={{ opacity: 1, y: 0 }}
-              transition={{ duration: 0.3, delay: 0.3 + (index * 0.05) }}
+              transition={{ duration: 0.3, delay: 0.3 + index * 0.05 }}
             >
               {paragraph}
             </motion.p>
@@ -189,23 +225,26 @@ export function StoryView({ data, story, onBack, onCallToAction }: StoryViewProp
       }
       {/* CTA Button */}
       <motion.div
-        className="fixed bottom-3 left-0 right-0 z-10 text-center"
+        className={clsx(
+          styles.CTA_Button,
+          "fixed bottom-0 left-0 right-0 z-10 text-center"
+        )}
         initial={{ y: 50, opacity: 0 }}
         animate={{ y: 0, opacity: 1 }}
-        transition={{ duration: 0.3, delay: 0.2 }}
+        transition={{ duration: 0.1, delay: 0.2 }}
       >
-        <motion.button
+        <motion.div
           onClick={onCallToAction}
-          className="rounded-full bg-red-500 px-8 sm:px-12 py-2 sm:py-4 text-3xl sm:text-4xl font-semibold text-white shadow-lg transition-all animate-[scale_1s_ease-in-out_infinite]"
+          className=" px-8 sm:px-12 py-2 sm:py-4 text-xl sm:text-4xl font-semibold text-black bg-yellow-300 rounded-xl mx-6"
           whileHover={{ scale: 1.05 }}
           whileTap={{ scale: 0.95 }}
         >
-          Keep Reading
-        </motion.button>
+          Continue Reading
+        </motion.div>
       </motion.div>
       {
         //#endregion
       }
     </motion.div>
   );
-} 
+}

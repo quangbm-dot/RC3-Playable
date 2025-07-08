@@ -1,10 +1,12 @@
 import { createContext, useContext, useState, useEffect } from 'react';
 import type { ReactNode } from "react";
+import { CONFIGS } from '../data/configs';
 
 interface DarkModeContextType {
   darkMode: boolean;
   toggleDarkMode: () => void;
   setDarkMode: (value: boolean) => void;
+  setDarkModeFromConfig: () => void;
 }
 
 const DarkModeContext = createContext<DarkModeContextType | undefined>(undefined);
@@ -12,7 +14,8 @@ const DarkModeContext = createContext<DarkModeContextType | undefined>(undefined
 export function DarkModeProvider({ children }: { children: ReactNode }) {
   const [darkMode, setDarkMode] = useState(() => {
     if (typeof window !== 'undefined') {
-      return window.matchMedia('(prefers-color-scheme: dark)').matches;
+      // Ưu tiên dùng config nếu có
+      return CONFIGS.Layout.Options.isUseDarkMode ?? window.matchMedia('(prefers-color-scheme: dark)').matches;
     }
     return false;
   });
@@ -23,8 +26,14 @@ export function DarkModeProvider({ children }: { children: ReactNode }) {
 
   const toggleDarkMode = () => setDarkMode((prev) => !prev);
 
+  const setDarkModeFromConfig = () => {
+    setDarkMode(CONFIGS.Layout.Options.isUseDarkMode);
+  };
+
   return (
-    <DarkModeContext.Provider value={{ darkMode, toggleDarkMode, setDarkMode }}>
+    <DarkModeContext.Provider
+      value={{ darkMode, toggleDarkMode, setDarkMode, setDarkModeFromConfig }}
+    >
       {children}
     </DarkModeContext.Provider>
   );
