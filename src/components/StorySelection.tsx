@@ -11,17 +11,17 @@ import { CONFIGS } from "../data/configs";
 interface StorySelectionProps {
   data: AppData;
   onCallToAction: () => void;
-  darkMode: boolean;
-  onDarkModeToggle: () => void;
+  // darkMode: boolean;
+  // onDarkModeToggle: () => void;
 }
 
 export function StorySelection({
   data,
   onCallToAction,
-  darkMode,
-  onDarkModeToggle,
+  // darkMode,
+  // onDarkModeToggle,
 }: StorySelectionProps) {
-  const [selectedStory, setSelectedStory] = useState<Story | null>(null);
+  const [selectedStory, setSelectedStory] = useState<Story | null>(data.stories[0]);
   const { webResponsiveStyle } = useContext(context);
 
   CONFIGS.Dev.isDebug && console.log(webResponsiveStyle);
@@ -44,8 +44,8 @@ export function StorySelection({
             story={selectedStory}
             onBack={handleBack}
             onCallToAction={onCallToAction}
-            darkMode={darkMode}
-            onDarkModeToggle={onDarkModeToggle}
+            // darkMode={darkMode}
+            // onDarkModeToggle={onDarkModeToggle}
           />
         ) : (
           <motion.div
@@ -124,7 +124,7 @@ export function StorySelection({
                   //#region Dark Mode Toggle
                 }
                 {/* Dark Mode Toggle */}
-                <motion.button
+                {/* <motion.button
                   onClick={onDarkModeToggle}
                   className={clsx(styles.darkModeBtn, "rounded-full bg-gray-200 dark:bg-gray-700 p-2 text-gray-600 dark:text-gray-300 mr-5")}
                   whileHover={{ scale: 1.05 }}
@@ -139,7 +139,7 @@ export function StorySelection({
                       <path strokeLinecap="round" strokeLinejoin="round" strokeWidth={2} d="M20.354 15.354A9 9 0 018.646 3.646 9.003 9.003 0 0012 21a9.003 9.003 0 008.354-5.646z" />
                     </svg>
                   )}
-                </motion.button>
+                </motion.button> */}
                 {
                   //#endregion
                 }

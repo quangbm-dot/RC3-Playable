@@ -8,11 +8,13 @@ import fracturedFoundationsImg from "../assets/Cover_RC1/Creative_VuNQ/fractured
 import whispersOfTheVeilImg from "../assets/Cover_RC1/Creative_VuNQ/whispers-of-the-veil.jpg";
 import moonboundImg from "../assets/Cover_RC1/Creative_VuNQ/Moonbound.jpg";
 import alphasRejectedObsessionImg from "../assets/Cover_RC1/Creative_VuNQ/alphas-rejected-obsession.jpg";
+import bloodAndBruisesTitleImg from "../assets/Cover_RC1/TitleImage/blood-and-bruises-title.png";
 import type { StoryPath } from "../types";
 
 export const bloodAndBruises: StoryPath = {
     name: "Blood And Bruises",
     image: bloodAndBruisesImg,
+    titleImage: bloodAndBruisesTitleImg,
     chapter1: `“Congratulations, Elena. I hope you and Damien are very happy together,” Mom says, her voice trembling slightly, a mixture of joy and sorrow woven into her words. She pulls me into a tight embrace, her fragile frame trembling against mine.
 
 “Thanks, Mom,” I whisper, my voice barely audible over the lump in my throat. I hold her gently, afraid that if I squeeze too hard, she might shatter. She’s always been stubborn, refusing to let anyone see her weakness, even now, when her body battles an invisible enemy.

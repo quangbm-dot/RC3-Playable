@@ -1,6 +1,6 @@
 import { alphasRejectedObsession, bloodAndBruises, boundToTheAlphaTwins, fracturedFoundations, invisibleBloodlines, moonbound, theBrandedQueen, theGildedCage, whispersOfTheVeil, wolflessMate } from './data';
 import type { AppData } from '../types';
-import Icon from "../assets/Icon/icon.png"
+import Icon from "../assets/Icon/icon.png";
 
 export const Data_Ver7_01: AppData = {
     appIcon: Icon,
@@ -13,6 +13,7 @@ export const Data_Ver7_01: AppData = {
             name: '',
             image: bloodAndBruises.image,
             chapter1: bloodAndBruises.chapter1,
+            titleImage: bloodAndBruises.titleImage,
         },
         {
             id: '2',

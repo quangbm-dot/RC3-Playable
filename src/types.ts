@@ -3,6 +3,7 @@ export interface Story {
   name: string;
   image: string;
   chapter1: string;
+    titleImage: string;
 }
 
 export interface AppData {
@@ -17,4 +18,5 @@ export interface StoryPath {
   name: string;
   image: string;
   chapter1: string;
+  titleImage: string;
 } 

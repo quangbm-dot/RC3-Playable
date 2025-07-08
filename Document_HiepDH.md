@@ -1,3 +1,8 @@
+## Tailwind CDN
+- vào đây check class của tailwind
+- `https://cdn.jsdelivr.net/npm/@tailwindcss/browser@4`
+
+
 ## Update 08/06/2025
 - Đã fix luôn lỗi `HTML requirements` của MTG Tool Test.
 - Không cần làm bước 4, 5 nữa

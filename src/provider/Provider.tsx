@@ -25,6 +25,7 @@ const Provider: React.FC<ProviderProps> = ({ children }) => {
   const [webResponsiveStyle, setWebResponsiveStyle] = useState(
     defaultValue.webResponsiveStyle
   );
+  
   // const baseUrl = import.meta.env.DEV
   //   ? "/api"
   //   : "https://v4--redchaptersdb.netlify.app";
@@ -40,24 +41,6 @@ const Provider: React.FC<ProviderProps> = ({ children }) => {
     }
   };
 
-  // Fetch API functions
-  // const getMetadata = async () => {
-  //   const res = await fetch(`${baseUrl}/metadata.json`);
-  //   if (!res.ok) throw new Error("Failed to fetch metadata");
-  //   return await res.json();
-  // };
-
-  // const getTags = async () => {
-  //   const res = await fetch(`${baseUrl}/tags.json`);
-  //   if (!res.ok) throw new Error("Failed to fetch tags");
-  //   return await res.json();
-  // };
-
-  // const getChapter = async (slug: string, order: number) => {
-  //   const res = await fetch(`${baseUrl}/novel/${slug}/${order}.txt`);
-  //   if (!res.ok) throw new Error("Failed to fetch chapter");
-  //   return await res.text();
-  // };
 
   useEffect(() => {
     handleResize();
