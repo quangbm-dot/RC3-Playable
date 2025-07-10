@@ -1,16 +1,80 @@
+.fullCoverBook {
+  position: fixed;
+  inset: 0;
+  width: 100%;
+  min-height: 100vh;
+
+  background-position: center;
+  background-repeat: no-repeat;
+  background-size: cover;
+  background-attachment: fixed; /* sẽ bị ignore trên iOS nhưng không lỗi */
+  z-index: 0;
+  overflow: hidden;
+
+  /* Fallback cho iOS Safari */
+  -webkit-background-attachment: scroll;
+  background-attachment: scroll;
+
+  /* Tối ưu hiệu năng nếu có scroll hoặc animation */
+  will-change: transform;
+}
+
+/* Overlay đen mờ phủ toàn bộ nền */
+.fullCoverBook .overlay {
+  position: absolute;
+  inset: 0;
+  background-color: rgba(0, 0, 0, 0.65);
+  pointer-events: none;
+}
+
+
+.bannerMode {
+  position: fixed;
+  bottom: 60px;
+  left: 0;
+  width: 100vw;
+  aspect-ratio: 16 / 6; /* <-- điều chỉnh để vừa đủ hiển thị text */
+  background-position: center;
+  background-size: cover;
+  background-repeat: no-repeat;
+  z-index: 1;
+  overflow: hidden;
+
+  @media (orientation: landscape) {
+    aspect-ratio: 16 / 4; /* hoặc 3 / 1 nếu cần ảnh mỏng hơn */
+    bottom: 108px;
+  }
+}
+
+
+
+.bannerMode .overlay {
+  position: absolute;
+  width: 100%;
+  height: 100%;
+  top: 0; left: 0; right: 0; bottom: 0;
+  background-color: rgba(0, 0, 0, 0.68);
+  pointer-events: none;
+}
+
+
 .CTA_Button {
-    background-color: #fff;
-    padding: 12px;
+  // background-color: rgba(0, 0, 0, 1);
+  padding: 12px;
   animation: scaleBounce 1.5s ease-in-out infinite;
-  display: inline-block; /* đảm bảo transform hoạt động đúng */
+  display: inline-block;
   transform-origin: center;
 }
 
+
 @keyframes scaleBounce {
-  0%, 100% {
+  0%,
+  100% {
     transform: scale(1);
   }
   50% {
-    transform: scale(1.05); /* nhẹ, có thể chỉnh thành 1.01 hoặc 1.05 */
+    transform: scale(1.05);
+    /* nhẹ, có thể chỉnh thành 1.01 hoặc 1.05 */
   }
 }
+

@@ -12,6 +12,12 @@ import { useState } from "react";
 import clsx from "clsx";
 import styles from "./StoryView.module.scss";
 
+import transcript from "../assets/Stories/test.clean.json";
+import wordTranscript from "../assets/Stories/word_level_transcript.json";
+import audioFile from "../assets/Stories/Test/test.mp3";
+import TranscriptPlayer from "./TranscriptPlayer";
+import { WordHighlightPlayer } from "./WordHighlightPlayer";
+
 interface StoryViewProps {
   data: AppData;
   story: Story;
@@ -49,7 +55,7 @@ export function StoryView({
 
   return (
     <motion.div
-      className={"min-h-screen w-screen bg-white dark:bg-gray-900 pt-[50vh]"}
+      className={`min-h-screen w-screen bg-white dark:bg-gray-900 ${CONFIGS.Layout.fullCorverBook.isUse ? "pt-[30vh]" : "pt-[50vh]"}`}
       initial={{ opacity: 0 }}
       animate={{ opacity: 1 }}
       exit={{ opacity: 0 }}
@@ -139,16 +145,21 @@ export function StoryView({
         //#region Story Image Banner
       }
       {/* Fixed background nếu fullCoverBook */}
+      {CONFIGS.Layout.Options.isUseBannerMode && (
+        <div className={clsx(styles.bannerMode)} style={{ backgroundImage: `url(${story.titleImage})` }}>
+          <div className={clsx(styles.overlay)}></div>
+        </div>
+      )}
+
       {CONFIGS.Layout.fullCorverBook.isUse && (
         <motion.div
-          className={clsx(styles.fullCoverBook, "fixed inset-0 w-full h-[100vh]")}
+          className={clsx(styles.fullCoverBook)}
+          style={{
+            backgroundImage: `url(${story.image})`,
+          }}
         >
-          {/* <motion.img
-            src={story.image}
-            alt={story.name}
-            className="w-full h-full object-cover"
-          /> */}
-          {/* <div className="absolute inset-0 bg-black/30" /> */}
+          {/* Overlay màu đen mờ */}
+          <div className={clsx(styles.overlay)} />
         </motion.div>
       )}
 
@@ -175,7 +186,6 @@ export function StoryView({
           </motion.h1>
         </motion.div>
       )}
-
       {
         //#endregion
       }
@@ -185,16 +195,16 @@ export function StoryView({
       }
       {/* Chapter Content */}
       <motion.div
-        className="mx-auto max-w-3xl px-6 pb-48 pt-10"
+        className={`mx-auto max-w-3xl px-6 pb-40 z-10 pt-10 ${CONFIGS.Layout.fullCorverBook.isUse ? "relative text-white" : ""
+          }`}
         initial={{ opacity: 0 }}
         animate={{ opacity: 1 }}
         transition={{ duration: 0.3, delay: 0.2 }}
       >
         {CONFIGS.Story.isShowChapterText && (
           <motion.h2
-            className={`mb-6 text-3xl font-bold text-gray-900 dark:text-white ${
-              CONFIGS.Story.isChapterHasUnderLine && "underline"
-            }`}
+            className={`mb-6 text-3xl font-bold ${CONFIGS.Layout.fullCorverBook.isUse ? "text-white" : "text-gray-900"
+              } dark:text-white ${CONFIGS.Story.isChapterHasUnderLine ? "underline" : ""}`}
             initial={{ opacity: 0, x: -20 }}
             animate={{ opacity: 1, x: 0 }}
             transition={{ duration: 0.3, delay: 0.3 }}
@@ -203,19 +213,32 @@ export function StoryView({
           </motion.h2>
         )}
 
-        <div className="space-y-4 text-lg sm:text-xl leading-normal text-gray-800 dark:text-gray-200 text-justify">
-          {story.chapter1.split("\n").map((paragraph, index) => (
-            <motion.p
-              key={index}
-              initial={{ opacity: 0, y: 10 }}
-              animate={{ opacity: 1, y: 0 }}
-              transition={{ duration: 0.3, delay: 0.3 + index * 0.05 }}
-            >
-              {paragraph}
-            </motion.p>
-          ))}
+        <div
+          className={`space-y-4 text-lg sm:text-xl leading-normal ${CONFIGS.Layout.fullCorverBook.isUse ? "text-white" : "text-gray-800"
+            } dark:text-gray-200 text-justify`}
+        >
+          {CONFIGS.Layout.audioTransition.isParagraphHightlight && (
+            <WordHighlightPlayer transcript={wordTranscript} audioSrc={audioFile} />
+          )}
+
+          {CONFIGS.Layout.audioTransition.isWordHightlight && (
+            <TranscriptPlayer transcript={transcript} audioSrc={audioFile} />
+          )}
+
+          {!CONFIGS.Layout.audioTransition.isUse &&
+            story.chapter1.split("\n").map((paragraph, index) => (
+              <motion.p
+                key={index}
+                initial={{ opacity: 0, y: 10 }}
+                animate={{ opacity: 1, y: 0 }}
+                transition={{ duration: 0.3, delay: 0.3 + index * 0.05 }}
+              >
+                {paragraph}
+              </motion.p>
+            ))}
         </div>
       </motion.div>
+
       {
         //#endregion
       }
@@ -229,6 +252,10 @@ export function StoryView({
           styles.CTA_Button,
           "fixed bottom-0 left-0 right-0 z-10 text-center"
         )}
+        style={CONFIGS.Layout.Options.isUseBannerMode
+          ? { backgroundColor: "rgba(0,0,0,1)" }
+          : undefined
+        }
         initial={{ y: 50, opacity: 0 }}
         animate={{ y: 0, opacity: 1 }}
         transition={{ duration: 0.1, delay: 0.2 }}

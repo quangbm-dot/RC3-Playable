@@ -10,6 +10,7 @@ export class CONFIGS {
      * @param isHasNav có muốn hiện Nav (thanh điều hướng không?)
      * @param refUrl chỉ để check giao diện sẽ ntn, dont touch!
      * @param isUse là có dùng layout này ko?
+     * @param isUseAudioTransition là có dùng highlight Text ko?
      * @returns dùng layout nào thì set thành layout đó
      */
     static Layout = {
@@ -17,15 +18,29 @@ export class CONFIGS {
             isUseBgGradient: false,
             isUseDarkMode: false,
             isHasNav: false,
+            isUseBannerMode: false,
         },
 
         fullCorverBook: {
             refUrl: "https://docs.google.com/presentation/d/1KEYMxnmJQllIuC7738B4Xu45T9J64Psk3fSDnV2fbYk/edit?slide=id.g36be8455fe1_0_16#slide=id.g36be8455fe1_0_16",
             isUse: true,
+            isUseAudioTransition: true,
         },
         halfCoverBook: {
             refUrl: "https://docs.google.com/presentation/d/1KEYMxnmJQllIuC7738B4Xu45T9J64Psk3fSDnV2fbYk/edit?slide=id.g36be8455fe1_0_1#slide=id.g36be8455fe1_0_1",
             isUse: false,
+            isUseAudioTransition: false,
+        },
+        audioTransition: {
+            refUrl: "https://heavy-byte-03094827.figma.site/",
+            isUse: false,
+            isWordHightlight: false,
+            isParagraphHightlight: false, 
+            versions: [
+                {isUse: false},
+                {isUse: false},
+                {isUse: false},
+            ]
         }
     }
 

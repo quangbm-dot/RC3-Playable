@@ -8,7 +8,7 @@ import fracturedFoundationsImg from "../assets/Cover_RC1/Creative_VuNQ/fractured
 import whispersOfTheVeilImg from "../assets/Cover_RC1/Creative_VuNQ/whispers-of-the-veil.jpg";
 import moonboundImg from "../assets/Cover_RC1/Creative_VuNQ/Moonbound.jpg";
 import alphasRejectedObsessionImg from "../assets/Cover_RC1/Creative_VuNQ/alphas-rejected-obsession.jpg";
-import bloodAndBruisesTitleImg from "../assets/Cover_RC1/TitleImage/blood-and-bruises-title.png";
+import bloodAndBruisesTitleImg from "../assets/Cover_RC1/TitleImage/bannerTest.png";
 import type { StoryPath } from "../types";
 
 export const bloodAndBruises: StoryPath = {
@@ -114,6 +114,7 @@ Oh, great. Here are all three dumbasses.`
 export const fracturedFoundations: StoryPath = {
     name: `Fractured Foundations`,
     image: fracturedFoundationsImg,
+    titleImage: bloodAndBruisesTitleImg,
     chapter1: `
         "When life offers a second chance, do you seize it with both hands or let it dissolve like mist in the morning sun? The question lingered in my mind, unspoken yet ever-present, as I moved through the sterile corridors of the hospital, the hum of fluorescent lights casting a clinical glow over everything.
 
@@ -180,6 +181,7 @@ The door creaked open, and I looked up, my breath catching in my throat. There h
 export const boundToTheAlphaTwins: StoryPath  = {
     name: "Bound To The Alpha Twins",
     image: boundToTheAlphaTwinsImg,
+    titleImage: bloodAndBruisesTitleImg,
     chapter1: `
     "Sold to the Alpha Twins
 
@@ -256,6 +258,7 @@ Before I could recover, his boot connected with my stomach, stealing the breath 
 export const wolflessMate: StoryPath = {
     name: `Wolfless Mate`,
     image: wolflessMateImg,
+    titleImage: bloodAndBruisesTitleImg,
     chapter1: `
     "Aria's POV
 
@@ -358,6 +361,7 @@ What happened at the pack dance would haunt me for the rest of my life."
 export const whispersOfTheVeil: StoryPath = {
     name: `Whispers Of TheVeil`,
     image: whispersOfTheVeilImg,
+    titleImage: bloodAndBruisesTitleImg,
     chapter1: `
     "The night had been restless, a ceaseless battle with my own thoughts. The clock on my nightstand glared at me with its crimson digits—4 a.m. It was time to rise, though sleep had barely graced me. I slipped into my leggings, sports bra, and a loose tank top, laced up my running shoes, and stepped out into the predawn stillness.
 
@@ -432,6 +436,7 @@ He whispered something, his voice barely audible. I leaned closer, my heart poun
 export const theBrandedQueen: StoryPath = {
     name: `The Branded Queen`,
     image: theBrandedQueenImg,
+    titleImage: bloodAndBruisesTitleImg,
     chapter1: `
         "KAEL’S POV
 
@@ -538,6 +543,7 @@ Then the dark closed in."
 export const theGildedCage: StoryPath = {
     name: `The Gilded Cage`,
     image: theGildedCageImg,
+    titleImage: bloodAndBruisesTitleImg,
     chapter1: `
     "Elara’s world crumbled like a sandcastle under the relentless tide. The news of her father’s death arrived not as a whisper but as a thunderclap, leaving her adrift in a sea of disbelief and sorrow. Her father, the cornerstone of a sprawling business empire, was gone. The man who had been her anchor, her protector, had been snatched away without warning. Yet, even as grief threatened to drown her, Elara was unaware of the storm brewing on the horizon—a storm named Dante. Her stepbrother, who had always eyed her father’s fortune with a hunger that bordered on obsession, was already plotting his next move, his schemes unfolding even before the scent of her father’s cologne had faded from his office.
 
@@ -589,6 +595,7 @@ Elara’s stomach churned as the auctioneer continued, his words painting her as
 export const invisibleBloodlines: StoryPath = {
     name: `Invisible Bloodlines`,
     image: invisibleBloodlinesImg,
+    titleImage: bloodAndBruisesTitleImg,
     chapter1: `
         "The morning sun filtered through the curtains, casting a golden glow over the pack house. ELARA sat on the edge of her bed, already dressed and ready to go. Downstairs, MOM’s voice rang out, sharp and impatient. ""Ethan, Lila, Sophia, Noah! Come on, let’s go! We’re going to be late!"" As usual, ELARA’s name was absent from the roll call. She sighed, tying her boots with practiced efficiency. Being the middle child in the Royal family was a special kind of invisible—sandwiched between two sets of twins, she often felt like an afterthought.
 
@@ -625,6 +632,7 @@ As JACK made the call, ELARA leaned back in her seat, her thoughts drifting. She
 export const moonbound: StoryPath = {
     name: `Moonbound`,
     image: moonboundImg,
+    titleImage: bloodAndBruisesTitleImg,
     chapter1: `
         "The moment Elara stepped into the packhouse kitchen, the air filled with a burst of joyous squeals.
 
@@ -751,6 +759,7 @@ He would not leave without her."
 export const alphasRejectedObsession: StoryPath = {
     name: `Alphas Rejected Obsession`,
     image: alphasRejectedObsessionImg,
+    titleImage: bloodAndBruisesTitleImg,
     chapter1: `
 "The mahogany gleamed under the harsh fluorescent lights of the Blackwood Enterprises boardroom, a stark contrast to the dull ache of humiliation blooming in Selena’s chest. Damian Blackwood, CEO, Alpha, and the man who was supposed to be her fated mate, sat at the head of the long, polished table, his posture radiating an arrogance that felt like a physical blow. Around him, the board members, a collection of impeccably dressed wolves, watched with a mixture of morbid curiosity and detached amusement.
 
