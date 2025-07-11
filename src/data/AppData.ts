@@ -1,4 +1,4 @@
-import {TheSilentWolfsReckoning} from './data';
+import { TheSilentWolfsReckoning} from './data';
 import type { AppData } from '../types';
 import Icon from "../assets/Icon/icon.png";
 

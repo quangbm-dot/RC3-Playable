@@ -226,7 +226,7 @@ export function StoryView({
           )}
 
           {!CONFIGS.Layout.audioTransition.isUse &&
-            story.chapter1.split("\n").map((paragraph, index) => (
+            story.contentRewrite.split("\n").map((paragraph, index) => (
               <motion.p
                 key={index}
                 initial={{ opacity: 0, y: 10 }}
