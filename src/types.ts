@@ -1,9 +1,12 @@
 export interface Story {
   id: string;
   name: string;
-  image: string;
-  chapter1: string;
+    image: string;
   titleImage: string;
+  bannerText: string;
+  imageTextRemove: string
+  chapter1: string;
+  contentRewrite: string;
 }
 
 export interface AppData {
@@ -17,6 +20,9 @@ export interface AppData {
 export interface StoryPath {
   name: string;
   image: string;
-  chapter1: string;
   titleImage: string;
+  bannerText: string;
+  imageTextRemove: string
+  chapter1: string;
+  contentRewrite: string;
 } 

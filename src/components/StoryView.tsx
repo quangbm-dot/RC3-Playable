@@ -146,7 +146,7 @@ export function StoryView({
       }
       {/* Fixed background nếu fullCoverBook */}
       {CONFIGS.Layout.Options.isUseBannerMode && (
-        <div className={clsx(styles.bannerMode)} style={{ backgroundImage: `url(${story.titleImage})` }}>
+        <div className={clsx(styles.bannerMode)} style={{ backgroundImage: `url(${story.bannerText})` }}>
           <div className={clsx(styles.overlay)}></div>
         </div>
       )}
@@ -155,7 +155,7 @@ export function StoryView({
         <motion.div
           className={clsx(styles.fullCoverBook)}
           style={{
-            backgroundImage: `url(${story.image})`,
+            backgroundImage: `url(${story.imageTextRemove})`,
           }}
         >
           {/* Overlay màu đen mờ */}

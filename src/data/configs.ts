@@ -16,19 +16,19 @@ export class CONFIGS {
     static Layout = {
         Options: {
             isUseBgGradient: false,
-            isUseDarkMode: false,
+            isUseDarkMode: true,
             isHasNav: false,
             isUseBannerMode: false,
         },
 
         fullCorverBook: {
             refUrl: "https://docs.google.com/presentation/d/1KEYMxnmJQllIuC7738B4Xu45T9J64Psk3fSDnV2fbYk/edit?slide=id.g36be8455fe1_0_16#slide=id.g36be8455fe1_0_16",
-            isUse: true,
+            isUse: false,
             isUseAudioTransition: true,
         },
         halfCoverBook: {
             refUrl: "https://docs.google.com/presentation/d/1KEYMxnmJQllIuC7738B4Xu45T9J64Psk3fSDnV2fbYk/edit?slide=id.g36be8455fe1_0_1#slide=id.g36be8455fe1_0_1",
-            isUse: false,
+            isUse: true,
             isUseAudioTransition: false,
         },
         audioTransition: {
