@@ -1,0 +1,57 @@
+
+.wrapper {
+  width: 100%;
+  padding: 0 32px;margin-bottom: 32px;
+}
+
+.progressBlock {
+  height: 18px;
+  width: 100%;
+  display: flex;
+  margin-bottom: 8px;
+  margin-top: 8px;
+  position: relative;
+  align-items: center;
+  justify-content: space-between;
+}
+
+.progress {
+  flex: 1;
+  opacity: 1;
+  z-index: 5;
+  height: 18px;
+  outline: none;
+  cursor: pointer;
+  border-radius: 2px;
+  will-change: opacity;
+  -webkit-appearance: none;
+  -webkit-transition: 0.2s;
+  transition: opacity 0.2s;
+  background-color: transparent;
+  -webkit-tap-highlight-color: transparent;
+}
+
+.progress__track {
+  left: 50%;
+  height: 3px;
+  border-radius: 20px;
+  position: absolute;
+  transform: translate(-50%, 0);
+  background: var(--bg-content-color);
+}
+
+.progress__track-update {
+  top: 0;
+  left: 0;
+  width: 0;
+  height: 3px;
+  border-radius: 20px;
+  position: absolute;
+  background-color: var(--text-item-hover);
+}
+
+
+.tracktime,
+.durationtime {
+  font-size: 12px;
+}

@@ -16,25 +16,23 @@ export class CONFIGS {
     static Layout = {
         Options: {
             isUseBgGradient: false,
-            isUseDarkMode: false,
+            isUseDarkMode: true,
             isHasNav: false,
             isUseBannerMode: false,
         },
 
         fullCorverBook: {
             refUrl: "https://docs.google.com/presentation/d/1KEYMxnmJQllIuC7738B4Xu45T9J64Psk3fSDnV2fbYk/edit?slide=id.g36be8455fe1_0_16#slide=id.g36be8455fe1_0_16",
-            isUse: true,
-            isUseAudioTransition: true,
+            isUse: false,
         },
         halfCoverBook: {
             refUrl: "https://docs.google.com/presentation/d/1KEYMxnmJQllIuC7738B4Xu45T9J64Psk3fSDnV2fbYk/edit?slide=id.g36be8455fe1_0_1#slide=id.g36be8455fe1_0_1",
             isUse: false,
-            isUseAudioTransition: false,
         },
         audioTransition: {
             refUrl: "https://heavy-byte-03094827.figma.site/",
-            isUse: false,
-            isWordHightlight: false,
+            isUse: true,
+            isWordHightlight: true,
             isParagraphHightlight: false, 
             versions: [
                 {isUse: false},

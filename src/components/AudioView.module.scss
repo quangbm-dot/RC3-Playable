@@ -1,0 +1,35 @@
+.wrapper {
+  width: 100vw;
+  width: 100dvw; /* Ưu tiên dải động */
+  height: 100vh;
+  height: 100dvh; /* Ưu tiên dải động */
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  background-color: #1e2a3a;
+}
+
+.content {
+  background-color: #101727;
+  border-radius: 36px;
+  max-width: 86%;
+  max-height: 86%;
+  display: flex;
+  flex-direction: column;
+  justify-content: center;
+  align-items: center;
+}
+
+.banner {
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  margin-top: 32px;
+  // padding-top: 32px;
+}
+
+.image {
+  object-fit: contain;
+  max-width: 36%;
+  border-radius: 12px;
+}

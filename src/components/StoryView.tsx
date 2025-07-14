@@ -12,11 +12,7 @@ import { useState } from "react";
 import clsx from "clsx";
 import styles from "./StoryView.module.scss";
 
-import transcript from "../assets/Stories/test.clean.json";
-import wordTranscript from "../assets/Stories/word_level_transcript.json";
-import audioFile from "../assets/Stories/Test/test.mp3";
-import TranscriptPlayer from "./TranscriptPlayer";
-import { WordHighlightPlayer } from "./WordHighlightPlayer";
+import { AudioView } from "./AudioView";
 
 interface StoryViewProps {
   data: AppData;
@@ -32,6 +28,7 @@ export function StoryView({
   onCallToAction,
 }: StoryViewProps) {
   const [headerImage, setHeaderImage] = useState(story.image);
+  // const [wrapperClass, setWrapperClass] = useState("");
   const { scrollY } = useScroll();
 
   useMotionValueEvent(scrollY, "change", (latest) => {
@@ -53,61 +50,76 @@ export function StoryView({
   const titleOpacity = useTransform(scrollY, [0, 100], [1, 0]);
   const titleY = useTransform(scrollY, [0, 100], [0, -20]);
 
-  return (
-    <motion.div
-      className={`min-h-screen w-screen bg-white dark:bg-gray-900 ${CONFIGS.Layout.fullCorverBook.isUse ? "pt-[30vh]" : "pt-[50vh]"}`}
-      initial={{ opacity: 0 }}
-      animate={{ opacity: 1 }}
-      exit={{ opacity: 0 }}
-      transition={{ duration: 0.3, ease: "easeInOut" }}
-    >
-      {
-        //#region Nav
-      }
-      {/* App Info Header */}
-      {CONFIGS.Layout.Options.isHasNav && (
-        <motion.div
-          className={"bg-white dark:bg-gray-900 sticky top-0 z-20 shadow-sm"}
-          initial={{ y: -20, opacity: 0 }}
-          animate={{ y: 0, opacity: 1 }}
-          transition={{ duration: 0.3, delay: 0.2 }}
-        >
-          <div className="flex items-center justify-between top-0 left-0 right-0 p-2">
-            <div className="flex items-center gap-4">
-              {/* Back Button */}
-              <motion.button
-                onClick={onBack}
-                className="rounded-full bg-black/50 text-white text-xl py-2 px-6 flex items-center gap-2"
-                initial={{ x: -20, opacity: 0 }}
-                animate={{ x: 0, opacity: 1 }}
-                transition={{ duration: 0.3, delay: 0.1 }}
-                whileHover={{ scale: 1.05, backgroundColor: "rgba(0,0,0,0.7)" }}
-                whileTap={{ scale: 0.95 }}
-              >
-                ←
-              </motion.button>
-              <motion.img
-                src={data.appIcon}
-                alt={data.appName}
-                className="h-12 w-12 rounded-xl"
-                whileHover={{ scale: 1.05 }}
-                transition={{ duration: 0.2 }}
-              />
-              <div>
-                <h1 className="text-xl sm:text-2xl font-bold text-gray-900 dark:text-white">
-                  {data.appName}
-                </h1>
-                <p className="text-gray-600 dark:text-gray-400 text-sm sm:text-base">
-                  {data.appSubtitle}
-                </p>
-              </div>
-            </div>
+  // useEffect(() => {
+  //   CONFIGS.Layout.audioTransition.isUse && setWrapperClass("usingHightlight");
+  // }, [wrapperClass]);
 
-            {
-              //#region Dark Mode Toggle
-            }
-            {/* Dark Mode Toggle */}
-            {/* <motion.button
+  return (
+    <div>
+      {CONFIGS.Layout.audioTransition.isUse ? (
+        <AudioView data={data} story={story} onCallToAction={onCallToAction} />
+      ) : (
+        <motion.div
+          className={`min-h-screen w-screen bg-white dark:bg-gray-900 ${
+            CONFIGS.Layout.fullCorverBook.isUse ? "pt-[30vh]" : "pt-[50vh]"
+          }`}
+          initial={{ opacity: 0 }}
+          animate={{ opacity: 1 }}
+          exit={{ opacity: 0 }}
+          transition={{ duration: 0.3, ease: "easeInOut" }}
+        >
+          {
+            //#region Nav
+          }
+          {/* App Info Header */}
+          {CONFIGS.Layout.Options.isHasNav && (
+            <motion.div
+              className={
+                "bg-white dark:bg-gray-900 sticky top-0 z-20 shadow-sm"
+              }
+              initial={{ y: -20, opacity: 0 }}
+              animate={{ y: 0, opacity: 1 }}
+              transition={{ duration: 0.3, delay: 0.2 }}
+            >
+              <div className="flex items-center justify-between top-0 left-0 right-0 p-2">
+                <div className="flex items-center gap-4">
+                  {/* Back Button */}
+                  <motion.button
+                    onClick={onBack}
+                    className="rounded-full bg-black/50 text-white text-xl py-2 px-6 flex items-center gap-2"
+                    initial={{ x: -20, opacity: 0 }}
+                    animate={{ x: 0, opacity: 1 }}
+                    transition={{ duration: 0.3, delay: 0.1 }}
+                    whileHover={{
+                      scale: 1.05,
+                      backgroundColor: "rgba(0,0,0,0.7)",
+                    }}
+                    whileTap={{ scale: 0.95 }}
+                  >
+                    ←
+                  </motion.button>
+                  <motion.img
+                    src={data.appIcon}
+                    alt={data.appName}
+                    className="h-12 w-12 rounded-xl"
+                    whileHover={{ scale: 1.05 }}
+                    transition={{ duration: 0.2 }}
+                  />
+                  <div>
+                    <h1 className="text-xl sm:text-2xl font-bold text-gray-900 dark:text-white">
+                      {data.appName}
+                    </h1>
+                    <p className="text-gray-600 dark:text-gray-400 text-sm sm:text-base">
+                      {data.appSubtitle}
+                    </p>
+                  </div>
+                </div>
+
+                {
+                  //#region Dark Mode Toggle
+                }
+                {/* Dark Mode Toggle */}
+                {/* <motion.button
               onClick={onDarkModeToggle}
               className="rounded-full bg-gray-200 dark:bg-gray-700 p-2 text-gray-600 dark:text-gray-300 mr-5"
               whileHover={{ scale: 1.05 }}
@@ -123,155 +135,161 @@ export function StoryView({
                 </svg>
               )}
             </motion.button> */}
-          </div>
+              </div>
+              {
+                //#endregion
+              }
+              <div className="fixed h-[20vh] top-[60px] sm:top-[70px] left-0 right-0 z-9 inset-0 bg-gradient-to-t from-transparent to-white dark:to-gray-900" />
+            </motion.div>
+          )}
+
+          {CONFIGS.Layout.Options.isUseBgGradient ? (
+            <div className="fixed h-[20vh] bottom-0 left-0 right-0 z-9 inset-x-0 bg-gradient-to-t from-white dark:from-gray-900 to-transparent" />
+          ) : (
+            <div className="fixed h-[20vh] bottom-0 left-0 right-0 z-9 inset-x-0" />
+          )}
+
           {
             //#endregion
           }
-          <div className="fixed h-[20vh] top-[60px] sm:top-[70px] left-0 right-0 z-9 inset-0 bg-gradient-to-t from-transparent to-white dark:to-gray-900" />
-        </motion.div>
-      )}
 
-      {CONFIGS.Layout.Options.isUseBgGradient ? (
-        <div className="fixed h-[20vh] bottom-0 left-0 right-0 z-9 inset-x-0 bg-gradient-to-t from-white dark:from-gray-900 to-transparent" />
-      ) : (
-        <div className="fixed h-[20vh] bottom-0 left-0 right-0 z-9 inset-x-0" />
-      )}
-
-      {
-        //#endregion
-      }
-
-      {
-        //#region Story Image Banner
-      }
-      {/* Fixed background nếu fullCoverBook */}
-      {CONFIGS.Layout.Options.isUseBannerMode && (
-        <div className={clsx(styles.bannerMode)} style={{ backgroundImage: `url(${story.titleImage})` }}>
-          <div className={clsx(styles.overlay)}></div>
-        </div>
-      )}
-
-      {CONFIGS.Layout.fullCorverBook.isUse && (
-        <motion.div
-          className={clsx(styles.fullCoverBook)}
-          style={{
-            backgroundImage: `url(${story.image})`,
-          }}
-        >
-          {/* Overlay màu đen mờ */}
-          <div className={clsx(styles.overlay)} />
-        </motion.div>
-      )}
-
-      {/* Story Header Image */}
-      {CONFIGS.Layout.halfCoverBook.isUse && (
-        <motion.div
-          className="fixed top-0 left-0 right-0 z-10 overflow-hidden"
-          style={{ height: smoothHeight }}
-        >
-          <motion.img
-            src={headerImage}
-            alt={story.name}
-            className="h-full w-full object-cover"
-            style={{ scale }}
-          />
-
-          <div className="absolute inset-0 bg-gradient-to-t from-black/80 via-black/20 to-black/30" />
-
-          <motion.h1
-            className="absolute bottom-0 left-0 right-0 text-3xl sm:text-5xl font-semibold text-center my-3 px-4 text-white"
-            style={{ opacity: titleOpacity, y: titleY }}
-          >
-            {story.name}
-          </motion.h1>
-        </motion.div>
-      )}
-      {
-        //#endregion
-      }
-
-      {
-        //#region Chapter Content
-      }
-      {/* Chapter Content */}
-      <motion.div
-        className={`mx-auto max-w-3xl px-6 pb-40 z-10 pt-10 ${CONFIGS.Layout.fullCorverBook.isUse ? "relative text-white" : ""
-          }`}
-        initial={{ opacity: 0 }}
-        animate={{ opacity: 1 }}
-        transition={{ duration: 0.3, delay: 0.2 }}
-      >
-        {CONFIGS.Story.isShowChapterText && (
-          <motion.h2
-            className={`mb-6 text-3xl font-bold ${CONFIGS.Layout.fullCorverBook.isUse ? "text-white" : "text-gray-900"
-              } dark:text-white ${CONFIGS.Story.isChapterHasUnderLine ? "underline" : ""}`}
-            initial={{ opacity: 0, x: -20 }}
-            animate={{ opacity: 1, x: 0 }}
-            transition={{ duration: 0.3, delay: 0.3 }}
-          >
-            Chapter 1
-          </motion.h2>
-        )}
-
-        <div
-          className={`space-y-4 text-lg sm:text-xl leading-normal ${CONFIGS.Layout.fullCorverBook.isUse ? "text-white" : "text-gray-800"
-            } dark:text-gray-200 text-justify`}
-        >
-          {CONFIGS.Layout.audioTransition.isParagraphHightlight && (
-            <WordHighlightPlayer transcript={wordTranscript} audioSrc={audioFile} />
+          {
+            //#region Story Image Banner
+          }
+          {/* Fixed background nếu fullCoverBook */}
+          {CONFIGS.Layout.Options.isUseBannerMode && (
+            <div
+              className={clsx(styles.bannerMode)}
+              style={{ backgroundImage: `url(${story.titleImage})` }}
+            >
+              <div className={clsx(styles.overlay)}></div>
+            </div>
           )}
 
-          {CONFIGS.Layout.audioTransition.isWordHightlight && (
-            <TranscriptPlayer transcript={transcript} audioSrc={audioFile} />
+          {CONFIGS.Layout.fullCorverBook.isUse && (
+            <motion.div
+              className={clsx(styles.fullCoverBook)}
+              style={{
+                backgroundImage: `url(${story.image})`,
+              }}
+            >
+              {/* Overlay màu đen mờ */}
+              <div className={clsx(styles.overlay)} />
+            </motion.div>
           )}
 
-          {!CONFIGS.Layout.audioTransition.isUse &&
-            story.chapter1.split("\n").map((paragraph, index) => (
-              <motion.p
-                key={index}
-                initial={{ opacity: 0, y: 10 }}
-                animate={{ opacity: 1, y: 0 }}
-                transition={{ duration: 0.3, delay: 0.3 + index * 0.05 }}
+          {/* Story Header Image */}
+          {CONFIGS.Layout.halfCoverBook.isUse && (
+            <motion.div
+              className="fixed top-0 left-0 right-0 z-10 overflow-hidden"
+              style={{ height: smoothHeight }}
+            >
+              <motion.img
+                src={headerImage}
+                alt={story.name}
+                className="h-full w-full object-cover"
+                style={{ scale }}
+              />
+
+              <div className="absolute inset-0 bg-gradient-to-t from-black/80 via-black/20 to-black/30" />
+
+              <motion.h1
+                className="absolute bottom-0 left-0 right-0 text-3xl sm:text-5xl font-semibold text-center my-3 px-4 text-white"
+                style={{ opacity: titleOpacity, y: titleY }}
               >
-                {paragraph}
-              </motion.p>
-            ))}
-        </div>
-      </motion.div>
+                {story.name}
+              </motion.h1>
+            </motion.div>
+          )}
+          {
+            //#endregion
+          }
 
-      {
-        //#endregion
-      }
+          {
+            //#region Chapter Content
+          }
+          {/* Chapter Content */}
+          <motion.div
+            className={`mx-auto max-w-3xl px-6 pb-40 z-10 pt-10 ${
+              CONFIGS.Layout.fullCorverBook.isUse ? "relative text-white" : ""
+            }`}
+            initial={{ opacity: 0 }}
+            animate={{ opacity: 1 }}
+            transition={{ duration: 0.3, delay: 0.2 }}
+          >
+            {CONFIGS.Story.isShowChapterText && (
+              <motion.h2
+                className={`mb-6 text-3xl font-bold ${
+                  CONFIGS.Layout.fullCorverBook.isUse
+                    ? "text-white"
+                    : "text-gray-900"
+                } dark:text-white ${
+                  CONFIGS.Story.isChapterHasUnderLine ? "underline" : ""
+                }`}
+                initial={{ opacity: 0, x: -20 }}
+                animate={{ opacity: 1, x: 0 }}
+                transition={{ duration: 0.3, delay: 0.3 }}
+              >
+                Chapter 1
+              </motion.h2>
+            )}
 
-      {
-        //#region CTA Button
-      }
-      {/* CTA Button */}
-      <motion.div
-        className={clsx(
-          styles.CTA_Button,
-          "fixed bottom-0 left-0 right-0 z-10 text-center"
-        )}
-        style={CONFIGS.Layout.Options.isUseBannerMode
-          ? { backgroundColor: "rgba(0,0,0,1)" }
-          : undefined
-        }
-        initial={{ y: 50, opacity: 0 }}
-        animate={{ y: 0, opacity: 1 }}
-        transition={{ duration: 0.1, delay: 0.2 }}
-      >
-        <motion.div
-          onClick={onCallToAction}
-          className=" px-8 sm:px-12 py-2 sm:py-4 text-xl sm:text-4xl font-semibold text-black bg-yellow-300 rounded-xl mx-6"
-          whileHover={{ scale: 1.05 }}
-          whileTap={{ scale: 0.95 }}
-        >
-          Continue Reading
+            <div
+              className={`space-y-4 text-lg sm:text-xl leading-normal ${
+                CONFIGS.Layout.fullCorverBook.isUse
+                  ? "text-white"
+                  : "text-gray-800"
+              } dark:text-gray-200 text-justify`}
+            >
+              {story.chapter1.split("\n").map((paragraph, index) => (
+                  <motion.p
+                    key={index}
+                    initial={{ opacity: 0, y: 10 }}
+                    animate={{ opacity: 1, y: 0 }}
+                    transition={{ duration: 0.3, delay: 0.3 + index * 0.05 }}
+                  >
+                    {paragraph}
+                  </motion.p>
+                ))}
+            </div>
+          </motion.div>
+
+          {
+            //#endregion
+          }
+
+          {
+            //#region CTA Button
+          }
+          {/* CTA Button */}
+          <motion.div
+            className={clsx(
+              styles.CTA_Button,
+              "fixed bottom-0 left-0 right-0 z-10 text-center"
+            )}
+            style={
+              CONFIGS.Layout.Options.isUseBannerMode
+                ? { backgroundColor: "rgba(0,0,0,1)" }
+                : undefined
+            }
+            initial={{ y: 50, opacity: 0 }}
+            animate={{ y: 0, opacity: 1 }}
+            transition={{ duration: 0.1, delay: 0.2 }}
+          >
+            <motion.div
+              onClick={onCallToAction}
+              className=" px-8 sm:px-12 py-2 sm:py-4 text-xl sm:text-4xl font-semibold text-black bg-yellow-300 rounded-xl mx-6"
+              whileHover={{ scale: 1.05 }}
+              whileTap={{ scale: 0.95 }}
+            >
+              Continue Reading
+            </motion.div>
+          </motion.div>
+          {
+            //#endregion
+          }
         </motion.div>
-      </motion.div>
-      {
-        //#endregion
-      }
-    </motion.div>
+      )}
+    </div>
   );
 }
