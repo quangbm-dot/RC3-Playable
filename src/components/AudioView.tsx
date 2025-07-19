@@ -1,134 +1,148 @@
-import type { AppData, Story } from "../types";
-
+import { useRef } from "react";
 import { motion } from "framer-motion";
-import { CONFIGS } from "../data/configs";
-import clsx from "clsx";
-import styles from "./AudioView.module.scss";
-
+// import clsx from "clsx";
 import { WordHighlightPlayer } from "./WordHighlightPlayer";
-import TranscriptPlayer from "./TranscriptPlayer";
 import transcript from "../assets/Stories/test.clean.json";
 import wordTranscript from "../assets/Stories/word_level_transcript.json";
 import audioFile from "../assets/Stories/Test/test.mp3";
 import { AudioPlayerCustom } from "./AudioPlayerCustom";
-import { useRef } from "react";
+import { CONFIGS } from "../data/configs";
+import type { AppData, Story } from "../types";
+import styles from "./AudioView.module.scss";
+import { TranscriptPlayer } from "./TranscriptPlayer";
+import { useDarkMode } from "../provider/DarkModeProvider";
+import clsx from "clsx";
 
 interface AudioViewProps {
   data: AppData;
   story: Story;
-  onCallToAction: () => void;
+  onCallToAction?: () => void;
 }
 
-export function AudioView({ data, story, onCallToAction }: AudioViewProps) {
-  const audioRef = useRef<HTMLAudioElement>(null);
+export function AudioView({ story, onCallToAction }: AudioViewProps) {
+  // Option 1: non‐null assertion so TS sees RefObject<HTMLAudioElement>
+  const audioRef = useRef<HTMLAudioElement>(null!);
+  const { darkMode, toggleDarkMode } = useDarkMode();
+
   return (
-    <div>
-      <motion.div
-        className={clsx(styles.wrapper)}
-        initial={{ opacity: 0 }}
-        animate={{ opacity: 1 }}
-        exit={{ opacity: 0 }}
-        transition={{ duration: 0.3, ease: "easeInOut" }}
-      >
-        {CONFIGS.Layout.fullCorverBook.isUse && (
-          <motion.div
-            className={clsx(styles.fullCoverBook)}
-            style={{
-              backgroundImage: `url(${story.image})`,
-            }}
-          ></motion.div>
-        )}
-
-        {
-          //#endregion
-        }
-
-        {
-          //#region Chapter Content
-        }
-        {/* Chapter Content */}
+    <motion.div
+      className={clsx(styles.wrapper, darkMode ? styles.dark : styles.light)}
+      initial={{ opacity: 0 }}
+      animate={{ opacity: 1 }}
+      exit={{ opacity: 0 }}
+      transition={{ duration: 0.3, ease: "easeInOut" }}
+    >
+      {/* optional blurred full‐cover backdrop */}
+      {CONFIGS.Layout.fullCorverBook.isUse && (
         <motion.div
-          className={clsx(styles.content, `mx-auto max-w-3xl z-10`)}
-          initial={{ opacity: 0 }}
-          animate={{ opacity: 1 }}
-          transition={{ duration: 0.3, delay: 0.2 }}
+          className={styles.fullCoverBook}
+          style={{ backgroundImage: `url(${story.image})` }}
+        />
+      )}
+      <div className={clsx(styles.layout)}>
+        {
+          // #region DarkMode Btn
+        }
+        {CONFIGS.Layout.audioTransition.isShowDarkModeBtn && (
+          <button
+            onClick={toggleDarkMode}
+            className={clsx(
+              styles.darkmode,
+              `      flex items-center gap-2
+          px-4 py-1
+          rounded-full
+          bg-gray-200 text-gray-600
+          dark:bg-gray-700 dark:text-gray-300
+          transition-colors duration-200`
+            )}
+          >
+            {darkMode ? (
+              // Sun icon khi đang DarkMode
+              <svg
+                xmlns="http://www.w3.org/2000/svg"
+                className="h-5 w-5"
+                fill="none"
+                viewBox="0 0 24 24"
+                stroke="currentColor"
+              >
+                <path
+                  strokeLinecap="round"
+                  strokeLinejoin="round"
+                  strokeWidth={2}
+                  d="M12 3v1m0 16v1m9-9h-1M4 12H3m15.364 
+                 6.364l-.707-.707M6.343 6.343l-.707-.707
+                 m12.728 0l-.707.707M6.343 17.657l-.707.707
+                 M16 12a4 4 0 11-8 0 4 4 0 018 0z"
+                />
+              </svg>
+            ) : (
+              // Moon icon khi đang LightMode
+              <svg
+                xmlns="http://www.w3.org/2000/svg"
+                className="h-5 w-5"
+                fill="none"
+                viewBox="0 0 24 24"
+                stroke="currentColor"
+              >
+                <path
+                  strokeLinecap="round"
+                  strokeLinejoin="round"
+                  strokeWidth={2}
+                  d="M20.354 15.354A9 9 0
+                 018.646 3.646 9.003 9.003 0
+                 0012 21a9.003 9.003 0
+                 008.354-5.646z"
+                />
+              </svg>
+            )}
+            <span className="font-medium">{darkMode ? "Light" : "Dark"}</span>
+          </button>
+        )}
+        {
+          // #endregion
+        }
+
+        <div
+          className={clsx(
+            styles.content,
+            darkMode ? styles.dark : styles.light
+          )}
         >
-          <div className={clsx(styles.banner)}>
-            <img className={clsx(styles.image)} src={story.image} alt="" />
+          {/* LEFT COLUMN: cover thumbnail */}
+          <div className={styles.banner}>
+            <img className={styles.image} src={story.image} alt={story.name} />
           </div>
 
-          {
-            //#region Text Hightlight
-          }
+          {/* RIGHT COLUMN: title, text, divider, controls */}
+          <div className={styles.right}>
+            <div className={styles.title}>{story.name}</div>
+
+            <div className={styles.textContainer}>
+              {CONFIGS.Layout.audioTransition.isWordHightlight && (
+                <WordHighlightPlayer
+                  transcript={wordTranscript}
+                  audioRef={audioRef}
+                />
+              )}
+              {CONFIGS.Layout.audioTransition.isParagraphHightlight && (
+                <TranscriptPlayer transcript={transcript} audioRef={audioRef} />
+              )}
+            </div>
+
+            {/* <div className={styles.divider} /> */}
+
+            <AudioPlayerCustom audioRef={audioRef} onCallToAction={onCallToAction}/>
+          </div>
+
+          {/* hidden audio element */}
           <audio
             ref={audioRef}
             src={audioFile}
             preload="metadata"
             style={{ display: "none" }}
           />
-
-          <div className={clsx(styles.text)}>
-            {CONFIGS.Layout.audioTransition.isWordHightlight && (
-              <WordHighlightPlayer
-                transcript={wordTranscript}
-                audioRef={audioRef as React.RefObject<HTMLAudioElement>}
-              />
-            )}
-
-            {CONFIGS.Layout.audioTransition.isParagraphHightlight && (
-              <TranscriptPlayer transcript={transcript} audioSrc={audioFile} />
-            )}
-          </div>
-          {
-            //#endregion
-          }
-
-          {
-            //#region Player Control
-          }
-          <AudioPlayerCustom
-            audioRef={audioRef as React.RefObject<HTMLAudioElement>}
-          />
-          {
-            //#endregion
-          }
-
-        </motion.div>
-        {
-          //#endregion
-        }
-
-        {
-          //#region CTA Button
-        }
-        {/* CTA Button */}
-        {/* <motion.div
-          className={clsx(
-            styles.CTA_Button,
-            "fixed bottom-0 left-0 right-0 z-10 text-center"
-          )}
-          style={
-            CONFIGS.Layout.Options.isUseBannerMode
-              ? { backgroundColor: "rgba(0,0,0,1)" }
-              : undefined
-          }
-          initial={{ y: 50, opacity: 0 }}
-          animate={{ y: 0, opacity: 1 }}
-          transition={{ duration: 0.1, delay: 0.2 }}
-        >
-          <motion.div
-            onClick={onCallToAction}
-            className=" px-8 sm:px-12 py-2 sm:py-4 text-xl sm:text-4xl font-semibold text-black bg-yellow-300 rounded-xl mx-6"
-            whileHover={{ scale: 1.05 }}
-            whileTap={{ scale: 0.95 }}
-          >
-            Continue Reading
-          </motion.div>
-        </motion.div> */}
-        {
-          //#endregion
-        }
-      </motion.div>
-    </div>
+        </div>
+      </div>
+    </motion.div>
   );
 }

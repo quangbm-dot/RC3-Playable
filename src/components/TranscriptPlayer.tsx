@@ -1,77 +1,74 @@
-import { useEffect, useRef, useState } from "react";
-// import clsx from "clsx";
-// import styles from "./TranscriptPlayer.module.scss";
+// TranscriptPlayer.tsx
+import React, { useEffect, useRef, useState } from "react";
+import clsx from "clsx";
+import styles from "./TranscriptPlayer.module.scss"
+
 interface Line {
-    start: string;
-    end: string;
-    text: string;
+  start: string; // e.g. "00:05"
+  end:   string; // e.g. "00:10"
+  text:  string;
 }
 
-interface Props {
-    transcript: Line[];
-    audioSrc: string;
+interface TranscriptPlayerProps {
+  transcript: Line[];
+  audioRef:   React.RefObject<HTMLAudioElement>;
 }
 
 function toSeconds(time: string): number {
-    const [min, sec] = time.split(":");
-    return parseFloat(min) * 60 + parseFloat(sec);
+  const [min, sec] = time.split(":").map(parseFloat);
+  return min * 60 + sec;
 }
 
-export default function TranscriptPlayer({ transcript, audioSrc }: Props) {
-    const audioRef = useRef<HTMLAudioElement>(null);
-    const [currentIndex, setCurrentIndex] = useState(-1);
-    const refs = useRef<(HTMLParagraphElement | null)[]>([]);
+export function TranscriptPlayer({
+  transcript,
+  audioRef,
+}: TranscriptPlayerProps) {
+  const [currentIndex, setCurrentIndex] = useState(-1);
+  const containerRef = useRef<HTMLDivElement>(null);
 
-    // Theo dõi currentTime để cập nhật dòng đang đọc
-    useEffect(() => {
-        const interval = setInterval(() => {
-            const current = audioRef.current?.currentTime || 0;
-            const index = transcript.findIndex(
-                (line) =>
-                    current >= toSeconds(line.start) && current < toSeconds(line.end)
-            );
-            setCurrentIndex(index);
-        }, 100);
+  // 1. Track currentTime → highlight proper paragraph
+  useEffect(() => {
+    const interval = setInterval(() => {
+      const now = audioRef.current?.currentTime ?? 0;
+      const idx = transcript.findIndex(
+        (line) => now >= toSeconds(line.start) && now < toSeconds(line.end)
+      );
+      setCurrentIndex(idx);
+    }, 100);
 
-        return () => clearInterval(interval);
-    }, [transcript]);
+    return () => clearInterval(interval);
+  }, [transcript, audioRef]);
 
-    // Scroll tới dòng đang đọc
-    useEffect(() => {
-        const el = refs.current[currentIndex];
-        if (el) {
-            el.scrollIntoView({
-                behavior: "smooth",
-                block: "center",
-            });
-        }
-    }, [currentIndex]);
+  // 2. Scroll the active paragraph into view
+  useEffect(() => {
+    const el = document.getElementById(`para-${currentIndex}`);
+    if (el && containerRef.current) {
+      el.scrollIntoView({ behavior: "smooth", block: "center" });
+    }
+  }, [currentIndex]);
 
-    return (
-        <div className="flex flex-col h-full gap-4">
-            <audio
-                ref={audioRef}
-                controls
-                src={audioSrc}
-                className="fixed bottom-20 left-0 w-full bg-transparent px-4 py-2 backdrop-blur-md z-50 accent-purple-600"
-            />
-
-            <div className="overflow-y-auto h-[300px] px-4 pb-8 space-y-4">
-                {transcript.map((line, idx) => (
-                    <p
-                        key={idx}
-                        ref={(el: HTMLParagraphElement | null) => {
-                            refs.current[idx] = el;
-                        }}
-                        className={`transition-all duration-300 leading-relaxed text-base sm:text-lg ${idx === currentIndex
-                            ? "text-white font-semibold bg-purple-600 rounded px-2 py-1"
-                            : "text-gray-300"
-                            }`}
-                    >
-                        {line.text}
-                    </p>
-                ))}
-            </div>
-        </div>
-    );
+  return (
+    <div
+      ref={containerRef}
+      className={clsx(styles.content, "overflow-y-auto h-full px-6 pb-8 space-y-4")}
+    >
+      {transcript.map((line, idx) => (
+        <p
+          key={idx}
+          id={`para-${idx}`}
+          className={clsx(styles.text,
+            "transition-all duration-200 leading-relaxed text-base sm:text-lg cursor-pointer",
+            idx === currentIndex && styles.hightlight
+          )}
+          onClick={() => {
+            if (audioRef.current) {
+              audioRef.current.currentTime = toSeconds(line.start);
+            }
+          }}
+        >
+          {line.text}
+        </p>
+      ))}
+    </div>
+  );
 }

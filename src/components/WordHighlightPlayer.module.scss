@@ -1,3 +1,14 @@
 .content {
     height: 45vh;
+    text-align: justify;
+}
+
+.text.light {
+    color: #3b3d47;
+}
+
+.text.hightlight {
+    color: #fff;
+    background-color: #7722df;
+    border-radius: 4px;
 }

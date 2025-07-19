@@ -19,6 +19,7 @@ export class CONFIGS {
             isUseDarkMode: true,
             isHasNav: false,
             isUseBannerMode: false,
+            isUseBtnZoomInOutAnim: false,
         },
 
         fullCorverBook: {
@@ -32,12 +33,12 @@ export class CONFIGS {
         audioTransition: {
             refUrl: "https://heavy-byte-03094827.figma.site/",
             isUse: true,
-            isWordHightlight: true,
-            isParagraphHightlight: false, 
+            isWordHightlight: false,
+            isParagraphHightlight: true, 
+            isShowDarkModeBtn: true,
             versions: [
                 {isUse: false},
-                {isUse: false},
-                {isUse: false},
+                {isUse: true},
             ]
         }
     }

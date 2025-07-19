@@ -1,6 +1,7 @@
 import clsx from "clsx";
 import { useEffect, useRef, useState } from "react";
 import styles from "./WordHighlightPlayer.module.scss";
+import { useDarkMode } from "../provider/DarkModeProvider";
 
 type Word = {
   word: string;
@@ -16,6 +17,7 @@ interface Props {
 export function WordHighlightPlayer({ transcript, audioRef }: Props) {
   const [currentIndex, setCurrentIndex] = useState<number>(-1);
   const containerRef = useRef<HTMLDivElement>(null);
+  const { darkMode } = useDarkMode();
 
   useEffect(() => {
     const interval = setInterval(() => {
@@ -40,20 +42,27 @@ export function WordHighlightPlayer({ transcript, audioRef }: Props) {
   }, [currentIndex]);
 
   return (
-    <div className=" px-8">
+    <div className="px-6">
       <div
         ref={containerRef}
-        className={clsx(styles.content, "mt-6 overflow-y-auto text-base sm:text-xl text-white font-medium")}
+        className={clsx(
+          styles.content,
+          "overflow-y-auto text-base sm:text-xl text-white font-medium"
+        )}
       >
         {transcript.map((w, i) => (
           <span
             key={i}
             id={`word-${i}`}
-            className={`inline-block mr-1 mb-1 transition-all duration-200 cursor-pointer ${
-              i === currentIndex
-                ? "bg-purple-600 text-white rounded px-1"
-                : "text-gray-300"
-            }`}
+            className={clsx(
+              styles.text,
+              darkMode ? styles.white : styles.light,
+              `inline-block mr-1 mb-1 transition-all duration-200 cursor-pointer ${
+                i === currentIndex && styles.hightlight
+                // ? styles.hightlight
+                // : "text-gray-300"
+              }`
+            )}
             onClick={() => {
               if (audioRef.current) audioRef.current.currentTime = w.start;
             }}

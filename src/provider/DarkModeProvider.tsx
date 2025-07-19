@@ -1,6 +1,6 @@
-import { createContext, useContext, useState, useEffect } from 'react';
+import { createContext, useContext, useState, useEffect } from "react";
 import type { ReactNode } from "react";
-import { CONFIGS } from '../data/configs';
+import { CONFIGS } from "../data/configs";
 
 interface DarkModeContextType {
   darkMode: boolean;
@@ -9,19 +9,26 @@ interface DarkModeContextType {
   setDarkModeFromConfig: () => void;
 }
 
-const DarkModeContext = createContext<DarkModeContextType | undefined>(undefined);
+const DarkModeContext = createContext<DarkModeContextType | undefined>(
+  undefined
+);
 
 export function DarkModeProvider({ children }: { children: ReactNode }) {
   const [darkMode, setDarkMode] = useState(() => {
-    if (typeof window !== 'undefined') {
+    if (typeof window !== "undefined") {
       // Ưu tiên dùng config nếu có
-      return CONFIGS.Layout.Options.isUseDarkMode ?? window.matchMedia('(prefers-color-scheme: dark)').matches;
+      return (
+        CONFIGS.Layout.Options.isUseDarkMode ??
+        window.matchMedia("(prefers-color-scheme: dark)").matches
+      );
     }
     return false;
   });
 
   useEffect(() => {
-    document.documentElement.classList.toggle('dark', darkMode);
+    const root = document.documentElement;
+    root.classList.toggle("dark", darkMode);
+    root.classList.toggle("light", !darkMode);
   }, [darkMode]);
 
   const toggleDarkMode = () => setDarkMode((prev) => !prev);
@@ -42,7 +49,7 @@ export function DarkModeProvider({ children }: { children: ReactNode }) {
 export function useDarkMode() {
   const context = useContext(DarkModeContext);
   if (!context) {
-    throw new Error('useDarkMode must be used within a DarkModeProvider');
+    throw new Error("useDarkMode must be used within a DarkModeProvider");
   }
   return context;
 }
