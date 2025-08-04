@@ -1,4 +1,4 @@
-import { theArtOfRuin} from './data';
+import {theBrandedQueen} from './data';
 import type { AppData } from '../types';
 import Icon from "../assets/Icon/icon.png";
 
@@ -11,12 +11,12 @@ export const Data_Ver7_01: AppData = {
         {
             id: '1',
             name: '',
-            image: theArtOfRuin.image,
-            imageTextRemove: theArtOfRuin.imageTextRemove,
-            bannerText: theArtOfRuin.bannerText,
-            contentRewrite: theArtOfRuin.contentRewrite,
-            chapter1: theArtOfRuin.chapter1,
-            titleImage: theArtOfRuin.titleImage,
+            image: theBrandedQueen.image,
+            imageTextRemove: theBrandedQueen.imageTextRemove,
+            bannerText: theBrandedQueen.bannerText,
+            contentRewrite: theBrandedQueen.contentRewrite,
+            chapter1: theBrandedQueen.chapter1,
+            titleImage: theBrandedQueen.titleImage,
         },
     ],
 };
