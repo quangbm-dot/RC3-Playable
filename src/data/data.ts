@@ -10,30 +10,30 @@ import moonboundImg from "../assets/Cover_RC1/Creative_VuNQ/Moonbound.jpg";
 import alphasRejectedObsessionImg from "../assets/Cover_RC1/Creative_VuNQ/alphas-rejected-obsession.jpg";
 import bloodAndBruisesTitleImg from "../assets/Cover_RC1/TitleImage/bannerTest.png";
 
-import theScarsSheCarriesImg from "../assets/v8/the-scars-she-carries-img.png";
-import theScarsSheCarriesBanner from "../assets/v8/the-scars-she-carries-banner.png";
-import theScarsSheCarriesBannerText from "../assets/v8/the-scars-she-carries-text-banner.png";
-import theScarsSheCarriesImgTextRemove from "../assets/v8/the-scars-she-carries-img.png";
+import theScarsSheCarriesImg from "../assets/v9-rc2/the-scars-she-carries.png";
+import theScarsSheCarriesBanner from "../assets/v9-rc2/the-scars-she-carries-banner.png";
+import theScarsSheCarriesBannerText from "../assets/v9-rc2/the-scars-she-carries-text-banner.png";
+import theScarsSheCarriesImgTextRemove from "../assets/v9-rc2/the-scars-she-carries.png";
 
-import TheSilentWolfsReckoningImg from "../assets/RC2/the-silent-wolfs-reckoning.jpg";
-import TheSilentWolfsReckoningBanner from "../assets/RC2/the-silent-wolfs-reckoning-banner.png";
-import TheSilentWolfsReckoningBannerText from "../assets/RC2/the-silent-wolfs-reckoning-text-banner.png";
-import TheSilentWolfsReckoningImgTextRemove from "../assets/RC2/the-silent-wolfs-reckoning-text-remove.jpg";
+import TheSilentWolfsReckoningImg from "../assets/v9-rc2/the-silent-wolfs-reckoning.png";
+import TheSilentWolfsReckoningBanner from "../assets/v9-rc2/the-silent-wolfs-reckoning-banner.png";
+import TheSilentWolfsReckoningBannerText from "../assets/v9-rc2/the-silent-wolfs-reckoning-text-banner.png";
+import TheSilentWolfsReckoningImgTextRemove from "../assets/v9-rc2/the-silent-wolfs-reckoning.png";
 
-import WhispersInTheDarkImg from "../assets/RC2/whispers-in-the-dark.jpg";
-import WhispersInTheDarkBanner from "../assets/RC2/whispers-in-the-dark-banner.png";
-import WhispersInTheDarkBannerText from "../assets/RC2/whispers-in-the-dark-text-banner.png";
-import WhispersInTheDarkImgTextRemove from "../assets/RC2/whispers-in-the-dark-text-remove.jpg";
+import WhispersInTheDarkImg from "../assets/v9-rc2/whispers-in-the-dark.png";
+import WhispersInTheDarkBanner from "../assets/v9-rc2/whispers-in-the-dark-banner.png";
+import WhispersInTheDarkBannerText from "../assets/v9-rc2/whispers-in-the-dark-text-banner.png";
+import WhispersInTheDarkImgTextRemove from "../assets/v9-rc2/whispers-in-the-dark.png";
 
-import BrandByTheCrownImg from "../assets/v8/branded-by-the-crown-img.png";
-import BrandByTheCrownBanner from "../assets/v8/branded-by-the-crown-banner.png";
-import BrandByTheCrownBannerText from "../assets/v8/branded-by-the-crown-text-banner.png";
-import BrandByTheCrownImgTextRemove from "../assets/v8/branded-by-the-crown-img.png";
+import BrandByTheCrownImg from "../assets/v9-rc2/branded-by-the-crown.png";
+import BrandByTheCrownBanner from "../assets/v9-rc2/branded-by-the-crown-banner.png";
+import BrandByTheCrownBannerText from "../assets/v9-rc2/branded-by-the-crown-text-banner.png";
+import BrandByTheCrownImgTextRemove from "../assets/v9-rc2/branded-by-the-crown.png";
 
-import theArtOfRuinImg from "../assets/v8/the-art-of-ruin-banner-img.png";
-import theArtOfRuinBanner from "../assets/v8/the-art-of-ruin-banner.png";
-import theArtOfRuinBannerText from "../assets/v8/the-art-of-ruin-text-banner.png";
-import theArtOfRuinImgTextRemove from "../assets/v8/the-art-of-ruin-banner-img.png";
+import theArtOfRuinImg from "../assets/v9-rc2/the-art-of-ruin.png";
+import theArtOfRuinBanner from "../assets/v9-rc2/the-art-of-ruin-banner.png";
+import theArtOfRuinBannerText from "../assets/v9-rc2/the-art-of-ruin-text-banner.png";
+import theArtOfRuinImgTextRemove from "../assets/v9-rc2/the-art-of-ruin.png";
 import type { StoryPath } from "../types";
 
 export const bloodAndBruises: StoryPath = {
@@ -131,33 +131,20 @@ export const TheSilentWolfsReckoning: StoryPath = {
     image: TheSilentWolfsReckoningImg,
     imageTextRemove: TheSilentWolfsReckoningImgTextRemove,
     contentRewrite: `
-        Wild Ember
+    Shadows of Scent
 
-The full moon scorched the Oregon sky, its silver light a molten caress that set my blood ablaze. I, Armeria Rose Winstone, tore through the forest, my bare skin alive with the night’s primal pulse. Four years ago, I’d fled my pack, James’s rejection a jagged scar that still burned. Here, in this quiet town, I’d woven a fragile sanctuary, my days steeped in the bakery’s cinnamon warmth. But today, the Alpha in the diner—golden-haired, broad-shouldered, with amber eyes that stripped me bare—had ignited a hunger I couldn’t quench. His scent, cedar and smoke, clung to me, a siren’s call that demanded I surrender.
+“Are you running from something, Serena?” The question sliced through the quiet of the diner’s backroom, sharp and heavy, like the scent of rain on the wind. I froze, my hands clutching a stack of napkins, the mint-green fabric of my uniform suddenly too tight against my skin. I was Serena Iris Winstone, twenty-two, a latent wolf hiding in a human town, my life a fragile web of lies spun to keep my past at bay. My breath hitched, a soft moan escaping as the memory of the Alpha from earlier—his golden hair, his commanding presence—flooded my senses, stirring a restless heat in my core. The air grew thick, Cole’s cedar-and-hay scent mingling with my fear, making my thighs clench. He stood in the doorway, his lean frame blocking the afternoon light, his hazel eyes searching mine with a quiet intensity that made my pulse quicken. “You’ve been jumpy all day,” he pressed, stepping closer, his work boots scuffing the floor. His calloused hand brushed my arm, teasing my skin, and I gasped, a needy whimper slipping free as electric sparks shot through me. “Talk to me, Lina,” he murmured, his voice low, his breath warm against my ear, igniting a forbidden ache I couldn’t ignore.
 
-I’d shed my clothes at the forest’s edge, the cool air kissing my curves, my pulse a wild drumbeat as I ran. The pines whispered secrets, their needles biting my soles, urging me deeper into the dark. My wolf, silent all these years, clawed at my ribs, a restless beast stirring under the moon’s gaze. I was no longer the broken girl who’d fled; tonight, I was fire, untamed and ravenous.
+I was a fugitive from my own kind, my wolf still silent four years after Marcus’s rejection shattered my world. The pack’s pity, my family’s fractured bonds, and my flight to this Montana town had carved me into someone new—Lina, the diner girl with no past. But the Alpha’s presence today had unraveled my carefully built walls, his scent a warning of exposure. Cole, human and unaware, was too close to the truth, his kindness a danger I couldn’t afford.
 
-A guttural growl froze me, my breath catching as his silhouette emerged from the shadows—the Alpha from the diner. His shirt hung open, revealing a chest chiseled from stone, his hair a tousled halo in the moonlight. His eyes, molten and predatory, devoured me, igniting a heat that pooled low in my belly. “You’re reckless, little wolf,” he rasped, his voice a velvet blade slicing through my defenses. He stepped closer, his scent wrapping around me, thick with promise. My body betrayed me, a flush creeping up my chest, my thighs trembling with want.
+“You don’t know what you’re asking,” I growled, my hands gripping the counter, nails digging into the chipped wood. The hard edge pressed against my hips, and I moaned, my core throbbing with a need I despised. Cole’s eyes darkened, his gaze predatory yet gentle, and I felt exposed, desired in a way that both terrified and thrilled me. “I see you, Lina,” he murmured, his hand sliding to my waist, pulling me closer. The heat of his touch was a storm, and I gasped, my body trembling with a need I hated myself for feeling.
 
-“I don’t need protecting,” I shot back, my voice low, dripping with defiance. But his gaze raked over me—my bare shoulders, the curve of my hips—and I felt exposed, desired, a spark ready to ignite.
+The diner’s bell jingled, a customer’s arrival shattering the moment. Cole froze, his fingers still teasing my heat, his breath hot against my neck. I rocked against the counter, my moans loud and unrestrained, chasing the friction to drown out the fear of the Alpha’s return. “You can’t hide forever,” Cole whispered, his voice thick with concern, his fingers lingering on my waist, coaxing another needy whimper from my lips.
 
-“Oh, you need something,” he murmured, closing the distance, his body heat a furnace against my skin. “I can smell it—your hunger.” His fingers grazed my waist, a deliberate tease that sent shivers racing down my spine. My breath hitched, a soft moan slipping free as I leaned into him, my resolve crumbling under his touch.
+The lunch rush surged, pulling us apart, but the air still crackled with tension. I moved through my shift like a ghost, every creak of the door spiking my pulse, expecting the Alpha’s golden hair to reappear. Mrs. Powell’s concerned glance followed me, but I waved it off, my lies piling higher. As the sun dipped below the mountains, painting the sky in blood and gold, I fled to my apartment above the bakery, the scent of yeast and cinnamon no longer a comfort.
 
-“Don’t fight it,” he growled, his lips brushing my ear, his breath hot and maddening. My wolf surged, clawing for release, as his hand slid lower, skimming the sensitive skin above my thighs. I gasped, my knees buckling, but he caught me, his arm a steel band pinning me to him. The hard press of his desire against my stomach sent a jolt through my core, my body aching for more.
-
-“You feel that?” he whispered, his lips grazing my neck, teeth nipping my pulse point. “You’re burning for me.” His fingers dipped between my thighs, teasing my heat, slow and deliberate. I moaned, loud and unrestrained, my head falling back as he pushed me toward the edge. “Tell me you want it, Armeria. Beg me.”
-
-“Please,” I gasped, my voice raw, desperate. “I need you. I need you now.” The words were a surrender, bold and unguarded, unleashing something feral in him. His mouth crashed against mine, a hungry kiss that stole my breath, his tongue claiming me as his fingers worked me into a frenzy.
-
-He lifted me, my legs wrapping around his waist, the rough bark of a tree biting into my back as he pinned me there. His arousal pressed against me, urgent and hot, and I rocked against him, chasing the friction, my breath ragged. “You’re so ready,” he growled, his voice thick with lust, his fingers curling inside me. “Gonna make you mine.”
-
-I was unraveling, my body a live wire, every nerve screaming with need. But a sharp crack split the night—a branch snapping, a jarring reminder of the world beyond our haze. He froze, his breath hot against my skin, his fingers still inside me, leaving me trembling, unfulfilled.
-
-“Not here,” he growled, his eyes blazing with promise. “Not yet.” He pulled back, leaving me aching, my body crying out for release.
-
-“Click the button, Armeria,” he murmured, his lips curling into a wicked smirk, his voice dripping with sin. “And I’ll give you everything you crave.”
-
-My pulse thundered, my body throbbing in torturous limbo...
+I locked the door, my heart pounding, and sank to the floor, the quilt from Mrs. Andresen’s “lucky” stash pulled tight around me. The Alpha’s scent lingered in my memory, a threat I couldn’t shake. Cole’s question echoed—Are you running from something?—and I moaned softly, my body still thrumming with the heat of his touch, my mind torn between desire and the fear of being found...
+        
     `
     ,
     titleImage: TheSilentWolfsReckoningBanner,
@@ -171,37 +158,19 @@ export const WhispersInTheDark: StoryPath = {
     image: WhispersInTheDarkImg,
     imageTextRemove: WhispersInTheDarkImgTextRemove,
     contentRewrite: `
-Caged Fire
+"Never Ending Light
 
-The darkness was a living thing, clawing at my skin, but the full moon’s distant pull burned hotter, searing through the haze of my pain. My name is Seren Vale, though I’d forgotten what it meant to be anything but a broken Omega, my wolf Lunara silenced by years of wolfsbane and torment. The dungeon’s stench—urine, mildew, and despair—had been my world for a decade, each day a fresh cut from the warden’s cruelty. But now, in this sterile hospital room, the scent of pine and earth clung to me, a tether to Darian, the Alpha whose emerald-amber eyes had promised salvation. His touch, a fleeting brush against my knuckles, had ignited something dangerous—a spark of desire I thought long dead.
+“Why won’t you speak, Seren?” The question hung in the air, sharp and heavy, like the scent of pine lingering in the sterile clinic room. I froze, my fingers clutching the thin hospital sheet, its coarse weave biting into my palms. I was Seren Vale, twenty-four, a broken omega clawing her way back from a decade of darkness, my voice stolen by years of torment. My breath hitched, a soft moan escaping as Darian’s scent—rich loam and crisp pine—flooded my senses, stirring a restless heat in my core. The air grew thick, his presence a live wire, making my thighs clench. He stood by the bed, his broad frame casting a shadow, his emerald-amber eyes locking onto mine with an intensity that made my pulse race. “I’m not your enemy,” he murmured, stepping closer, his boots scuffing the linoleum. His calloused hand brushed my knuckles, teasing my skin, and I gasped, a needy whimper slipping free as electric sparks shot through me. “Tell me what you need,” he whispered, his voice low, his breath warm against my ear, igniting a forbidden ache I couldn’t ignore.
 
-Four days had passed since his pack stormed the compound, since his voice, smooth as a summer river, coaxed me from the abyss. I was no longer caged, but my body still ached, bandaged ribs throbbing with every breath. The hospital bed was too soft, the sheets too clean, and the quiet was a lie. My fingers twitched, craving the freedom of the forest, the moon’s silver light calling to the wolf I could barely feel. Lunara stirred faintly, a ghost in my bones, urging me to run, to reclaim what was mine.
+I was a ghost of my former self, my wolf Lunara buried under years of wolfsbane and pain, yet Darian’s presence stirred something alive in me—a flicker of hope I feared to trust. The dungeon’s horrors—cages, beatings, the warden’s vile touch—haunted my every breath, but Darian’s vow, “No one will hurt you again,” echoed louder. His pack had torn through that hell to save me, but the cost of trust was a currency I’d long spent. My escape attempt, thwarted by my own frail body, had landed me back here, under his watchful gaze.
 
-I slipped from the bed, my bare feet silent on the cold floor, the hospital gown whispering against my thighs. The window was cracked open, letting in the night’s breath—pine, damp earth, and something wilder, something that smelled like him. My pulse quickened, a reckless heat pooling low in my belly. I didn’t know if it was Lunara or my own buried hunger, but I needed to feel alive, to burn away the scars of my cage.
+“You don’t know me,” I growled, my hands gripping the bed, nails digging into the sheet. The cold metal frame pressed against my spine, and I moaned, my core throbbing with a need I despised. Darian’s eyes darkened, his gaze predatory yet tender, and I felt exposed, desired in a way that both terrified and thrilled me. “I want to,” he murmured, his hand sliding to my wrist, pulling me closer. The heat of his touch was a storm, and I gasped, my body trembling with a need I hated myself for feeling.
 
-The forest beyond the pack’s compound swallowed me whole, its shadows a lover’s embrace. I shed the gown, my skin prickling under the moon’s gaze, every nerve alight with anticipation. My steps were unsteady, my body still weak, but the air was electric, and I ran, the earth kissing my soles, urging me deeper. That’s when I sensed him—Darian, his presence a storm at my back, his scent flooding my senses like a drug.
+The heart monitor beeped sharply, its rhythm spiking with my pulse, shattering the moment. Darian froze, his fingers still teasing my wrist, his breath hot against my temple. I rocked against the mattress, my moans loud and unrestrained, chasing the friction to drown out the fear of my past catching up. “You can’t run from this,” Darian whispered, his voice thick with concern, his fingers lingering on my skin, coaxing another needy whimper from my lips.
 
-“You’re not running from me, are you, little wolf?” His voice was a low growl, rich with promise, cutting through the night. I turned, my breath catching as he stepped into the moonlight, his black hair tousled, his shirt unbuttoned to reveal a chest carved from granite. His eyes, gold-flecked and predatory, devoured me, igniting a fire that licked up my spine.
+The clinic door creaked, Finn’s blonde head appearing with a clipboard in hand. “Her labs are improving,” he said, his blue eyes flicking between us, sensing the tension. I sank back, pulling the sheet tighter, my heart still racing. Darian’s gaze held mine, a silent promise, but the voices in my head—Damaged. Unwanted. Run.—screamed louder. As Finn adjusted my IV, I closed my eyes, the scent of pine lingering, a fragile tether to a man I couldn’t trust, yet couldn’t resist.
 
-“I’m not running,” I whispered, my voice hoarse from disuse, but steady with defiance. His gaze raked over me, lingering on the curve of my hips, the bare expanse of my skin, and I felt exposed, desired, a flame ready to blaze.
-
-“You’re playing with fire,” he murmured, closing the distance, his body heat a furnace against my chilled skin. “You’re not healed yet, Seren.” His fingers brushed my arm, a deliberate tease that sent shivers racing through me. My knees trembled, but I leaned into him, my body betraying my need.
-
-“I don’t care,” I breathed, my voice raw, my hands finding his chest, nails grazing his skin. “I need to feel something. I need you.” His breath hitched, a low growl rumbling in his throat as his hand slid to my waist, pulling me flush against him. The hard evidence of his desire pressed against me, and I gasped, my core throbbing with a hunger I couldn’t deny.
-
-“You don’t know what you’re asking,” he growled, his lips grazing my ear, his breath hot and maddening. “You’re awakening things in me, little wolf.” His fingers trailed lower, skimming the sensitive skin above my thighs, teasing where I burned most. I moaned, soft and unrestrained, my head falling back as he pressed closer, his touch a spark to my kindling.
-
-“Please,” I gasped, my voice trembling with want. “I need you. Make me feel alive.” The words were a surrender, bold and desperate, unleashing something primal in him. His mouth claimed mine, a hungry kiss that stole my breath, his tongue demanding as his fingers dipped between my thighs, teasing my heat with slow, deliberate strokes.
-
-He lifted me, my legs wrapping around his waist, the rough bark of a tree biting into my back as he pinned me there. His arousal pressed against me, urgent and hot, and I rocked against him, chasing the friction, my breath ragged. “You’re so ready for me,” he growled, his voice thick with lust, his fingers curling inside me, pushing me toward the edge. “Gonna make you mine, Seren.”
-
-I was unraveling, my body a live wire, every nerve screaming with need. But a sharp howl pierced the night—a wolf’s cry, distant but urgent, a reminder of the pack beyond our haze of desire. Darian froze, his breath hot against my skin, his fingers still inside me, leaving me aching, unfulfilled.
-
-“Not here,” he growled, his eyes blazing with a promise of more. “Not yet.” He pulled back, leaving me trembling, my body crying out for release, my mind a fog of want.
-
-“Click the button, Seren,” he murmured, his lips curling into a wicked smirk, his voice dripping with sin. “And I’ll give you everything you’re begging for.”
-
-My pulse thundered, my body throbbing in torturous limbo...
+I needed to escape. But where could I go when the darkness was inside me?"
     `
     ,
     titleImage: WhispersInTheDarkBanner,
