@@ -5,10 +5,11 @@ import {
   useScroll,
   useSpring,
   useMotionValueEvent,
+  AnimatePresence,
 } from "framer-motion";
 import "../styles/animations.css";
 import { CONFIGS } from "../data/configs";
-import { useState } from "react";
+import { useEffect, useState } from "react";
 import clsx from "clsx";
 import styles from "./StoryView.module.scss";
 
@@ -32,6 +33,7 @@ export function StoryView({
   onCallToAction,
 }: StoryViewProps) {
   const [headerImage, setHeaderImage] = useState(story.image);
+  const [showCTA, setShowCTA] = useState(true);
   const { scrollY } = useScroll();
 
   useMotionValueEvent(scrollY, "change", (latest) => {
@@ -52,6 +54,14 @@ export function StoryView({
 
   const titleOpacity = useTransform(scrollY, [0, 100], [1, 0]);
   const titleY = useTransform(scrollY, [0, 100], [0, -20]);
+
+  useEffect(() => {
+  const timeout = setTimeout(() => {
+    setShowCTA(true);
+  }, 8000);
+
+  return () => clearTimeout(timeout); // cleanup
+}, []);
 
   return (
     <motion.div
@@ -247,28 +257,38 @@ export function StoryView({
         //#region CTA Button
       }
       {/* CTA Button */}
-      <motion.div
-        className={clsx(
-          styles.CTA_Button,
-          "fixed bottom-0 left-0 right-0 z-10 text-center"
-        )}
-        style={CONFIGS.Layout.Options.isUseBannerMode
+     <AnimatePresence>
+  {showCTA && (
+    <motion.div 
+      className={clsx(
+        styles.CTA_Button,
+        "fixed bottom-0 left-0 right-0 z-10 text-center opacity-0"
+      )}
+      style={
+        CONFIGS.Layout.Options.isUseBannerMode
           ? { backgroundColor: "rgba(0,0,0,1)" }
           : undefined
-        }
-        initial={{ y: 50, opacity: 0 }}
-        animate={{ y: 0, opacity: 1 }}
-        transition={{ duration: 0.1, delay: 0.2 }}
+      }
+      initial={{ y: 50, opacity: 0 }}
+      animate={{ y: 0, opacity: 1 }}
+      exit={{ y: 50, opacity: 0 }}
+      transition={{ duration: 0.4 }}
+    >
+      <motion.div
+        onClick={onCallToAction}
+        className="px-8 opacity-0 sm:px-12 py-2 sm:py-4 text-xl sm:text-4xl font-semibold text-black bg-yellow-300 rounded-xl mx-6"
+        whileHover={{ scale: 1.05 }}
+        whileTap={{ scale: 0.95 }}
+        initial={{ opacity: 0 }}
+        animate={{ opacity: 1 }}
+        exit={{ opacity: 0 }}
+        transition={{ duration: 0.4 }}
       >
-        <motion.div
-          onClick={onCallToAction}
-          className=" px-8 sm:px-12 py-2 sm:py-4 text-xl sm:text-4xl font-semibold text-black bg-yellow-300 rounded-xl mx-6"
-          whileHover={{ scale: 1.05 }}
-          whileTap={{ scale: 0.95 }}
-        >
-          Continue Reading
-        </motion.div>
+        Continue Reading
       </motion.div>
+    </motion.div>
+  )}
+</AnimatePresence>
       {
         //#endregion
       }

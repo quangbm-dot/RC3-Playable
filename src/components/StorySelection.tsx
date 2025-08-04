@@ -44,8 +44,8 @@ export function StorySelection({
             story={selectedStory}
             onBack={handleBack}
             onCallToAction={onCallToAction}
-            // darkMode={darkMode}
-            // onDarkModeToggle={onDarkModeToggle}
+          // darkMode={darkMode}
+          // onDarkModeToggle={onDarkModeToggle}
           />
         ) : (
           <motion.div
