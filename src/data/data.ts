@@ -10,30 +10,30 @@ import moonboundImg from "../assets/Cover_RC1/Creative_VuNQ/Moonbound.jpg";
 import alphasRejectedObsessionImg from "../assets/Cover_RC1/Creative_VuNQ/alphas-rejected-obsession.jpg";
 import bloodAndBruisesTitleImg from "../assets/Cover_RC1/TitleImage/bannerTest.png";
 
-import theScarsSheCarriesImg from "../assets/v9-rc2/the-scars-she-carries.png";
+import theScarsSheCarriesImg from "../assets/v9-rc2/the-scars-she-carries.gif";
 import theScarsSheCarriesBanner from "../assets/v9-rc2/the-scars-she-carries-banner.png";
 import theScarsSheCarriesBannerText from "../assets/v9-rc2/the-scars-she-carries-text-banner.png";
-import theScarsSheCarriesImgTextRemove from "../assets/v9-rc2/the-scars-she-carries.png";
+import theScarsSheCarriesImgTextRemove from "../assets/v9-rc2/the-scars-she-carries.gif";
 
-import TheSilentWolfsReckoningImg from "../assets/v9-rc2/the-silent-wolfs-reckoning.png";
+import TheSilentWolfsReckoningImg from "../assets/v9-rc2/the-silent-wolfs-reckoning.gif";
 import TheSilentWolfsReckoningBanner from "../assets/v9-rc2/the-silent-wolfs-reckoning-banner.png";
 import TheSilentWolfsReckoningBannerText from "../assets/v9-rc2/the-silent-wolfs-reckoning-text-banner.png";
-import TheSilentWolfsReckoningImgTextRemove from "../assets/v9-rc2/the-silent-wolfs-reckoning.png";
+import TheSilentWolfsReckoningImgTextRemove from "../assets/v9-rc2/the-silent-wolfs-reckoning.gif";
 
-import WhispersInTheDarkImg from "../assets/v9-rc2/whispers-in-the-dark.png";
+import WhispersInTheDarkImg from "../assets/v9-rc2/whispers-in-the-dark.gif";
 import WhispersInTheDarkBanner from "../assets/v9-rc2/whispers-in-the-dark-banner.png";
 import WhispersInTheDarkBannerText from "../assets/v9-rc2/whispers-in-the-dark-text-banner.png";
-import WhispersInTheDarkImgTextRemove from "../assets/v9-rc2/whispers-in-the-dark.png";
+import WhispersInTheDarkImgTextRemove from "../assets/v9-rc2/whispers-in-the-dark.gif";
 
-import BrandByTheCrownImg from "../assets/v9-rc2/branded-by-the-crown.png";
+import BrandByTheCrownImg from "../assets/v9-rc2/branded-by-the-crown.gif";
 import BrandByTheCrownBanner from "../assets/v9-rc2/branded-by-the-crown-banner.png";
 import BrandByTheCrownBannerText from "../assets/v9-rc2/branded-by-the-crown-text-banner.png";
-import BrandByTheCrownImgTextRemove from "../assets/v9-rc2/branded-by-the-crown.png";
+import BrandByTheCrownImgTextRemove from "../assets/v9-rc2/branded-by-the-crown.gif";
 
-import theArtOfRuinImg from "../assets/v9-rc2/the-art-of-ruin.png";
+import theArtOfRuinImg from "../assets/v9-rc2/the-art-of-ruin.gif";
 import theArtOfRuinBanner from "../assets/v9-rc2/the-art-of-ruin-banner.png";
 import theArtOfRuinBannerText from "../assets/v9-rc2/the-art-of-ruin-text-banner.png";
-import theArtOfRuinImgTextRemove from "../assets/v9-rc2/the-art-of-ruin.png";
+import theArtOfRuinImgTextRemove from "../assets/v9-rc2/the-art-of-ruin.gif";
 import type { StoryPath } from "../types";
 
 export const bloodAndBruises: StoryPath = {
@@ -158,7 +158,7 @@ export const WhispersInTheDark: StoryPath = {
     image: WhispersInTheDarkImg,
     imageTextRemove: WhispersInTheDarkImgTextRemove,
     contentRewrite: `
-"Never Ending Light
+Never Ending Light
 
 “Why won’t you speak, Seren?” The question hung in the air, sharp and heavy, like the scent of pine lingering in the sterile clinic room. I froze, my fingers clutching the thin hospital sheet, its coarse weave biting into my palms. I was Seren Vale, twenty-four, a broken omega clawing her way back from a decade of darkness, my voice stolen by years of torment. My breath hitched, a soft moan escaping as Darian’s scent—rich loam and crisp pine—flooded my senses, stirring a restless heat in my core. The air grew thick, his presence a live wire, making my thighs clench. He stood by the bed, his broad frame casting a shadow, his emerald-amber eyes locking onto mine with an intensity that made my pulse race. “I’m not your enemy,” he murmured, stepping closer, his boots scuffing the linoleum. His calloused hand brushed my knuckles, teasing my skin, and I gasped, a needy whimper slipping free as electric sparks shot through me. “Tell me what you need,” he whispered, his voice low, his breath warm against my ear, igniting a forbidden ache I couldn’t ignore.
 

@@ -18,7 +18,7 @@ export class CONFIGS {
             isUseBgGradient: false,
             isUseDarkMode: false,
             isHasNav: false,
-            isUseBannerMode: true,
+            isUseBannerMode: false,
         },
 
         fullCorverBook: {
