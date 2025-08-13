@@ -1,5 +1,6 @@
 import { StorySelection } from './components/StorySelection';
-import openLinkApp from './data/openLinkApp'; 
+import { CONFIGS } from './data/configs';
+import openLinkApp from './data/openLinkApp';
 import { MockData } from './mockData';
 // import { useState, useEffect } from 'react';
 // import { context } from './provider/Provider';
@@ -36,12 +37,21 @@ function App() {
     openLinkApp();
   };
 
+  const root = document.documentElement;
+  const { Font } = CONFIGS.Layout;
+
+  if (Font.Merriweather) {
+    root.setAttribute('data-font', 'merriweather');
+  } else {
+    root.setAttribute('data-font', 'default');
+  }
+
   return (
     <StorySelection
       data={MockData}
       onCallToAction={handleCallToAction}
-      // darkMode={darkMode}
-      // onDarkModeToggle={() => setDarkMode(!darkMode)}
+    // darkMode={darkMode}
+    // onDarkModeToggle={() => setDarkMode(!darkMode)}
     />
   );
 }

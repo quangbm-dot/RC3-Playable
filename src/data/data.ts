@@ -9,6 +9,10 @@ import whispersOfTheVeilImg from "../assets/Cover_RC1/Creative_VuNQ/whispers-of-
 import moonboundImg from "../assets/Cover_RC1/Creative_VuNQ/Moonbound.jpg";
 import alphasRejectedObsessionImg from "../assets/Cover_RC1/Creative_VuNQ/alphas-rejected-obsession.jpg";
 import bloodAndBruisesTitleImg from "../assets/Cover_RC1/TitleImage/bannerTest.png";
+
+import ribbonImg from "../assets/Stories/Img/banner-chapter.png";
+import storyTitleImg from "../assets/Stories/Img/cover-name.png";
+
 import type { StoryPath } from "../types";
 
 export const bloodAndBruises: StoryPath = {
@@ -107,8 +111,12 @@ Just like Papa would have wanted from his tough girl.
 
 “He’s right, sweet girl. You can call us if you ever need us,” Roman adds, emerging from the house and joining us. Finn appears right behind him.
 
-Oh, great. Here are all three dumbasses.`
+Oh, great. Here are all three dumbasses.`,
+    ribbon: ribbonImg,
+    storyTitile: storyTitleImg,
+    blurb: `“Congratulations, Elena. I hope you and Damien are very happy together,” Mom says, her voice trembling slightly, a mixture of joy and sorrow woven into her words. She pulls me into a tight embrace, her fragile frame trembling against mine.
 
+“Thanks, Mom,” I whisper, my voice barely audible over the lump in my throat.`
 }
 
 export const fracturedFoundations: StoryPath = {
@@ -175,10 +183,15 @@ She rose slowly, her smirk unwavering. “Just stay away from Kael. Don’t hurt
 I slammed the door behind her, the sound echoing in the empty office. I sank into my chair, my head in my hands. He’d moved on. I couldn’t help but laugh bitterly. Here I was, still struggling to let go, while he’d built a new life without me.
 
 The door creaked open, and I looked up, my breath catching in my throat. There he stood, his green eyes as intense as ever. Kael. The man who’d once been my everything. He sat across from me, his gaze piercing. I braced myself for the confrontation, unsure if I could find the words to speak."
-    `
+    `,
+    ribbon: ribbonImg,
+    storyTitile: storyTitleImg,
+    blurb: `“Congratulations, Elena. I hope you and Damien are very happy together,” Mom says, her voice trembling slightly, a mixture of joy and sorrow woven into her words. She pulls me into a tight embrace, her fragile frame trembling against mine.
+
+“Thanks, Mom,” I whisper, my voice barely audible over the lump in my throat.`
 }
 
-export const boundToTheAlphaTwins: StoryPath  = {
+export const boundToTheAlphaTwins: StoryPath = {
     name: "Bound To The Alpha Twins",
     image: boundToTheAlphaTwinsImg,
     titleImage: bloodAndBruisesTitleImg,
@@ -252,7 +265,12 @@ Panic surged through me as I scrambled to my feet, my mind racing. The man’s e
 Before I could recover, his boot connected with my stomach, stealing the breath from my lungs. I curled into a ball, tears streaming down my face as he stood over me, his eyes cold and merciless.
 
 “I’m going to show you exactly how worthless you are,” he growled, his voice a death sentence. And in that moment, I knew—I wasn’t going to survive this."
-    `
+    `,
+    ribbon: ribbonImg,
+    storyTitile: storyTitleImg,
+    blurb: `“Congratulations, Elena. I hope you and Damien are very happy together,” Mom says, her voice trembling slightly, a mixture of joy and sorrow woven into her words. She pulls me into a tight embrace, her fragile frame trembling against mine.
+
+“Thanks, Mom,” I whisper, my voice barely audible over the lump in my throat.`
 }
 
 export const wolflessMate: StoryPath = {
@@ -355,7 +373,12 @@ I stayed quiet, my mind racing. I wasn’t Luna material. I was barely a warrior
 Half an hour later, I was fully dressed in the black dress Zara had picked for me. ""Let’s go!"" she said, grabbing my arm and pulling me out of the room.
 
 What happened at the pack dance would haunt me for the rest of my life."
-    `
+    `,
+    ribbon: ribbonImg,
+    storyTitile: storyTitleImg,
+    blurb: `“Congratulations, Elena. I hope you and Damien are very happy together,” Mom says, her voice trembling slightly, a mixture of joy and sorrow woven into her words. She pulls me into a tight embrace, her fragile frame trembling against mine.
+
+“Thanks, Mom,” I whisper, my voice barely audible over the lump in my throat.`
 }
 
 export const whispersOfTheVeil: StoryPath = {
@@ -430,7 +453,12 @@ I directed the team, prioritizing the most critical cases. But my focus was draw
 He whispered something, his voice barely audible. I leaned closer, my heart pounding. His lips moved again, and then he flatlined. The word lingered in the air, a question and a revelation.
 
 ‘Pair?’"
-    `
+    `,
+    ribbon: ribbonImg,
+    storyTitile: storyTitleImg,
+    blurb: `“Congratulations, Elena. I hope you and Damien are very happy together,” Mom says, her voice trembling slightly, a mixture of joy and sorrow woven into her words. She pulls me into a tight embrace, her fragile frame trembling against mine.
+
+“Thanks, Mom,” I whisper, my voice barely audible over the lump in my throat.`
 }
 
 export const theBrandedQueen: StoryPath = {
@@ -537,7 +565,12 @@ She worked fast. Set me facedown. Laid out supplies.
 I barely felt the needle.
 
 Then the dark closed in."
-    `
+    `,
+    ribbon: ribbonImg,
+    storyTitile: storyTitleImg,
+    blurb: `“Congratulations, Elena. I hope you and Damien are very happy together,” Mom says, her voice trembling slightly, a mixture of joy and sorrow woven into her words. She pulls me into a tight embrace, her fragile frame trembling against mine.
+
+“Thanks, Mom,” I whisper, my voice barely audible over the lump in my throat.`
 }
 
 export const theGildedCage: StoryPath = {
@@ -589,7 +622,12 @@ Elara hesitated, her heart pounding wildly in her chest. She knew there was no e
 
 Elara’s stomach churned as the auctioneer continued, his words painting her as nothing more than a commodity. She stole a glance at Dante, her eyes blazing with fury and despair. But he stood impassive, a spectator to her suffering. The bidding began, each call raising the price of her freedom, each voice a testament to the cruelty of the world she had been thrust into. Finally, the gavel fell, and the auctioneer’s voice rang out: ‘Sold!’
 "
-    `
+    `,
+    ribbon: ribbonImg,
+    storyTitile: storyTitleImg,
+    blurb: `“Congratulations, Elena. I hope you and Damien are very happy together,” Mom says, her voice trembling slightly, a mixture of joy and sorrow woven into her words. She pulls me into a tight embrace, her fragile frame trembling against mine.
+
+“Thanks, Mom,” I whisper, my voice barely audible over the lump in my throat.`
 }
 
 export const invisibleBloodlines: StoryPath = {
@@ -626,7 +664,12 @@ The situation escalated as LILA demanded ELARA intervene, oblivious to the fact 
 Realizing she was out of options, ELARA turned to JACK, one of the warriors. ""Do any of you have JAKE’s number?"" JACK nodded. ""My little brother SAM has it. They’re on the hockey team together."" ELARA hesitated, then asked JACK to call SAM and see if he could distract JAKE. ""Maybe get him out on the ice or something,"" she suggested.
 
 As JACK made the call, ELARA leaned back in her seat, her thoughts drifting. She hated having to rely on others to clean up her family’s messes, but there was no other choice. For now, she’d just have to wait and hope that SAM could handle it. The forest rolled by outside, and ELARA closed her eyes, letting the rhythm of the road carry her thoughts away."
-    `
+    `,
+    ribbon: ribbonImg,
+    storyTitile: storyTitleImg,
+    blurb: `“Congratulations, Elena. I hope you and Damien are very happy together,” Mom says, her voice trembling slightly, a mixture of joy and sorrow woven into her words. She pulls me into a tight embrace, her fragile frame trembling against mine.
+
+“Thanks, Mom,” I whisper, my voice barely audible over the lump in my throat.`
 }
 
 export const moonbound: StoryPath = {
@@ -753,7 +796,12 @@ He watched her from afar—surrounded by pups, glowing with warmth. Every moment
 He would wait. Watch. And when the time was right, he would speak to her.
 
 He would not leave without her."
-    `
+    `,
+    ribbon: ribbonImg,
+    storyTitile: storyTitleImg,
+    blurb: `“Congratulations, Elena. I hope you and Damien are very happy together,” Mom says, her voice trembling slightly, a mixture of joy and sorrow woven into her words. She pulls me into a tight embrace, her fragile frame trembling against mine.
+
+“Thanks, Mom,” I whisper, my voice barely audible over the lump in my throat.`
 }
 
 export const alphasRejectedObsession: StoryPath = {
@@ -798,7 +846,12 @@ She found a small, secluded cottage nestled in the woods outside the city – a 
 The quiet solitude was a stark contrast to the frenetic energy of her previous life. The forest, ancient and whispering with secrets, offered a different kind of energy, a raw, untamed power that resonated deep within her. It was here, amidst the rustling leaves and the dappled sunlight filtering through the canopy, that Selena began to truly discover herself. She started to sense the faintest flicker of power within her, a raw energy that she had never known she possessed – the dormant power of her Lunar Alpha bloodline, awakening.
 
 At first, it was subtle; a heightened awareness of her surroundings, an uncanny ability to sense the emotions of the creatures around her. But as she spent more time in the forest, the power grew, strengthening and evolving, transforming her from a heartbroken omega into something stronger, something more powerful. The forest became her sanctuary, her training ground, and her ally. The trees whispered secrets, the animals offered guidance, and the very earth seemed to hum with a life force that echoed within her own soul. With each passing day, she felt the latent strength within her blossom, empowering her in ways she never imagined. She was not merely an omega, not merely the rejected mate. She was something far more. She was a Lunar Alpha, and her time for reckoning was coming. The humiliation she'd endured in that boardroom would fuel her rise, her transformation. Her spirit, far from being broken, was forging into an unyielding steel, ready to confront her future, whatever it may hold."
-    `
+    `,
+    ribbon: ribbonImg,
+    storyTitile: storyTitleImg,
+    blurb: `“Congratulations, Elena. I hope you and Damien are very happy together,” Mom says, her voice trembling slightly, a mixture of joy and sorrow woven into her words. She pulls me into a tight embrace, her fragile frame trembling against mine.
+
+“Thanks, Mom,” I whisper, my voice barely audible over the lump in my throat.`
 }
 
 

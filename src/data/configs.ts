@@ -14,6 +14,11 @@ export class CONFIGS {
      * @returns dùng layout nào thì set thành layout đó
      */
     static Layout = {
+        Font: {
+            default: false,
+            Merriweather: true,
+        },
+        
         Options: {
             isUseBgGradient: false,
             isUseDarkMode: true,
@@ -32,7 +37,7 @@ export class CONFIGS {
         },
         audioTransition: {
             refUrl: "https://heavy-byte-03094827.figma.site/",
-            isUse: true,
+            isUse: false,
             isWordHightlight: false,
             isParagraphHightlight: true, 
             isShowDarkModeBtn: true,
@@ -40,6 +45,10 @@ export class CONFIGS {
                 {isUse: false},
                 {isUse: true},
             ]
+        },
+        V10_Layout: {
+            isUse: true,
+
         }
     }
 
@@ -50,7 +59,7 @@ export class CONFIGS {
      * @returns configs cho Story
      */
     static Story = {
-        isShowChapterText: false,
+        isShowChapterText: true,
         isChapterHasUnderLine: false,
     }
 }

@@ -61,11 +61,13 @@
 
 
 .CTA_Button {
-  // background-color: rgba(0, 0, 0, 1);
   padding: 12px;
-  animation: scaleBounce 1.5s ease-in-out infinite;
+  // animation: scaleBounce 1.5s ease-in-out infinite;
   display: inline-block;
   transform-origin: center;
+  font-family: GillSans;
+  font-weight: 400;
+  padding: 24px 12px;
 }
 
 
@@ -78,5 +80,40 @@
     transform: scale(1.05);
     /* nhẹ, có thể chỉnh thành 1.01 hoặc 1.05 */
   }
+}
+
+.storyTitle_Wrap {
+  z-index: 100;
+  position: absolute;
+  bottom: -60px;
+  left: 0;
+  right: 0;
+  transform: scale(0.8);
+}
+
+.storyTitle_Wrap img {
+  display: block;
+  margin: auto;
+}
+
+.ribbon_wrap {
+  position: absolute;
+  inset: 0;              /* = top:0; right:0; bottom:0; left:0 */
+  pointer-events: none; /* nếu không cần click */
+  /* overflow: hidden;   // bật nếu muốn cắt 2 mép */
+}
+
+.ribbon {
+  z-index: 100;
+  position: absolute;
+  top: 0; left: 0;
+  transform-origin: top left;
+  /* baseline: scale + offset để đặt đúng vị trí ban đầu */
+  transform: scale(0.45) translateX(-2.5vw) translateY(-2.5vw);
+}
+
+.CTA_btns_inner {
+  // font-family: GillSans;
+  font-weight: 400;
 }
 

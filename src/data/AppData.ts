@@ -2,6 +2,7 @@ import { alphasRejectedObsession, bloodAndBruises, boundToTheAlphaTwins, fractur
 import type { AppData } from '../types';
 import Icon from "../assets/Icon/icon.png";
 
+
 export const Data_Ver7_01: AppData = {
     appIcon: Icon,
     appName: 'RedChapter',
@@ -14,6 +15,9 @@ export const Data_Ver7_01: AppData = {
             image: bloodAndBruises.image,
             chapter1: bloodAndBruises.chapter1,
             titleImage: bloodAndBruises.titleImage,
+            ribbon: whispersOfTheVeil.ribbon,
+            storyTitile: whispersOfTheVeil.storyTitile,
+            blurb: bloodAndBruises.blurb,
         },
         {
             id: '2',
@@ -21,6 +25,9 @@ export const Data_Ver7_01: AppData = {
             image: fracturedFoundations.image,
             chapter1: fracturedFoundations.chapter1,
             titleImage: bloodAndBruises.titleImage,
+            ribbon: whispersOfTheVeil.ribbon,
+            blurb: bloodAndBruises.blurb,
+            storyTitile: whispersOfTheVeil.storyTitile,
         },
         {
             id: '3',
@@ -28,6 +35,9 @@ export const Data_Ver7_01: AppData = {
             image: boundToTheAlphaTwins.image,
             chapter1: boundToTheAlphaTwins.chapter1,
             titleImage: bloodAndBruises.titleImage,
+            ribbon: whispersOfTheVeil.ribbon,
+            blurb: bloodAndBruises.blurb,
+            storyTitile: whispersOfTheVeil.storyTitile
         },
         {
             id: '4',
@@ -35,6 +45,9 @@ export const Data_Ver7_01: AppData = {
             image: wolflessMate.image,
             chapter1: wolflessMate.chapter1,
             titleImage: bloodAndBruises.titleImage,
+            ribbon: whispersOfTheVeil.ribbon,
+            blurb: bloodAndBruises.blurb,
+            storyTitile: whispersOfTheVeil.storyTitile
         },
     ],
 };
@@ -51,6 +64,9 @@ export const Data_Ver7_02: AppData = {
             image: whispersOfTheVeil.image,
             chapter1: whispersOfTheVeil.chapter1,
             titleImage: bloodAndBruises.titleImage,
+            ribbon: whispersOfTheVeil.ribbon,
+            blurb: bloodAndBruises.blurb,
+            storyTitile: whispersOfTheVeil.storyTitile
         },
         {
             id: '2',
@@ -58,6 +74,9 @@ export const Data_Ver7_02: AppData = {
             image: theBrandedQueen.image,
             chapter1: theBrandedQueen.chapter1,
             titleImage: bloodAndBruises.titleImage,
+            ribbon: whispersOfTheVeil.ribbon,
+            blurb: bloodAndBruises.blurb,
+            storyTitile: whispersOfTheVeil.storyTitile
         },
         {
             id: '3',
@@ -65,6 +84,9 @@ export const Data_Ver7_02: AppData = {
             image: theGildedCage.image,
             chapter1: theGildedCage.chapter1,
             titleImage: bloodAndBruises.titleImage,
+            ribbon: whispersOfTheVeil.ribbon,
+            blurb: bloodAndBruises.blurb,
+            storyTitile: whispersOfTheVeil.storyTitile
         },
         {
             id: '4',
@@ -72,6 +94,9 @@ export const Data_Ver7_02: AppData = {
             image: invisibleBloodlines.image,
             chapter1: invisibleBloodlines.chapter1,
             titleImage: bloodAndBruises.titleImage,
+            ribbon: whispersOfTheVeil.ribbon,
+            blurb: bloodAndBruises.blurb,
+            storyTitile: whispersOfTheVeil.storyTitile
         },
     ],
 };
@@ -88,6 +113,9 @@ export const Data_Ver7_03: AppData = {
             image: wolflessMate.image,
             chapter1: wolflessMate.chapter1,
             titleImage: bloodAndBruises.titleImage,
+            ribbon: whispersOfTheVeil.ribbon,
+            blurb: bloodAndBruises.blurb,
+            storyTitile: whispersOfTheVeil.storyTitile
         },
         {
             id: '2',
@@ -95,6 +123,9 @@ export const Data_Ver7_03: AppData = {
             image: moonbound.image,
             chapter1: moonbound.chapter1,
             titleImage: bloodAndBruises.titleImage,
+            ribbon: whispersOfTheVeil.ribbon,
+            blurb: bloodAndBruises.blurb,
+            storyTitile: whispersOfTheVeil.storyTitile
         },
         {
             id: '3',
@@ -102,6 +133,9 @@ export const Data_Ver7_03: AppData = {
             image: invisibleBloodlines.image,
             chapter1: invisibleBloodlines.chapter1,
             titleImage: bloodAndBruises.titleImage,
+            ribbon: whispersOfTheVeil.ribbon,
+            blurb: bloodAndBruises.blurb,
+            storyTitile: whispersOfTheVeil.storyTitile
         },
         {
             id: '4',
@@ -109,6 +143,9 @@ export const Data_Ver7_03: AppData = {
             image: theBrandedQueen.image,
             chapter1: theBrandedQueen.chapter1,
             titleImage: bloodAndBruises.titleImage,
+            ribbon: whispersOfTheVeil.ribbon,
+            blurb: bloodAndBruises.blurb,
+            storyTitile: whispersOfTheVeil.storyTitile
         },
     ],
 };
@@ -125,6 +162,9 @@ export const Data_Ver7_04: AppData = {
             image: theGildedCage.image,
             chapter1: theGildedCage.chapter1,
             titleImage: bloodAndBruises.titleImage,
+            ribbon: whispersOfTheVeil.ribbon,
+            blurb: bloodAndBruises.blurb,
+            storyTitile: whispersOfTheVeil.storyTitile
         },
         {
             id: '2',
@@ -132,6 +172,9 @@ export const Data_Ver7_04: AppData = {
             image: alphasRejectedObsession.image,
             chapter1: alphasRejectedObsession.chapter1,
             titleImage: bloodAndBruises.titleImage,
+            ribbon: whispersOfTheVeil.ribbon,
+            blurb: bloodAndBruises.blurb,
+            storyTitile: whispersOfTheVeil.storyTitile
         },
         {
             id: '3',
@@ -139,6 +182,9 @@ export const Data_Ver7_04: AppData = {
             image: whispersOfTheVeil.image,
             chapter1: whispersOfTheVeil.chapter1,
             titleImage: bloodAndBruises.titleImage,
+            ribbon: whispersOfTheVeil.ribbon,
+            blurb: bloodAndBruises.blurb,
+            storyTitile: whispersOfTheVeil.storyTitile
         },
         {
             id: '4',
@@ -146,6 +192,9 @@ export const Data_Ver7_04: AppData = {
             image: boundToTheAlphaTwins.image,
             chapter1: boundToTheAlphaTwins.chapter1,
             titleImage: bloodAndBruises.titleImage,
+            ribbon: whispersOfTheVeil.ribbon,
+            blurb: bloodAndBruises.blurb,
+            storyTitile: whispersOfTheVeil.storyTitile
         },
     ],
 };
@@ -162,6 +211,9 @@ export const Data_Ver7_05: AppData = {
             image: bloodAndBruises.image,
             chapter1: bloodAndBruises.chapter1,
             titleImage: bloodAndBruises.titleImage,
+            ribbon: whispersOfTheVeil.ribbon,
+            blurb: bloodAndBruises.blurb,
+            storyTitile: whispersOfTheVeil.storyTitile
         },
         {
             id: '2',
@@ -169,6 +221,9 @@ export const Data_Ver7_05: AppData = {
             image: moonbound.image,
             chapter1: moonbound.chapter1,
             titleImage: bloodAndBruises.titleImage,
+            ribbon: whispersOfTheVeil.ribbon,
+            blurb: bloodAndBruises.blurb,
+            storyTitile: whispersOfTheVeil.storyTitile
         },
         {
             id: '3',
@@ -176,6 +231,9 @@ export const Data_Ver7_05: AppData = {
             image: whispersOfTheVeil.image,
             chapter1: whispersOfTheVeil.chapter1,
             titleImage: bloodAndBruises.titleImage,
+            ribbon: whispersOfTheVeil.ribbon,
+            blurb: bloodAndBruises.blurb,
+            storyTitile: whispersOfTheVeil.storyTitile
         },
         {
             id: '4',
@@ -183,6 +241,9 @@ export const Data_Ver7_05: AppData = {
             image: fracturedFoundations.image,
             chapter1: fracturedFoundations.chapter1,
             titleImage: bloodAndBruises.titleImage,
+            ribbon: whispersOfTheVeil.ribbon,
+            blurb: bloodAndBruises.blurb,
+            storyTitile: whispersOfTheVeil.storyTitile
         },
     ],
 };
