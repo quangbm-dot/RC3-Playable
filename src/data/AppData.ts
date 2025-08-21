@@ -1,249 +1,75 @@
-import { alphasRejectedObsession, bloodAndBruises, boundToTheAlphaTwins, fracturedFoundations, invisibleBloodlines, moonbound, theBrandedQueen, theGildedCage, whispersOfTheVeil, wolflessMate } from './data';
+import {obsessionDenied} from './data';
 import type { AppData } from '../types';
 import Icon from "../assets/Icon/icon.png";
 
 
 export const Data_Ver7_01: AppData = {
     appIcon: Icon,
-    appName: 'RedChapter',
+    appName: 'Fantales',
     appSubtitle: 'Best Romance Stories',
     titleText: 'Choose Your Story',
     stories: [
+        // {
+        //     id: '6',
+        //     name: '',
+        //     image: theScarsSheCarries.image,
+        //     chapter1: theScarsSheCarries.chapter1,
+        //     chapter2: theScarsSheCarries.chapter2,
+        //     chapter3: theScarsSheCarries.chapter3,
+        //     titleImage: theScarsSheCarries.titleImage,
+        //     ribbon: theScarsSheCarries.ribbon,
+        //     blurb: theScarsSheCarries.blurb,
+        //     storyTitle: theScarsSheCarries.storyTitle
+        // },
+        // {
+        //     id: '5',
+        //     name: '',
+        //     image: theSilentWolfSReckoning.image,
+        //     chapter1: theSilentWolfSReckoning.chapter1,
+        //     chapter2: theSilentWolfSReckoning.chapter2,
+        //     chapter3: theSilentWolfSReckoning.chapter3,
+        //     titleImage: theSilentWolfSReckoning.titleImage,
+        //     ribbon: theSilentWolfSReckoning.ribbon,
+        //     blurb: theSilentWolfSReckoning.blurb,
+        //     storyTitle: theSilentWolfSReckoning.storyTitle
+        // },
+        // {
+        //     id: '7',
+        //     name: '',
+        //     image: obsessionDenied.image,
+        //     chapter1: obsessionDenied.chapter1,
+        //     chapter2: obsessionDenied.chapter2,
+        //     chapter3: obsessionDenied.chapter3,
+        //     titleImage: obsessionDenied.titleImage,
+        //     ribbon: obsessionDenied.ribbon,
+        //     blurb: obsessionDenied.blurb,
+        //     storyTitle: obsessionDenied.storyTitle
+        // }
+        
+        
         {
-            id: '1',
+            id: '7',
             name: '',
-            image: bloodAndBruises.image,
-            chapter1: bloodAndBruises.chapter1,
-            titleImage: bloodAndBruises.titleImage,
-            ribbon: whispersOfTheVeil.ribbon,
-            storyTitile: whispersOfTheVeil.storyTitile,
-            blurb: bloodAndBruises.blurb,
-        },
-        {
-            id: '2',
-            name: '',
-            image: fracturedFoundations.image,
-            chapter1: fracturedFoundations.chapter1,
-            titleImage: bloodAndBruises.titleImage,
-            ribbon: whispersOfTheVeil.ribbon,
-            blurb: bloodAndBruises.blurb,
-            storyTitile: whispersOfTheVeil.storyTitile,
-        },
-        {
-            id: '3',
-            name: '',
-            image: boundToTheAlphaTwins.image,
-            chapter1: boundToTheAlphaTwins.chapter1,
-            titleImage: bloodAndBruises.titleImage,
-            ribbon: whispersOfTheVeil.ribbon,
-            blurb: bloodAndBruises.blurb,
-            storyTitile: whispersOfTheVeil.storyTitile
-        },
-        {
-            id: '4',
-            name: '',
-            image: wolflessMate.image,
-            chapter1: wolflessMate.chapter1,
-            titleImage: bloodAndBruises.titleImage,
-            ribbon: whispersOfTheVeil.ribbon,
-            blurb: bloodAndBruises.blurb,
-            storyTitile: whispersOfTheVeil.storyTitile
-        },
-    ],
-};
-
-export const Data_Ver7_02: AppData = {
-    appIcon: Icon,
-    appName: 'RedChapter',
-    appSubtitle: 'Best Romance Stories',
-    titleText: 'Choose Your Story',
-    stories: [
-        {
-            id: '1',
-            name: '',
-            image: whispersOfTheVeil.image,
-            chapter1: whispersOfTheVeil.chapter1,
-            titleImage: bloodAndBruises.titleImage,
-            ribbon: whispersOfTheVeil.ribbon,
-            blurb: bloodAndBruises.blurb,
-            storyTitile: whispersOfTheVeil.storyTitile
-        },
-        {
-            id: '2',
-            name: '',
-            image: theBrandedQueen.image,
-            chapter1: theBrandedQueen.chapter1,
-            titleImage: bloodAndBruises.titleImage,
-            ribbon: whispersOfTheVeil.ribbon,
-            blurb: bloodAndBruises.blurb,
-            storyTitile: whispersOfTheVeil.storyTitile
-        },
-        {
-            id: '3',
-            name: '',
-            image: theGildedCage.image,
-            chapter1: theGildedCage.chapter1,
-            titleImage: bloodAndBruises.titleImage,
-            ribbon: whispersOfTheVeil.ribbon,
-            blurb: bloodAndBruises.blurb,
-            storyTitile: whispersOfTheVeil.storyTitile
-        },
-        {
-            id: '4',
-            name: '',
-            image: invisibleBloodlines.image,
-            chapter1: invisibleBloodlines.chapter1,
-            titleImage: bloodAndBruises.titleImage,
-            ribbon: whispersOfTheVeil.ribbon,
-            blurb: bloodAndBruises.blurb,
-            storyTitile: whispersOfTheVeil.storyTitile
-        },
-    ],
-};
-
-export const Data_Ver7_03: AppData = {
-    appIcon: Icon,
-    appName: 'RedChapter',
-    appSubtitle: 'Best Romance Stories',
-    titleText: 'Choose Your Story',
-    stories: [
-        {
-            id: '1',
-            name: '',
-            image: wolflessMate.image,
-            chapter1: wolflessMate.chapter1,
-            titleImage: bloodAndBruises.titleImage,
-            ribbon: whispersOfTheVeil.ribbon,
-            blurb: bloodAndBruises.blurb,
-            storyTitile: whispersOfTheVeil.storyTitile
-        },
-        {
-            id: '2',
-            name: '',
-            image: moonbound.image,
-            chapter1: moonbound.chapter1,
-            titleImage: bloodAndBruises.titleImage,
-            ribbon: whispersOfTheVeil.ribbon,
-            blurb: bloodAndBruises.blurb,
-            storyTitile: whispersOfTheVeil.storyTitile
-        },
-        {
-            id: '3',
-            name: '',
-            image: invisibleBloodlines.image,
-            chapter1: invisibleBloodlines.chapter1,
-            titleImage: bloodAndBruises.titleImage,
-            ribbon: whispersOfTheVeil.ribbon,
-            blurb: bloodAndBruises.blurb,
-            storyTitile: whispersOfTheVeil.storyTitile
-        },
-        {
-            id: '4',
-            name: '',
-            image: theBrandedQueen.image,
-            chapter1: theBrandedQueen.chapter1,
-            titleImage: bloodAndBruises.titleImage,
-            ribbon: whispersOfTheVeil.ribbon,
-            blurb: bloodAndBruises.blurb,
-            storyTitile: whispersOfTheVeil.storyTitile
-        },
-    ],
-};
-
-export const Data_Ver7_04: AppData = {
-    appIcon: Icon,
-    appName: 'RedChapter',
-    appSubtitle: 'Best Romance Stories',
-    titleText: 'Choose Your Story',
-    stories: [
-        {
-            id: '1',
-            name: '',
-            image: theGildedCage.image,
-            chapter1: theGildedCage.chapter1,
-            titleImage: bloodAndBruises.titleImage,
-            ribbon: whispersOfTheVeil.ribbon,
-            blurb: bloodAndBruises.blurb,
-            storyTitile: whispersOfTheVeil.storyTitile
-        },
-        {
-            id: '2',
-            name: '',
-            image: alphasRejectedObsession.image,
-            chapter1: alphasRejectedObsession.chapter1,
-            titleImage: bloodAndBruises.titleImage,
-            ribbon: whispersOfTheVeil.ribbon,
-            blurb: bloodAndBruises.blurb,
-            storyTitile: whispersOfTheVeil.storyTitile
-        },
-        {
-            id: '3',
-            name: '',
-            image: whispersOfTheVeil.image,
-            chapter1: whispersOfTheVeil.chapter1,
-            titleImage: bloodAndBruises.titleImage,
-            ribbon: whispersOfTheVeil.ribbon,
-            blurb: bloodAndBruises.blurb,
-            storyTitile: whispersOfTheVeil.storyTitile
-        },
-        {
-            id: '4',
-            name: '',
-            image: boundToTheAlphaTwins.image,
-            chapter1: boundToTheAlphaTwins.chapter1,
-            titleImage: bloodAndBruises.titleImage,
-            ribbon: whispersOfTheVeil.ribbon,
-            blurb: bloodAndBruises.blurb,
-            storyTitile: whispersOfTheVeil.storyTitile
-        },
-    ],
-};
-
-export const Data_Ver7_05: AppData = {
-    appIcon: Icon,
-    appName: 'RedChapter',
-    appSubtitle: 'Best Romance Stories',
-    titleText: 'Choose Your Story',
-    stories: [
-        {
-            id: '1',
-            name: '',
-            image: bloodAndBruises.image,
-            chapter1: bloodAndBruises.chapter1,
-            titleImage: bloodAndBruises.titleImage,
-            ribbon: whispersOfTheVeil.ribbon,
-            blurb: bloodAndBruises.blurb,
-            storyTitile: whispersOfTheVeil.storyTitile
-        },
-        {
-            id: '2',
-            name: '',
-            image: moonbound.image,
-            chapter1: moonbound.chapter1,
-            titleImage: bloodAndBruises.titleImage,
-            ribbon: whispersOfTheVeil.ribbon,
-            blurb: bloodAndBruises.blurb,
-            storyTitile: whispersOfTheVeil.storyTitile
-        },
-        {
-            id: '3',
-            name: '',
-            image: whispersOfTheVeil.image,
-            chapter1: whispersOfTheVeil.chapter1,
-            titleImage: bloodAndBruises.titleImage,
-            ribbon: whispersOfTheVeil.ribbon,
-            blurb: bloodAndBruises.blurb,
-            storyTitile: whispersOfTheVeil.storyTitile
-        },
-        {
-            id: '4',
-            name: '',
-            image: fracturedFoundations.image,
-            chapter1: fracturedFoundations.chapter1,
-            titleImage: bloodAndBruises.titleImage,
-            ribbon: whispersOfTheVeil.ribbon,
-            blurb: bloodAndBruises.blurb,
-            storyTitile: whispersOfTheVeil.storyTitile
-        },
+            image: obsessionDenied.image,
+            chapter1: obsessionDenied.chapter1,
+            chapter2: obsessionDenied.chapter2,
+            chapter3: obsessionDenied.chapter3,
+            titleImage: obsessionDenied.titleImage,
+            ribbon: obsessionDenied.ribbon,
+            blurb: obsessionDenied.blurb,
+            storyTitle: obsessionDenied.storyTitle
+        }
+        // {
+        //     id: '8',
+        //     name: '',
+        //     image: whispersInTheDark.image,
+        //     chapter1: whispersInTheDark.chapter1,
+        //     chapter2: whispersInTheDark.chapter2,
+        //     chapter3: whispersInTheDark.chapter3,
+        //     titleImage: whispersInTheDark.titleImage,
+        //     ribbon: whispersInTheDark.ribbon,
+        //     blurb: whispersInTheDark.blurb,
+        //     storyTitle: whispersInTheDark.storyTitle
+        // }
     ],
 };

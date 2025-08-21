@@ -3,9 +3,11 @@ export interface Story {
   name: string;
   image: string;
   chapter1: string;
+  chapter2: string;
+  chapter3: string;
   titleImage: string;
   ribbon: string;
-  storyTitile: string;
+  storyTitle: string;
   blurb: string;
 }
 
@@ -21,8 +23,10 @@ export interface StoryPath {
   name: string;
   image: string;
   chapter1: string;
+  chapter2: string;
+  chapter3: string;
   titleImage: string;
   ribbon: string;
-  storyTitile: string;
+  storyTitle: string;
   blurb: string;
 } 
