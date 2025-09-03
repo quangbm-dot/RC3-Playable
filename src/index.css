@@ -1,22 +1,22 @@
 @font-face {
-  font-family: 'Merriweather';
-  src: url('./assets/Fonts/Merriweather/static/Merriweather_24pt-Regular.ttf') format('woff2');
+  font-family: 'Roboto';
+  src: url('./assets/Fonts/Roboto/static/Roboto-Regular.ttf') format('woff2');
   font-weight: 400;
   font-style: normal;
   font-display: swap;
 }
 
 @font-face {
-  font-family: 'Merriweather';
-  src: url('./assets/Fonts/Merriweather/static/Merriweather_24pt-Bold.ttf') format('woff2');
+  font-family: 'Roboto';
+  src: url('./assets/Fonts/Roboto/static/Roboto-Regular.ttf') format('woff2');
   font-weight: 700;
   font-style: normal;
   font-display: swap;
 }
 
 @font-face {
-  font-family: 'GillSans';
-  src: url('./assets/Fonts/GillSansUltraBold/GillSansUltraBold.otf') format('woff2');
+  font-family: 'PaytoneOne';
+  src: url('./assets/Fonts/Paytone_One/PaytoneOne-Regular.ttf') format('woff2');
   font-weight: 700;
   font-style: normal;
   font-display: swap;
@@ -53,8 +53,8 @@
   box-sizing: border-box;
 }
 
-html[data-font="merriweather"] {
-  --app-font: 'Merriweather', serif;
+html[data-font="Roboto"] {
+  --app-font: 'Roboto', serif;
 }
 
 html,

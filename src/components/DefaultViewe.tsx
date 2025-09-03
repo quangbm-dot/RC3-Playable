@@ -147,7 +147,7 @@ export function DefaultView({
                 transition={{ duration: 0.3, delay: 0.1 }}
                 whileHover={{
                   scale: 1.05,
-                  backgroundColor: "rgba(0,0,0,0.7)",
+                  backgroundColor: "rgba(0, 0, 0, 0.7)",
                 }}
                 whileTap={{ scale: 0.95 }}
               >
@@ -331,7 +331,7 @@ export function DefaultView({
         )}
         style={
           CONFIGS.Layout.Options.isUseBannerMode
-            ? { backgroundColor: "rgba(0,0,0,1)" }
+            ? { backgroundColor: "rgba(0, 0, 0, 1)" }
             : undefined
         }
       >
@@ -344,7 +344,7 @@ export function DefaultView({
           whileHover={{ scale: 1.05 }}
           whileTap={{ scale: 0.95 }}
         >
-          Continue Reading
+          CONTINUE READING
         </motion.div>
       </motion.div>
     </motion.div>
