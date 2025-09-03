@@ -1,3 +1,5 @@
+import { tr } from "framer-motion/m"
+
 export class CONFIGS {
     static Dev = {
         isDebug: false,
@@ -15,16 +17,16 @@ export class CONFIGS {
      */
     static Layout = {
         Font: {
-            default: false,
+            default: true,
             Merriweather: true,
         },
         
         Options: {
-            isUseBgGradient: false,
+            isUseBgGradient: true,
             isUseDarkMode: true,
             isHasNav: false,
             isUseBannerMode: false,
-            isUseBtnZoomInOutAnim: false,
+            isUseBtnZoomInOutAnim: true,
         },
 
         fullCorverBook: {
@@ -39,8 +41,8 @@ export class CONFIGS {
             refUrl: "https://heavy-byte-03094827.figma.site/",
             isUse: false,
             isWordHightlight: false,
-            isParagraphHightlight: true, 
-            isShowDarkModeBtn: true,
+            isParagraphHightlight: false, 
+            isShowDarkModeBtn: false,
             versions: [
                 {isUse: false},
                 {isUse: true},

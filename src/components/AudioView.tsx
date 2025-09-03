@@ -2,9 +2,19 @@ import { useRef } from "react";
 import { motion } from "framer-motion";
 // import clsx from "clsx";
 import { WordHighlightPlayer } from "./WordHighlightPlayer";
+
+// hightlight theo đoạn
 import transcript from "../assets/Stories/test.clean.json";
+
+
+// hightlight theo từ
 import wordTranscript from "../assets/Stories/word_level_transcript.json";
+
+
+// file audio
 import audioFile from "../assets/Stories/Test/test.mp3";
+
+
 import { AudioPlayerCustom } from "./AudioPlayerCustom";
 import { CONFIGS } from "../data/configs";
 import type { AppData, Story } from "../types";
