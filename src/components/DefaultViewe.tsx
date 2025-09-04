@@ -230,7 +230,7 @@ export function DefaultView({
           {CONFIGS.Layout.V10_Layout.isUse && (
             <div className={clsx(styles.ribbon_wrap)}>
               <motion.img
-                src={story.ribbon}
+                //src={story.ribbon}
                 alt=""
                 className={clsx(styles.ribbon)}
                 style={{
@@ -271,7 +271,7 @@ export function DefaultView({
       >
         {/* Blurb */}
         {CONFIGS.Layout.V10_Layout.isUse && (
-          <div className="space-y-4 text-lg sm:text-xl leading-normal text-[#FDDD8E] text-justify mb-6">
+          <div className="space-y-4 text-lg sm:text-xl leading-normal text-[#FFFFFF] text-justify mb-6">
             {story.blurb.split("\n").map((paragraph, index) => (
               <motion.p
                 key={`blurb-${index}`}

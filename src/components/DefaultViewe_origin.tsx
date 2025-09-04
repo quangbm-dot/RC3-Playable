@@ -56,17 +56,17 @@ export function DefaultView({
 
   } CONFIGS.Layout.halfCoverBook.isUse = true;
 
-  const progress = useTransform(scrollY, [0, 400], [0, 1]);
+  //const progress = useTransform(scrollY, [0, 400], [0, 1]);
 
   // scale từ 0.45 -> 0
-  const ribbonScale = useSpring(
-    useTransform(progress, [0, 1], [0.3, 0]),
-    { damping: 20, stiffness: 100 }
-  );
+  // const ribbonScale = useSpring(
+  //   useTransform(progress, [0, 1], [0.3, 0]),
+  //   { damping: 20, stiffness: 100 }
+  // );
 
   // offset cũng có thể chạy song song nếu muốn
-  const ribbonX = useSpring(useTransform(progress, [0, 1], [-3, -12])); // ví dụ
-  const ribbonY = useSpring(useTransform(progress, [0, 1], [-3, -6]));
+  // const ribbonX = useSpring(useTransform(progress, [0, 1], [-3, -12])); // ví dụ
+  // const ribbonY = useSpring(useTransform(progress, [0, 1], [-3, -6]));
 
 
   // const storyTitleScale = useSpring(
@@ -221,7 +221,7 @@ export function DefaultView({
           {
             //#region Ribbon
           }
-          {CONFIGS.Layout.V10_Layout.isUse && (
+          {/* {CONFIGS.Layout.V10_Layout.isUse && (
             <div className={clsx(styles.ribbon_wrap)}>
               <motion.img
                 src={story.ribbon}
@@ -234,7 +234,7 @@ export function DefaultView({
                 }}
               />
             </div>
-          )}
+          )} */}
 
           <div className={`absolute inset-0 bg-gradient-to-t 
             ${CONFIGS.Layout.V10_Layout.isUse ? "from-black/100 via-black/10 to-black/30"
@@ -298,7 +298,7 @@ export function DefaultView({
           </motion.h2>
         )}
 
-        <div
+        {/* <div
           className={`space-y-4 text-lg sm:text-xl leading-normal ${CONFIGS.Layout.fullCorverBook.isUse ? "text-white" : "text-gray-800"
             } dark:text-gray-200 text-justify`}
         >
@@ -312,7 +312,7 @@ export function DefaultView({
               {paragraph}
             </motion.p>
           ))}
-        </div>
+        </div> */}
       </motion.div>
 
       {

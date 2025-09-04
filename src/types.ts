@@ -2,11 +2,12 @@ export interface Story {
   id: string;
   name: string;
   image: string;
-  chapter1: string;
-  chapter2: string;
-  chapter3: string;
+  //chapter1: string;
+  //chapter1: string;
+  //chapter2: string;
+  //chapter3: string;
   titleImage: string;
-  ribbon: string;
+  //ribbon: string;
   storyTitle: string;
   blurb: string;
 }
@@ -23,10 +24,10 @@ export interface StoryPath {
   name: string;
   image: string;
   chapter1: string;
-  chapter2: string;
-  chapter3: string;
+  //chapter2: string;
+  //chapter3: string;
   titleImage: string;
-  ribbon: string;
+  //ribbon: string;
   storyTitle: string;
   blurb: string;
 } 

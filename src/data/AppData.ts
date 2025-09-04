@@ -1,4 +1,4 @@
-import {TheBandedQueen} from './data';
+import {AlphaSRejectedObsession} from './data';
 import type { AppData } from '../types';
 import Icon from "../assets/Icon/icon.png";
 
@@ -12,14 +12,14 @@ export const Data_Ver7_01: AppData = {
         {
             id: '1',
             name: '',
-            image: TheBandedQueen.image,
-            chapter1: TheBandedQueen.chapter1,
-            chapter2: TheBandedQueen.chapter2,
-            chapter3: TheBandedQueen.chapter3,
-            titleImage: TheBandedQueen.titleImage,
-            ribbon: TheBandedQueen.ribbon,
-            blurb: TheBandedQueen.blurb,
-            storyTitle: TheBandedQueen.storyTitle
+            image: AlphaSRejectedObsession.image,
+            //chapter1: AlphaSRejectedObsession.chapter1,
+            // chapter2: AlphaSRejectedObsession.chapter2,
+            // chapter3: AlphaSRejectedObsession.chapter3,
+            titleImage: AlphaSRejectedObsession.titleImage,
+            //ribbon: AlphaSRejectedObsession.ribbon,
+            blurb: AlphaSRejectedObsession.blurb,
+            storyTitle: AlphaSRejectedObsession.storyTitle
         }
         
     ],
