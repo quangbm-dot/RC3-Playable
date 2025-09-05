@@ -92,6 +92,8 @@ export function AudioPlayerCustom({ audioRef, onCallToAction }: AudioPlayerCusto
 
   return (
     <div className={clsx(styles.wrapper)}>
+      {CONFIGS.Layout.V13_Layout.isUse && (<div className={clsx(styles.overlay)}></div>)}
+
       <div className={clsx(styles.progressBlock)}>
         <span
           className={clsx(

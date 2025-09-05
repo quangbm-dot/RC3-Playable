@@ -67,6 +67,7 @@
 
 /* 4) Card content */
 .content {
+  padding: 24px;
 //   position: relative;
 //   z-index: 1;
 
@@ -124,7 +125,7 @@
   flex: 1;
   display: flex;
   flex-direction: column;
-  gap: 16px;
+  // gap: 16px;
   width: 100%;
 }
 

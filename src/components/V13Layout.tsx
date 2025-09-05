@@ -8,7 +8,7 @@ import audioFile from "../assets/Stories/Test/test.mp3";
 
 import { AudioPlayerCustom } from "./AudioPlayerCustom";
 import { CONFIGS } from "../data/configs";
-import type { AppData, Story } from "../types";
+import type { AppData } from "../types";
 import styles from "./V13Layout.module.scss";
 import { TranscriptPlayer } from "./TranscriptPlayer";
 // import { useDarkMode } from "../provider/DarkModeProvider";
