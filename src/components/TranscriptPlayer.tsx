@@ -57,7 +57,9 @@ export function TranscriptPlayer({
           key={idx}
           id={`para-${idx}`}
           className={clsx(styles.text,
-            "transition-all duration-200 leading-relaxed text-base sm:text-lg cursor-pointer",
+            `
+            transition-all duration-200 leading-relaxed 
+            text-base sm:text-lg cursor-pointer`,
             idx === currentIndex && styles.hightlight
           )}
           onClick={() => {

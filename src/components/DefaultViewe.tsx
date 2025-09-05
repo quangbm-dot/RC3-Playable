@@ -11,6 +11,8 @@ import { CONFIGS } from "../data/configs";
 import { useState } from "react";
 import clsx from "clsx";
 import styles from "./DefaultView.module.scss";
+import { V13Layout } from "./V13Layout";
+// import { AudioView } from "./AudioView";
 
 interface DefaultViewProps {
   data: AppData;
@@ -56,7 +58,7 @@ export function DefaultView({
 
   } CONFIGS.Layout.halfCoverBook.isUse = true;
 
-  if(CONFIGS.Layout.V11_Layout.isUse) CONFIGS.Layout.V10_Layout.isUse = true;
+  if (CONFIGS.Layout.V13_Layout.isUse) CONFIGS.Layout.V10_Layout.isUse = true;
 
   const progress = useTransform(scrollY, [0, 400], [0, 1]);
 
@@ -160,11 +162,12 @@ export function DefaultView({
         </motion.div>
       )}
 
-      {CONFIGS.Layout.Options.isUseBgGradient ? (
-        <div className="fixed h-[20vh] bottom-0 left-0 right-0 z-9 inset-x-0 bg-gradient-to-t from-white dark:from-gray-900 to-transparent" />
+      
+      {/* {CONFIGS.Layout.Options.isUseBgGradient ? (
+        <div className={`${CONFIGS.Layout.V13_Layout.isUse && styles.isHidden}  fixed h-[20vh] bottom-0 left-0 right-0 z-9 inset-x-0 bg-gradient-to-t from-white dark:from-gray-900 to-transparent`} />
       ) : (
-        <div className="fixed h-[20vh] bottom-0 left-0 right-0 z-9 inset-x-0" />
-      )}
+        <div className={`{${CONFIGS.Layout.V13_Layout.isUse && styles.isHidden} fixed h-[20vh] bottom-0 left-0 right-0 z-9 inset-x-0`} />
+      )} */}
       {
         //#endregion
       }
@@ -211,8 +214,8 @@ export function DefaultView({
             //#region Story Title
           }
           {CONFIGS.Layout.V10_Layout.isUse && (
-            <div className={clsx(styles.storyTitle_Wrap, 
-            storyTitleImage)}>
+            <div className={clsx(styles.storyTitle_Wrap,
+              storyTitleImage)}>
               <motion.img
                 src={story.storyTitile}
                 alt=""
@@ -229,7 +232,7 @@ export function DefaultView({
               <motion.img
                 src={story.ribbon}
                 alt=""
-                className={clsx(styles.ribbon)}
+                className={clsx(styles.ribbon, CONFIGS.Layout.V13_Layout.isUse && styles.isHidden)}
                 style={{
                   scale: ribbonScale, // mượt theo scroll
                   x: ribbonX,
@@ -260,15 +263,16 @@ export function DefaultView({
       }
       {/* Chapter Content */}
       <motion.div
-        className={`mx-auto max-w-3xl px-6 pb-40 z-10 pt-10 ${CONFIGS.Layout.fullCorverBook.isUse ? "relative text-white" : ""
-          }`}
+        className={`
+          ${CONFIGS.Layout.V13_Layout.isUse && styles.isHidden}
+           mx-auto max-w-3xl px-6 pb-40 z-10 pt-10 ${CONFIGS.Layout.fullCorverBook.isUse ? "relative text-white" : ""}`}
         initial={{ opacity: 0 }}
         animate={{ opacity: 1 }}
         transition={{ duration: 0.3, delay: 0.2 }}
       >
 
         {/* {console.log(story.blurb)} */}
-        {CONFIGS.Layout.V10_Layout.isUse && (
+        {CONFIGS.Layout.V10_Layout.isUse && !CONFIGS.Layout.V13_Layout.isUse && (
           <div
             className={`space-y-4 text-lg sm:text-xl leading-normal text-[#FDDD8E] text-justify mb-6`}
           >
@@ -285,7 +289,7 @@ export function DefaultView({
           </div>
         )}
 
-        {CONFIGS.Story.isShowChapterText && (
+        {CONFIGS.Story.isShowChapterText && !CONFIGS.Layout.V13_Layout.isUse && (
           <motion.h2
             className={`mb-6 text-3xl font-bold ${CONFIGS.Layout.fullCorverBook.isUse
               ? "text-white"
@@ -302,7 +306,7 @@ export function DefaultView({
 
         <div
           className={`space-y-4 text-lg sm:text-xl leading-normal ${CONFIGS.Layout.fullCorverBook.isUse ? "text-white" : "text-gray-800"
-            } dark:text-gray-200 text-justify`}
+            } ${CONFIGS.Layout.V13_Layout.isUse && styles.isHidden} dark:text-gray-200 text-justify`}
         >
           {story.chapter1.split("\n").map((paragraph, index) => (
             <motion.p
@@ -316,7 +320,14 @@ export function DefaultView({
           ))}
         </div>
       </motion.div>
+      {
+        //#endregion
+      }
 
+      {
+        //#region V13 Audio View
+      }
+      {CONFIGS.Layout.V13_Layout.isUse && <V13Layout data={data} onCallToAction={onCallToAction} />}
       {
         //#endregion
       }
@@ -328,6 +339,7 @@ export function DefaultView({
       <motion.div
         className={clsx(
           styles.CTA_Button,
+          CONFIGS.Layout.V13_Layout.isUse && styles.isHidden,
           "fixed bottom-0 left-0 right-0 z-10 text-center bg-gradient-to-t from-black/100 via-black/80 to-black/10"
         )}
         style={

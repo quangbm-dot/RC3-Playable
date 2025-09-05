@@ -1,6 +1,7 @@
 .content {
     height: 45vh;
     text-align: justify;
+    padding-top: 32px;
 }
 
 .text.light {
@@ -8,7 +9,8 @@
 }
 
 .text.hightlight {
-    color: #fff;
-    background-color: #7722df;
+    color: #2eabff;
+    font-weight: 500;
+    // background-color: #7722df;
     border-radius: 4px;
 }

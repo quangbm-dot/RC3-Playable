@@ -1,13 +1,10 @@
 import { useRef } from "react";
 import { motion } from "framer-motion";
-// import clsx from "clsx";
 import { WordHighlightPlayer } from "./WordHighlightPlayer";
-
 
 import transcript from "../assets/Stories/test.clean.json";
 import wordTranscript from "../assets/Stories/word_level_transcript.json";
 import audioFile from "../assets/Stories/Test/test.mp3";
-
 
 import { AudioPlayerCustom } from "./AudioPlayerCustom";
 import { CONFIGS } from "../data/configs";
