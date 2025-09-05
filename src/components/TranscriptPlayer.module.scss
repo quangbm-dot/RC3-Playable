@@ -3,12 +3,15 @@
     text-align: justify;
 }
 
+
+/** màu của text khi để light mode */
 .text.light {
     color: #3b3d47;
 }
 
 .text.hightlight {
-    color: #fff;
-    background-color: #7722df;
+    color: #e206ff;
+    font-weight: bold;
+    // background-color: #7722df;
     border-radius: 4px;
 }

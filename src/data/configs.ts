@@ -37,7 +37,7 @@ export class CONFIGS {
         },
         audioTransition: {
             refUrl: "https://heavy-byte-03094827.figma.site/",
-            isUse: false,
+            isUse: true,
             isWordHightlight: false,
             isParagraphHightlight: true, 
             isShowDarkModeBtn: true,
@@ -47,7 +47,7 @@ export class CONFIGS {
             ]
         },
         V10_Layout: {
-            isUse: true,
+            isUse: false,
 
         }
     }

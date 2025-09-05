@@ -126,8 +126,10 @@
   gap: 24px;
 }
 
+
+/* màu btn */
 .fullStoryBtn {
-  background-color: #7722df;
+  background-color: gradient(to right, #7722df, #030303);
   border-radius: 24px;
   display: flex;
   align-items: center;
