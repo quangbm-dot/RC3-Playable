@@ -56,6 +56,8 @@ export function DefaultView({
 
   } CONFIGS.Layout.halfCoverBook.isUse = true;
 
+  if(CONFIGS.Layout.V11_Layout.isUse) CONFIGS.Layout.V10_Layout.isUse = true;
+
   const progress = useTransform(scrollY, [0, 400], [0, 1]);
 
   // scale từ 0.45 -> 0
@@ -209,7 +211,8 @@ export function DefaultView({
             //#region Story Title
           }
           {CONFIGS.Layout.V10_Layout.isUse && (
-            <div className={clsx(styles.storyTitle_Wrap, storyTitleImage)}>
+            <div className={clsx(styles.storyTitle_Wrap, 
+            storyTitleImage)}>
               <motion.img
                 src={story.storyTitile}
                 alt=""
@@ -332,9 +335,9 @@ export function DefaultView({
             ? { backgroundColor: "rgba(0,0,0,1)" }
             : undefined
         }
-        // initial={{ y: -50, opacity: 0 }}
-        // animate={{ y: 50, opacity: 1 }}
-        // transition={{ duration: 0.1, delay: 0.2 }}
+      // initial={{ y: -50, opacity: 0 }}
+      // animate={{ y: 50, opacity: 1 }}
+      // transition={{ duration: 0.1, delay: 0.2 }}
       >
         <motion.div
           onClick={onCallToAction}

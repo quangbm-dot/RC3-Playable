@@ -3,7 +3,6 @@ export class CONFIGS {
         isDebug: false,
     }
 
-
     /**
      * @param isUseBgGradient có dùng bg gradient ko (từ trên xuống dưới có 1 lớp mờ trắng)
      * @param isUseDarkMode dùng dark mode ko?
@@ -15,8 +14,8 @@ export class CONFIGS {
      */
     static Layout = {
         Font: {
-            default: false,
-            Merriweather: true,
+            default: true,
+            Merriweather: false,
         },
         
         Options: {
@@ -38,17 +37,19 @@ export class CONFIGS {
         audioTransition: {
             refUrl: "https://heavy-byte-03094827.figma.site/",
             isUse: false,
-            isWordHightlight: false,
-            isParagraphHightlight: true, 
-            isShowDarkModeBtn: true,
+            isWordHightlight: true,
+            isParagraphHightlight: false, 
+            isShowDarkModeBtn: false,
             versions: [
-                {isUse: false},
                 {isUse: true},
+                {isUse: false},
             ]
         },
         V10_Layout: {
+            isUse: false,
+        },
+        V11_Layout: {
             isUse: true,
-
         }
     }
 
