@@ -166,7 +166,7 @@ export function AudioPlayerCustom({ audioRef, onCallToAction }: AudioPlayerCusto
               </button>
               <button onClick={onCallToAction} className={styles.fullStoryBtn}>
                 <FaHeadphones size={24} color="#ececec"/>
-                <p className={clsx(styles.fullStoryText)}>Full Stoies</p>
+                <p className={clsx(styles.fullStoryText)}>Full Stories</p>
               </button>
             </div>
           </>

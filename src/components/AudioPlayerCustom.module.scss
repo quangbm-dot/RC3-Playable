@@ -48,7 +48,10 @@
   height: 0; /* hide the default track height */
   transform: translateY(-50%);
   background: transparent;
-  -webkit-appearance: none;
+
+  appearance: none;         // thuộc tính chuẩn
+  -webkit-appearance: none; // cho Chrome, Safari
+  -moz-appearance: none;    // cho Firefox
 }
 
 /* hide native track */
@@ -101,7 +104,7 @@
 .playBtn {
   width: 56px;
   height: 56px;
-  background: #7722df;
+  background: #17213a;
   border: none;
   border-radius: 50%;
   display: flex;
@@ -129,12 +132,17 @@
 
 /* màu btn */
 .fullStoryBtn {
-  background-color: gradient(to right, #7722df, #030303);
+  background: linear-gradient(to right,  #7722df, #b917ab);
   border-radius: 24px;
-  display: flex;
+  display: inline-flex;
   align-items: center;
-  justify-content: space-between;
-  gap: 6px;
+  justify-content: center;
+  padding: 10px 18px;
+  gap: 8px; 
+  color: #fff;
+  font-weight: 600;
+  border: none;
+  cursor: pointer;
 }
 
 .fullStoryText {
