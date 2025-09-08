@@ -50,8 +50,8 @@ export function DefaultView({
     stiffness: 100,
   });
 
-  const titleOpacity = useTransform(scrollY, [0, 100], [1, 0]);
-  const titleY = useTransform(scrollY, [0, 100], [0, -20]);
+  // const titleOpacity = useTransform(scrollY, [0, 100], [1, 0]);
+  // const titleY = useTransform(scrollY, [0, 100], [0, -20]);
 
   //#region SetV10Layout
   if (CONFIGS.Layout.V10_Layout.isUse) {
@@ -200,7 +200,7 @@ export function DefaultView({
       {/* Story Header Image */}
       {CONFIGS.Layout.halfCoverBook.isUse && (
         <motion.div
-          className="fixed top-0 left-0 right-0 z-10 overflow-hidden"
+          className="fixed top-0 left-0 right-0 z-10"
           style={{ height: smoothHeight }}
         >
           <motion.img
@@ -242,16 +242,16 @@ export function DefaultView({
             </div>
           )}
 
-          <div className={`absolute inset-0 bg-gradient-to-t 
+          <div className={`${styles.coverBook} absolute bg-gradient-to-t 
             ${CONFIGS.Layout.V10_Layout.isUse ? "from-black/100 via-black/10 to-black/30"
               : "from-black/80 via-black/20 to-black/30"}`} />
 
-          <motion.h1
+          {/* <motion.h1
             className="absolute bottom-0 left-0 right-0 text-3xl sm:text-5xl font-semibold text-center my-3 px-4 text-white"
             style={{ opacity: titleOpacity, y: titleY }}
           >
-            {story.name}
-          </motion.h1>
+            {""}
+          </motion.h1> */}
         </motion.div>
       )}
       {
@@ -327,7 +327,7 @@ export function DefaultView({
       {
         //#region V13 Audio View
       }
-      {CONFIGS.Layout.V13_Layout.isUse && <V13Layout data={data} onCallToAction={onCallToAction} />}
+      {CONFIGS.Layout.V13_Layout.isUse && <V13Layout story={story} data={data} onCallToAction={onCallToAction} />}
       {
         //#endregion
       }

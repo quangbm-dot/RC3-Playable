@@ -1,14 +1,36 @@
+// @media (min-width: 600px) {
+  // .mainContent {
+  //   width: 50%;
+  // }
+// }
+
+
 .content {
-    height: 45vh;
-    text-align: justify;
+  height: 50%;
+  text-align: justify;
+  /* giúp trình duyệt căn đều theo từ */
+  text-justify: inter-word;       /* hỗ trợ trên nhiều trình duyệt */
+  line-height: 1.6;               /* tuỳ chỉnh cho dễ đọc */
+  hyphens: auto;                  /* cho phép ngắt từ có gạch nối khi cần */
+  padding-top: 32px;
+  padding-bottom: 32vh;
+  scroll-behavior: smooth; scroll-padding-block: 20%;
+  overflow-y: auto;
 }
 
-.text.light {
-    color: #3b3d47;
+.text {
+  display: inline;                /* quan trọng: không dùng inline-block */
+  cursor: pointer;
+
+  &.light { color: #3b3d47; }
+  &.white { color: #e6e6e6; }
+
+  transition:
+    color 300ms linear,
+    font-weight 300ms linear;
 }
 
-.text.hightlight {
-    color: #fff;
-    background-color: #7722df;
-    border-radius: 4px;
+.text.highlighted {
+  color: #7722df;
+  font-weight: 500;
 }

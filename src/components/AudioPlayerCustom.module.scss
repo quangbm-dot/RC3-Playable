@@ -1,39 +1,52 @@
 .wrapper {
-  position: relative;
-  width: 100%;
-  padding: 0 16px;
-  height: 100%;
-  box-sizing: border-box;
-}
-
-.overlay {
-  position: absolute;
+  position: fixed;
+  bottom: 0;
   left: 0;
   width: 100%;
-  top: -100%;
-  height: 100%;
-    pointer-events: none; /* để click xuyên qua nếu chỉ là lớp phủ */
+  height: auto;
+  padding: 0 32px 32px 32px;
+  background-color: #000;
+  box-sizing: border-box;
+  /* quan trọng: làm containing block cho abspos */
+}
 
-   background: linear-gradient(
+@media (orientation: landscape) {
+  .wrapper {
+    width: 50%;
+    // height: 22vh;
+    left: 50%;
+    transform: translateX(-50%);
+  }
+}
+
+
+.overlay {
+  position: absolute;   /* thay vì relative */
+  top: -48%; 
+  left: 0;
+  right: 0;
+  bottom: 48%;
+  pointer-events: none; /* để click xuyên qua */
+  width: 100%;
+  height: 50%;
+}
+
+.overlay::after {
+  content: "";
+  position: absolute;
+  inset: 0;
+  background: linear-gradient(
     to bottom,
-    rgba(0, 0, 0, 0.1) 0%,     /* trong suốt ở trên */
-    rgba(0, 0, 0, 1) 100%  /* đen dần về dưới */
+    rgba(0,0,0,0.1) 0%,
+    rgba(0,0,0,1) 100%
   );
 }
 
-// .overlay::after {
-//   content: "";
-//   position: absolute;
-//   bottom: 0;
-//   left: 0;
-//   width: 100%;
-//   height: 100%;
-// }
 
 .progressBlock {
   display: flex;
   align-items: center;
-  margin-bottom: 16px;
+  // margin-bottom: 16px;
 }
 
 .tracktime,
@@ -71,7 +84,8 @@
   top: 50%;
   left: 0;
   width: 100%;
-  height: 0; /* hide the default track height */
+  height: 0;
+  /* hide the default track height */
   transform: translateY(-50%);
   background: transparent;
   -webkit-appearance: none;
@@ -82,6 +96,7 @@
   height: 4px;
   background: transparent;
 }
+
 .progress::-moz-range-track {
   height: 4px;
   background: transparent;
@@ -94,9 +109,11 @@
   height: 12px;
   border-radius: 50%;
   background: rgb(147 51 234);
-  margin-top: -4px; /* half thumb minus half rail */
+  margin-top: -4px;
+  /* half thumb minus half rail */
   cursor: pointer;
 }
+
 .progress::-moz-range-thumb {
   width: 12px;
   height: 12px;
@@ -111,6 +128,31 @@
   justify-content: center;
   align-items: center;
   gap: 24px;
+  padding: 0 8px;
+}
+
+.chapterHeader {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  width: 100%;
+  padding: 12px 0;
+}
+
+.chapterHeader_title {
+  font-weight: bold;
+  color: #fff !important;
+}
+
+.chapterHeader_title_name {
+  font-size: 16px;
+  margin-bottom: 8px;
+}
+
+.chapterHeader_title_chapter {
+  font-size: 14px;
+  font-weight: 500;
+  color: #fff !important;
 }
 
 .controlBtn {
@@ -125,10 +167,11 @@
 }
 
 .playBtn {
-  width: 56px;
-  height: 56px;
+  width: 50px;
+  height: 50px;
   background: #7722df;
   border: none;
+  outline: none;
   border-radius: 50%;
   display: flex;
   align-items: center;
@@ -138,7 +181,8 @@
 }
 
 .light {
-  color: #3b3d47;;
+  color: #3b3d47;
+  ;
 }
 
 .disable {
@@ -152,17 +196,43 @@
   gap: 24px;
 }
 
-.fullStoryBtn {
+.fullStoryBtn, .mediaCTA_Readmore {
   background-color: #7722df;
   border-radius: 24px;
   display: flex;
   align-items: center;
   justify-content: space-between;
-  gap: 6px;
+  gap: 12px;
+}
+
+.fullStoryBtn {
+  background-color: #fff;
+  color: #000;
+  flex: 4;
+  justify-content: center;
+}
+
+.mediaCTA_Readmore {
+  flex: 6;
+  justify-content: center;
+  color: #fff !important;
 }
 
 .fullStoryText {
   font-weight: bold;
-  font-size: 1rem;
-  color: #ececec;
+  font-size: 12px;
+  color: #000;
+}
+
+.mediaCTA {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  margin-top: 16px;
+}
+
+.mediaCTA_Readmore_text {
+  font-weight: bold;
+  font-size: 14px;
+  color: #fff !important;
 }

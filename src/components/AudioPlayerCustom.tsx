@@ -1,10 +1,11 @@
 import { useEffect, useState } from "react";
-import { FaPlay, FaPause, FaHeadphones  } from "react-icons/fa";
+import { FaPlay, FaPause, FaHeadphones, FaBook } from "react-icons/fa";
 import { MdReplay10, MdForward10 } from "react-icons/md";
 import clsx from "clsx";
 import styles from "./AudioPlayerCustom.module.scss";
 import { useDarkMode } from "../provider/DarkModeProvider";
 import { CONFIGS } from "../data/configs";
+import type { Story } from "../types";
 
 function secondsToMMSS(sec = 0) {
   const m = Math.floor(sec / 60)
@@ -18,10 +19,11 @@ function secondsToMMSS(sec = 0) {
 
 interface AudioPlayerCustomProps {
   audioRef: React.RefObject<HTMLAudioElement>;
+  story: Story;
   onCallToAction?: () => void;
 }
 
-export function AudioPlayerCustom({ audioRef, onCallToAction }: AudioPlayerCustomProps) {
+export function AudioPlayerCustom({ audioRef, onCallToAction, story }: AudioPlayerCustomProps) {
   const [isPlaying, setIsPlaying] = useState(false);
   const [current, setCurrent] = useState(0);
   const [duration, setDuration] = useState(0);
@@ -93,7 +95,73 @@ export function AudioPlayerCustom({ audioRef, onCallToAction }: AudioPlayerCusto
   return (
     <div className={clsx(styles.wrapper)}>
       {CONFIGS.Layout.V13_Layout.isUse && (<div className={clsx(styles.overlay)}></div>)}
+      <div className={styles.controls}>
+        {
+          //#region V13 Layout
+        }
+        {CONFIGS.Layout.V13_Layout.isUse ? (
+          <div className={styles.chapterHeader}>
+            <div className={styles.chapterHeader_title}>
+              <h3 className={styles.chapterHeader_title_name}>{story.name}</h3>
+              <p className={styles.chapterHeader_title_chapter}>Chapter 1</p>
+            </div>
+            <button onClick={togglePlay} className={styles.playBtn}>
+              {isPlaying ? <FaPause size={60} /> : <FaPlay size={60} />}
+            </button>
 
+          </div>
+        )
+
+          :
+
+          (<>
+            {
+              // #region Version 1
+            }
+            {CONFIGS.Layout.audioTransition.versions[0].isUse && (
+              <>
+                <button
+                  onClick={() => seek(-10)}
+                  className={clsx(styles.controlBtn)}
+                >
+                  <MdReplay10 size={24} />
+                </button>
+                <button onClick={togglePlay} className={styles.playBtn}>
+                  {isPlaying ? <FaPause size={24} /> : <FaPlay size={24} />}
+                </button>
+                <button
+                  onClick={() => seek(10)}
+                  className={clsx(styles.controlBtn)}
+                >
+                  <MdForward10 size={24} />
+                </button>
+              </>
+            )}
+            {
+              // #endregion
+            }
+
+            {
+              // #region Version 2
+            }
+            {CONFIGS.Layout.audioTransition.versions[1].isUse && (
+              <>
+                <div className={clsx(styles.version_2)}>
+                  <button onClick={togglePlay} className={styles.playBtn}>
+                    {isPlaying ? <FaPause size={24} /> : <FaPlay size={24} />}
+                  </button>
+                  <button onClick={onCallToAction} className={styles.fullStoryBtn}>
+                    <FaHeadphones size={24} color="#ececec" />
+                    <p className={clsx(styles.fullStoryText)}>Full Stoies</p>
+                  </button>
+                </div>
+              </>
+            )}
+            {
+              // #endregion
+            }
+          </>)}
+      </div>
       <div className={clsx(styles.progressBlock)}>
         <span
           className={clsx(
@@ -130,53 +198,23 @@ export function AudioPlayerCustom({ audioRef, onCallToAction }: AudioPlayerCusto
         </span>
       </div>
 
-      <div className={styles.controls}>
-        {
-          // #region Version 1
-        }
-        {CONFIGS.Layout.audioTransition.versions[0].isUse && (
-          <>
-            <button
-              onClick={() => seek(-10)}
-              className={clsx(styles.controlBtn)}
-            >
-              <MdReplay10 size={24} />
-            </button>
-            <button onClick={togglePlay} className={styles.playBtn}>
-              {isPlaying ? <FaPause size={24} /> : <FaPlay size={24} />}
-            </button>
-            <button
-              onClick={() => seek(10)}
-              className={clsx(styles.controlBtn)}
-            >
-              <MdForward10 size={24} />
-            </button>
-          </>
-        )}
-        {
-          // #endregion
-        }
-
-        {
-          // #region Version 2
-        }
-        {CONFIGS.Layout.audioTransition.versions[1].isUse && (
-          <>
-            <div className={clsx(styles.version_2)}>
-              <button onClick={togglePlay} className={styles.playBtn}>
-                {isPlaying ? <FaPause size={24} /> : <FaPlay size={24} />}
-              </button>
-              <button onClick={onCallToAction} className={styles.fullStoryBtn}>
-                <FaHeadphones size={24} color="#ececec"/>
-                <p className={clsx(styles.fullStoryText)}>Full Stoies</p>
-              </button>
-            </div>
-          </>
-        )}
-        {
-          // #endregion
-        }
+      {
+        //#region V13 CTA
+      }
+      <div className={styles.mediaCTA}>
+        <button onClick={onCallToAction} className={styles.mediaCTA_Readmore}>
+          <FaBook size={24} /> <p className={styles.mediaCTA_Readmore_text}>Read More</p>
+        </button>
+        <div style={{flex: 1}}></div>
+        <button onClick={onCallToAction} className={styles.fullStoryBtn}>
+          <FaHeadphones size={24} color="#000" />
+          <p className={clsx(styles.fullStoryText)}>Full Series</p>
+        </button>
       </div>
+      {
+        //#endregion V13 CTA
+      }
+
     </div>
   );
 }

@@ -37,8 +37,8 @@ export class CONFIGS {
         audioTransition: {
             refUrl: "https://heavy-byte-03094827.figma.site/",
             isUse: false,
-            isWordHightlight: false,
-            isParagraphHightlight: true, 
+            isWordHightlight: true,
+            isParagraphHightlight: false, 
             isShowDarkModeBtn: false,
             versions: [
                 {isUse: false},

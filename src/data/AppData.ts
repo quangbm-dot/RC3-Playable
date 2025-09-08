@@ -11,7 +11,7 @@ export const Data_Ver7_01: AppData = {
     stories: [
         {
             id: '1',
-            name: '',
+            name: bloodAndBruises.name,
             image: bloodAndBruises.image,
             chapter1: bloodAndBruises.chapter1,
             titleImage: bloodAndBruises.titleImage,

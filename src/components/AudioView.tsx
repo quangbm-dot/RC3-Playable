@@ -132,7 +132,7 @@ export function AudioView({ story, onCallToAction }: AudioViewProps) {
 
             {/* <div className={styles.divider} /> */}
 
-            <AudioPlayerCustom audioRef={audioRef} onCallToAction={onCallToAction} />
+            <AudioPlayerCustom story={story} audioRef={audioRef} onCallToAction={onCallToAction} />
           </div>
 
           {/* hidden audio element */}

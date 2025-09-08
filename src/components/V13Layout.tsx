@@ -3,12 +3,12 @@ import { motion } from "framer-motion";
 import { WordHighlightPlayer } from "./WordHighlightPlayer";
 
 import transcript from "../assets/Stories/test.clean.json";
-import wordTranscript from "../assets/Stories/word_level_transcript.json";
-import audioFile from "../assets/Stories/Test/test.mp3";
+import wordTranscript from "../assets/Stories/Word_test_New.json";
+import audioFile from "../assets/Stories/Test/Test_New.mp3";
 
 import { AudioPlayerCustom } from "./AudioPlayerCustom";
 import { CONFIGS } from "../data/configs";
-import type { AppData } from "../types";
+import type { AppData, Story } from "../types";
 import styles from "./V13Layout.module.scss";
 import { TranscriptPlayer } from "./TranscriptPlayer";
 // import { useDarkMode } from "../provider/DarkModeProvider";
@@ -16,10 +16,11 @@ import clsx from "clsx";
 
 interface V13LayoutProps {
     data: AppData;
+    story: Story;
     onCallToAction?: () => void;
 }
 
-export function V13Layout({ onCallToAction }: V13LayoutProps) {
+export function V13Layout({ onCallToAction, story }: V13LayoutProps) {
     // Option 1: non‐null assertion so TS sees RefObject<HTMLAudioElement>
     const audioRef = useRef<HTMLAudioElement>(null!);
     // const { darkMode, toggleDarkMode } = useDarkMode();
@@ -27,6 +28,7 @@ export function V13Layout({ onCallToAction }: V13LayoutProps) {
     return (
         <motion.div
             className={clsx(
+                styles.mainContent
                 // darkMode ? styles.dark : styles.light
             )}
             initial={{ opacity: 0 }}
@@ -55,7 +57,7 @@ export function V13Layout({ onCallToAction }: V13LayoutProps) {
                         )}
                     </div>
 
-                    <AudioPlayerCustom audioRef={audioRef} onCallToAction={onCallToAction} />
+                    <AudioPlayerCustom story={story} audioRef={audioRef} onCallToAction={onCallToAction} />
                 </div>
 
                 {/* hidden audio element */}
