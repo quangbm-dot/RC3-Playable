@@ -1,0 +1,3282 @@
+[
+  {
+    "word": "Why",
+    "start": 0.0,
+    "end": 0.48,
+    "start_fmt": "00:00.000",
+    "end_fmt": "00:00.480",
+    "prob": 0.205,
+    "break": "none",
+    "pause_before": 0
+  },
+  {
+    "word": "did",
+    "start": 0.48,
+    "end": 0.66,
+    "start_fmt": "00:00.480",
+    "end_fmt": "00:00.660",
+    "prob": 0.989,
+    "break": "none",
+    "pause_before": 0.0
+  },
+  {
+    "word": "he",
+    "start": 0.66,
+    "end": 0.78,
+    "start_fmt": "00:00.660",
+    "end_fmt": "00:00.780",
+    "prob": 0.982,
+    "break": "none",
+    "pause_before": 0.0
+  },
+  {
+    "word": "destroy",
+    "start": 0.78,
+    "end": 1.18,
+    "start_fmt": "00:00.780",
+    "end_fmt": "00:01.180",
+    "prob": 0.987,
+    "break": "none",
+    "pause_before": 0.0
+  },
+  {
+    "word": "me?\"",
+    "start": 1.18,
+    "end": 1.74,
+    "start_fmt": "00:01.180",
+    "end_fmt": "00:01.740",
+    "prob": 0.728,
+    "break": "none",
+    "pause_before": 0.0
+  },
+  {
+    "word": "I",
+    "start": 1.74,
+    "end": 1.9,
+    "start_fmt": "00:01.740",
+    "end_fmt": "00:01.900",
+    "prob": 0.988,
+    "break": "none",
+    "pause_before": 0.0
+  },
+  {
+    "word": "whispered,",
+    "start": 1.9,
+    "end": 2.36,
+    "start_fmt": "00:01.900",
+    "end_fmt": "00:02.360",
+    "prob": 0.998,
+    "break": "none",
+    "pause_before": 0.0
+  },
+  {
+    "word": "my",
+    "start": 2.6,
+    "end": 2.74,
+    "start_fmt": "00:02.600",
+    "end_fmt": "00:02.740",
+    "prob": 0.778,
+    "break": "short",
+    "pause_before": 0.24
+  },
+  {
+    "word": "voice",
+    "start": 2.74,
+    "end": 2.94,
+    "start_fmt": "00:02.740",
+    "end_fmt": "00:02.940",
+    "prob": 0.998,
+    "break": "none",
+    "pause_before": 0.0
+  },
+  {
+    "word": "a",
+    "start": 2.94,
+    "end": 3.12,
+    "start_fmt": "00:02.940",
+    "end_fmt": "00:03.120",
+    "prob": 0.978,
+    "break": "none",
+    "pause_before": 0.0
+  },
+  {
+    "word": "broken",
+    "start": 3.12,
+    "end": 3.46,
+    "start_fmt": "00:03.120",
+    "end_fmt": "00:03.460",
+    "prob": 0.845,
+    "break": "none",
+    "pause_before": 0.0
+  },
+  {
+    "word": "wail,",
+    "start": 3.46,
+    "end": 3.86,
+    "start_fmt": "00:03.460",
+    "end_fmt": "00:03.860",
+    "prob": 0.846,
+    "break": "none",
+    "pause_before": 0.0
+  },
+  {
+    "word": "trembling",
+    "start": 4.24,
+    "end": 4.46,
+    "start_fmt": "00:04.240",
+    "end_fmt": "00:04.460",
+    "prob": 0.953,
+    "break": "short",
+    "pause_before": 0.38
+  },
+  {
+    "word": "with",
+    "start": 4.46,
+    "end": 4.76,
+    "start_fmt": "00:04.460",
+    "end_fmt": "00:04.760",
+    "prob": 0.998,
+    "break": "none",
+    "pause_before": 0.0
+  },
+  {
+    "word": "grief",
+    "start": 4.76,
+    "end": 5.12,
+    "start_fmt": "00:04.760",
+    "end_fmt": "00:05.120",
+    "prob": 0.997,
+    "break": "none",
+    "pause_before": 0.0
+  },
+  {
+    "word": "and",
+    "start": 5.12,
+    "end": 5.4,
+    "start_fmt": "00:05.120",
+    "end_fmt": "00:05.400",
+    "prob": 0.951,
+    "break": "none",
+    "pause_before": 0.0
+  },
+  {
+    "word": "a",
+    "start": 5.4,
+    "end": 5.52,
+    "start_fmt": "00:05.400",
+    "end_fmt": "00:05.520",
+    "prob": 0.984,
+    "break": "none",
+    "pause_before": 0.0
+  },
+  {
+    "word": "searing",
+    "start": 5.52,
+    "end": 5.88,
+    "start_fmt": "00:05.520",
+    "end_fmt": "00:05.880",
+    "prob": 0.986,
+    "break": "none",
+    "pause_before": 0.0
+  },
+  {
+    "word": "hunger",
+    "start": 5.88,
+    "end": 6.26,
+    "start_fmt": "00:05.880",
+    "end_fmt": "00:06.260",
+    "prob": 0.994,
+    "break": "none",
+    "pause_before": 0.0
+  },
+  {
+    "word": "for",
+    "start": 6.26,
+    "end": 6.5,
+    "start_fmt": "00:06.260",
+    "end_fmt": "00:06.500",
+    "prob": 0.998,
+    "break": "none",
+    "pause_before": 0.0
+  },
+  {
+    "word": "retribution.",
+    "start": 6.5,
+    "end": 7.1,
+    "start_fmt": "00:06.500",
+    "end_fmt": "00:07.100",
+    "prob": 0.992,
+    "break": "none",
+    "pause_before": 0.0
+  },
+  {
+    "word": "The",
+    "start": 7.92,
+    "end": 8.1,
+    "start_fmt": "00:07.920",
+    "end_fmt": "00:08.100",
+    "prob": 0.968,
+    "break": "long",
+    "pause_before": 0.82
+  },
+  {
+    "word": "moonlight",
+    "start": 8.1,
+    "end": 8.34,
+    "start_fmt": "00:08.100",
+    "end_fmt": "00:08.340",
+    "prob": 0.989,
+    "break": "none",
+    "pause_before": 0.0
+  },
+  {
+    "word": "bled",
+    "start": 8.34,
+    "end": 8.82,
+    "start_fmt": "00:08.340",
+    "end_fmt": "00:08.820",
+    "prob": 0.998,
+    "break": "none",
+    "pause_before": 0.0
+  },
+  {
+    "word": "through",
+    "start": 8.82,
+    "end": 8.98,
+    "start_fmt": "00:08.820",
+    "end_fmt": "00:08.980",
+    "prob": 0.993,
+    "break": "none",
+    "pause_before": 0.0
+  },
+  {
+    "word": "the",
+    "start": 8.98,
+    "end": 9.12,
+    "start_fmt": "00:08.980",
+    "end_fmt": "00:09.120",
+    "prob": 0.997,
+    "break": "none",
+    "pause_before": 0.0
+  },
+  {
+    "word": "castle's",
+    "start": 9.12,
+    "end": 9.66,
+    "start_fmt": "00:09.120",
+    "end_fmt": "00:09.660",
+    "prob": 0.971,
+    "break": "none",
+    "pause_before": 0.0
+  },
+  {
+    "word": "towering",
+    "start": 9.66,
+    "end": 10.18,
+    "start_fmt": "00:09.660",
+    "end_fmt": "00:10.180",
+    "prob": 0.997,
+    "break": "none",
+    "pause_before": 0.0
+  },
+  {
+    "word": "windows,",
+    "start": 10.18,
+    "end": 10.48,
+    "start_fmt": "00:10.180",
+    "end_fmt": "00:10.480",
+    "prob": 0.996,
+    "break": "none",
+    "pause_before": 0.0
+  },
+  {
+    "word": "its",
+    "start": 10.98,
+    "end": 11.14,
+    "start_fmt": "00:10.980",
+    "end_fmt": "00:11.140",
+    "prob": 0.964,
+    "break": "long",
+    "pause_before": 0.5
+  },
+  {
+    "word": "cold",
+    "start": 11.14,
+    "end": 11.46,
+    "start_fmt": "00:11.140",
+    "end_fmt": "00:11.460",
+    "prob": 0.994,
+    "break": "none",
+    "pause_before": 0.0
+  },
+  {
+    "word": "silver",
+    "start": 11.46,
+    "end": 11.88,
+    "start_fmt": "00:11.460",
+    "end_fmt": "00:11.880",
+    "prob": 0.738,
+    "break": "none",
+    "pause_before": 0.0
+  },
+  {
+    "word": "light",
+    "start": 11.88,
+    "end": 12.16,
+    "start_fmt": "00:11.880",
+    "end_fmt": "00:12.160",
+    "prob": 0.958,
+    "break": "none",
+    "pause_before": 0.0
+  },
+  {
+    "word": "tracing",
+    "start": 12.16,
+    "end": 12.56,
+    "start_fmt": "00:12.160",
+    "end_fmt": "00:12.560",
+    "prob": 0.994,
+    "break": "none",
+    "pause_before": 0.0
+  },
+  {
+    "word": "the",
+    "start": 12.56,
+    "end": 12.74,
+    "start_fmt": "00:12.560",
+    "end_fmt": "00:12.740",
+    "prob": 0.998,
+    "break": "none",
+    "pause_before": 0.0
+  },
+  {
+    "word": "jagged",
+    "start": 12.74,
+    "end": 13.18,
+    "start_fmt": "00:12.740",
+    "end_fmt": "00:13.180",
+    "prob": 0.992,
+    "break": "none",
+    "pause_before": 0.0
+  },
+  {
+    "word": "scar",
+    "start": 13.18,
+    "end": 13.5,
+    "start_fmt": "00:13.180",
+    "end_fmt": "00:13.500",
+    "prob": 0.985,
+    "break": "none",
+    "pause_before": 0.0
+  },
+  {
+    "word": "across",
+    "start": 13.5,
+    "end": 13.88,
+    "start_fmt": "00:13.500",
+    "end_fmt": "00:13.880",
+    "prob": 0.997,
+    "break": "none",
+    "pause_before": 0.0
+  },
+  {
+    "word": "my",
+    "start": 13.88,
+    "end": 14.04,
+    "start_fmt": "00:13.880",
+    "end_fmt": "00:14.040",
+    "prob": 0.998,
+    "break": "none",
+    "pause_before": 0.0
+  },
+  {
+    "word": "face,",
+    "start": 14.04,
+    "end": 14.28,
+    "start_fmt": "00:14.040",
+    "end_fmt": "00:14.280",
+    "prob": 0.998,
+    "break": "none",
+    "pause_before": 0.0
+  },
+  {
+    "word": "a",
+    "start": 14.76,
+    "end": 14.88,
+    "start_fmt": "00:14.760",
+    "end_fmt": "00:14.880",
+    "prob": 0.996,
+    "break": "short",
+    "pause_before": 0.48
+  },
+  {
+    "word": "cruel",
+    "start": 14.88,
+    "end": 15.16,
+    "start_fmt": "00:14.880",
+    "end_fmt": "00:15.160",
+    "prob": 0.998,
+    "break": "none",
+    "pause_before": 0.0
+  },
+  {
+    "word": "reminder",
+    "start": 15.16,
+    "end": 15.54,
+    "start_fmt": "00:15.160",
+    "end_fmt": "00:15.540",
+    "prob": 0.997,
+    "break": "none",
+    "pause_before": 0.0
+  },
+  {
+    "word": "of",
+    "start": 15.54,
+    "end": 15.8,
+    "start_fmt": "00:15.540",
+    "end_fmt": "00:15.800",
+    "prob": 0.998,
+    "break": "none",
+    "pause_before": 0.0
+  },
+  {
+    "word": "the",
+    "start": 15.8,
+    "end": 15.92,
+    "start_fmt": "00:15.800",
+    "end_fmt": "00:15.920",
+    "prob": 0.998,
+    "break": "none",
+    "pause_before": 0.0
+  },
+  {
+    "word": "child",
+    "start": 15.92,
+    "end": 16.18,
+    "start_fmt": "00:15.920",
+    "end_fmt": "00:16.180",
+    "prob": 0.994,
+    "break": "none",
+    "pause_before": 0.0
+  },
+  {
+    "word": "I'd",
+    "start": 16.18,
+    "end": 16.44,
+    "start_fmt": "00:16.180",
+    "end_fmt": "00:16.440",
+    "prob": 0.976,
+    "break": "none",
+    "pause_before": 0.0
+  },
+  {
+    "word": "lost.",
+    "start": 16.44,
+    "end": 16.68,
+    "start_fmt": "00:16.440",
+    "end_fmt": "00:16.680",
+    "prob": 0.999,
+    "break": "none",
+    "pause_before": 0.0
+  },
+  {
+    "word": "I",
+    "start": 17.38,
+    "end": 17.72,
+    "start_fmt": "00:17.380",
+    "end_fmt": "00:17.720",
+    "prob": 0.986,
+    "break": "long",
+    "pause_before": 0.7
+  },
+  {
+    "word": "was",
+    "start": 17.72,
+    "end": 17.92,
+    "start_fmt": "00:17.720",
+    "end_fmt": "00:17.920",
+    "prob": 0.999,
+    "break": "none",
+    "pause_before": 0.0
+  },
+  {
+    "word": "Seraphina",
+    "start": 17.92,
+    "end": 18.46,
+    "start_fmt": "00:17.920",
+    "end_fmt": "00:18.460",
+    "prob": 0.728,
+    "break": "none",
+    "pause_before": 0.0
+  },
+  {
+    "word": "Vale,",
+    "start": 18.46,
+    "end": 18.72,
+    "start_fmt": "00:18.460",
+    "end_fmt": "00:18.720",
+    "prob": 0.737,
+    "break": "none",
+    "pause_before": 0.0
+  },
+  {
+    "word": "once",
+    "start": 19.14,
+    "end": 19.36,
+    "start_fmt": "00:19.140",
+    "end_fmt": "00:19.360",
+    "prob": 0.996,
+    "break": "short",
+    "pause_before": 0.42
+  },
+  {
+    "word": "Luna",
+    "start": 19.36,
+    "end": 19.76,
+    "start_fmt": "00:19.360",
+    "end_fmt": "00:19.760",
+    "prob": 0.95,
+    "break": "none",
+    "pause_before": 0.0
+  },
+  {
+    "word": "of",
+    "start": 19.76,
+    "end": 20.0,
+    "start_fmt": "00:19.760",
+    "end_fmt": "00:20.000",
+    "prob": 0.997,
+    "break": "none",
+    "pause_before": 0.0
+  },
+  {
+    "word": "Autumn",
+    "start": 20.0,
+    "end": 20.26,
+    "start_fmt": "00:20.000",
+    "end_fmt": "00:20.260",
+    "prob": 0.903,
+    "break": "none",
+    "pause_before": 0.0
+  },
+  {
+    "word": "Forest,",
+    "start": 20.26,
+    "end": 20.66,
+    "start_fmt": "00:20.260",
+    "end_fmt": "00:20.660",
+    "prob": 0.973,
+    "break": "none",
+    "pause_before": 0.0
+  },
+  {
+    "word": "now",
+    "start": 21.22,
+    "end": 21.38,
+    "start_fmt": "00:21.220",
+    "end_fmt": "00:21.380",
+    "prob": 0.997,
+    "break": "long",
+    "pause_before": 0.56
+  },
+  {
+    "word": "a",
+    "start": 21.38,
+    "end": 21.6,
+    "start_fmt": "00:21.380",
+    "end_fmt": "00:21.600",
+    "prob": 0.997,
+    "break": "none",
+    "pause_before": 0.0
+  },
+  {
+    "word": "hollowed",
+    "start": 21.6,
+    "end": 21.92,
+    "start_fmt": "00:21.600",
+    "end_fmt": "00:21.920",
+    "prob": 0.952,
+    "break": "none",
+    "pause_before": 0.0
+  },
+  {
+    "word": "-out",
+    "start": 21.92,
+    "end": 22.02,
+    "start_fmt": "00:21.920",
+    "end_fmt": "00:22.020",
+    "prob": 0.781,
+    "break": "none",
+    "pause_before": 0.0
+  },
+  {
+    "word": "ghost",
+    "start": 22.02,
+    "end": 22.36,
+    "start_fmt": "00:22.020",
+    "end_fmt": "00:22.360",
+    "prob": 0.961,
+    "break": "none",
+    "pause_before": 0.0
+  },
+  {
+    "word": "betrayed",
+    "start": 22.36,
+    "end": 22.8,
+    "start_fmt": "00:22.360",
+    "end_fmt": "00:22.800",
+    "prob": 0.763,
+    "break": "none",
+    "pause_before": 0.0
+  },
+  {
+    "word": "by",
+    "start": 22.8,
+    "end": 23.2,
+    "start_fmt": "00:22.800",
+    "end_fmt": "00:23.200",
+    "prob": 0.996,
+    "break": "none",
+    "pause_before": 0.0
+  },
+  {
+    "word": "my",
+    "start": 23.2,
+    "end": 23.32,
+    "start_fmt": "00:23.200",
+    "end_fmt": "00:23.320",
+    "prob": 0.997,
+    "break": "none",
+    "pause_before": 0.0
+  },
+  {
+    "word": "chosen",
+    "start": 23.32,
+    "end": 23.64,
+    "start_fmt": "00:23.320",
+    "end_fmt": "00:23.640",
+    "prob": 0.955,
+    "break": "none",
+    "pause_before": 0.0
+  },
+  {
+    "word": "mate",
+    "start": 23.64,
+    "end": 23.9,
+    "start_fmt": "00:23.640",
+    "end_fmt": "00:23.900",
+    "prob": 0.737,
+    "break": "none",
+    "pause_before": 0.0
+  },
+  {
+    "word": "Dorian,",
+    "start": 23.9,
+    "end": 24.4,
+    "start_fmt": "00:23.900",
+    "end_fmt": "00:24.400",
+    "prob": 0.897,
+    "break": "none",
+    "pause_before": 0.0
+  },
+  {
+    "word": "who",
+    "start": 24.76,
+    "end": 24.88,
+    "start_fmt": "00:24.760",
+    "end_fmt": "00:24.880",
+    "prob": 0.997,
+    "break": "short",
+    "pause_before": 0.36
+  },
+  {
+    "word": "carved",
+    "start": 24.88,
+    "end": 25.18,
+    "start_fmt": "00:24.880",
+    "end_fmt": "00:25.180",
+    "prob": 0.991,
+    "break": "none",
+    "pause_before": 0.0
+  },
+  {
+    "word": "our",
+    "start": 25.18,
+    "end": 25.36,
+    "start_fmt": "00:25.180",
+    "end_fmt": "00:25.360",
+    "prob": 0.968,
+    "break": "none",
+    "pause_before": 0.0
+  },
+  {
+    "word": "unborn",
+    "start": 25.36,
+    "end": 25.68,
+    "start_fmt": "00:25.360",
+    "end_fmt": "00:25.680",
+    "prob": 0.991,
+    "break": "none",
+    "pause_before": 0.0
+  },
+  {
+    "word": "pup",
+    "start": 25.68,
+    "end": 25.96,
+    "start_fmt": "00:25.680",
+    "end_fmt": "00:25.960",
+    "prob": 0.996,
+    "break": "none",
+    "pause_before": 0.0
+  },
+  {
+    "word": "from",
+    "start": 25.96,
+    "end": 26.18,
+    "start_fmt": "00:25.960",
+    "end_fmt": "00:26.180",
+    "prob": 0.996,
+    "break": "none",
+    "pause_before": 0.0
+  },
+  {
+    "word": "my",
+    "start": 26.18,
+    "end": 26.34,
+    "start_fmt": "00:26.180",
+    "end_fmt": "00:26.340",
+    "prob": 0.998,
+    "break": "none",
+    "pause_before": 0.0
+  },
+  {
+    "word": "womb.",
+    "start": 26.34,
+    "end": 26.58,
+    "start_fmt": "00:26.340",
+    "end_fmt": "00:26.580",
+    "prob": 0.998,
+    "break": "none",
+    "pause_before": 0.0
+  },
+  {
+    "word": "I",
+    "start": 27.18,
+    "end": 27.5,
+    "start_fmt": "00:27.180",
+    "end_fmt": "00:27.500",
+    "prob": 0.997,
+    "break": "long",
+    "pause_before": 0.6
+  },
+  {
+    "word": "stood",
+    "start": 27.5,
+    "end": 27.64,
+    "start_fmt": "00:27.500",
+    "end_fmt": "00:27.640",
+    "prob": 0.999,
+    "break": "none",
+    "pause_before": 0.0
+  },
+  {
+    "word": "in",
+    "start": 27.64,
+    "end": 27.78,
+    "start_fmt": "00:27.640",
+    "end_fmt": "00:27.780",
+    "prob": 0.291,
+    "break": "none",
+    "pause_before": 0.0
+  },
+  {
+    "word": "the",
+    "start": 27.78,
+    "end": 27.88,
+    "start_fmt": "00:27.780",
+    "end_fmt": "00:27.880",
+    "prob": 0.959,
+    "break": "none",
+    "pause_before": 0.0
+  },
+  {
+    "word": "shadowed",
+    "start": 27.88,
+    "end": 28.36,
+    "start_fmt": "00:27.880",
+    "end_fmt": "00:28.360",
+    "prob": 0.846,
+    "break": "none",
+    "pause_before": 0.0
+  },
+  {
+    "word": "corridor,",
+    "start": 28.36,
+    "end": 28.66,
+    "start_fmt": "00:28.360",
+    "end_fmt": "00:28.660",
+    "prob": 0.99,
+    "break": "none",
+    "pause_before": 0.0
+  },
+  {
+    "word": "my",
+    "start": 29.08,
+    "end": 29.2,
+    "start_fmt": "00:29.080",
+    "end_fmt": "00:29.200",
+    "prob": 0.984,
+    "break": "short",
+    "pause_before": 0.42
+  },
+  {
+    "word": "tattered",
+    "start": 29.2,
+    "end": 29.56,
+    "start_fmt": "00:29.200",
+    "end_fmt": "00:29.560",
+    "prob": 0.992,
+    "break": "none",
+    "pause_before": 0.0
+  },
+  {
+    "word": "servants",
+    "start": 29.56,
+    "end": 29.94,
+    "start_fmt": "00:29.560",
+    "end_fmt": "00:29.940",
+    "prob": 0.811,
+    "break": "none",
+    "pause_before": 0.0
+  },
+  {
+    "word": "dressed",
+    "start": 29.94,
+    "end": 30.24,
+    "start_fmt": "00:29.940",
+    "end_fmt": "00:30.240",
+    "prob": 0.751,
+    "break": "none",
+    "pause_before": 0.0
+  },
+  {
+    "word": "clinging",
+    "start": 30.24,
+    "end": 30.74,
+    "start_fmt": "00:30.240",
+    "end_fmt": "00:30.740",
+    "prob": 0.829,
+    "break": "none",
+    "pause_before": 0.0
+  },
+  {
+    "word": "to",
+    "start": 30.74,
+    "end": 31.0,
+    "start_fmt": "00:30.740",
+    "end_fmt": "00:31.000",
+    "prob": 0.996,
+    "break": "none",
+    "pause_before": 0.0
+  },
+  {
+    "word": "my",
+    "start": 31.0,
+    "end": 31.14,
+    "start_fmt": "00:31.000",
+    "end_fmt": "00:31.140",
+    "prob": 0.998,
+    "break": "none",
+    "pause_before": 0.0
+  },
+  {
+    "word": "frame,",
+    "start": 31.14,
+    "end": 31.46,
+    "start_fmt": "00:31.140",
+    "end_fmt": "00:31.460",
+    "prob": 0.992,
+    "break": "none",
+    "pause_before": 0.0
+  },
+  {
+    "word": "the",
+    "start": 31.86,
+    "end": 31.98,
+    "start_fmt": "00:31.860",
+    "end_fmt": "00:31.980",
+    "prob": 0.991,
+    "break": "short",
+    "pause_before": 0.4
+  },
+  {
+    "word": "damp",
+    "start": 31.98,
+    "end": 32.26,
+    "start_fmt": "00:31.980",
+    "end_fmt": "00:32.260",
+    "prob": 0.995,
+    "break": "none",
+    "pause_before": 0.0
+  },
+  {
+    "word": "stone",
+    "start": 32.26,
+    "end": 32.58,
+    "start_fmt": "00:32.260",
+    "end_fmt": "00:32.580",
+    "prob": 0.985,
+    "break": "none",
+    "pause_before": 0.0
+  },
+  {
+    "word": "chilling",
+    "start": 32.58,
+    "end": 32.96,
+    "start_fmt": "00:32.580",
+    "end_fmt": "00:32.960",
+    "prob": 0.98,
+    "break": "none",
+    "pause_before": 0.0
+  },
+  {
+    "word": "my",
+    "start": 32.96,
+    "end": 33.22,
+    "start_fmt": "00:32.960",
+    "end_fmt": "00:33.220",
+    "prob": 0.992,
+    "break": "none",
+    "pause_before": 0.0
+  },
+  {
+    "word": "bare",
+    "start": 33.22,
+    "end": 33.48,
+    "start_fmt": "00:33.220",
+    "end_fmt": "00:33.480",
+    "prob": 0.995,
+    "break": "none",
+    "pause_before": 0.0
+  },
+  {
+    "word": "feet.",
+    "start": 33.48,
+    "end": 33.74,
+    "start_fmt": "00:33.480",
+    "end_fmt": "00:33.740",
+    "prob": 0.994,
+    "break": "none",
+    "pause_before": 0.0
+  },
+  {
+    "word": "A",
+    "start": 34.58,
+    "end": 34.72,
+    "start_fmt": "00:34.580",
+    "end_fmt": "00:34.720",
+    "prob": 0.984,
+    "break": "long",
+    "pause_before": 0.84
+  },
+  {
+    "word": "sharp",
+    "start": 34.72,
+    "end": 35.0,
+    "start_fmt": "00:34.720",
+    "end_fmt": "00:35.000",
+    "prob": 0.996,
+    "break": "none",
+    "pause_before": 0.0
+  },
+  {
+    "word": "gasp",
+    "start": 35.0,
+    "end": 35.52,
+    "start_fmt": "00:35.000",
+    "end_fmt": "00:35.520",
+    "prob": 0.958,
+    "break": "none",
+    "pause_before": 0.0
+  },
+  {
+    "word": "tore",
+    "start": 35.52,
+    "end": 35.82,
+    "start_fmt": "00:35.520",
+    "end_fmt": "00:35.820",
+    "prob": 0.997,
+    "break": "none",
+    "pause_before": 0.0
+  },
+  {
+    "word": "from",
+    "start": 35.82,
+    "end": 36.04,
+    "start_fmt": "00:35.820",
+    "end_fmt": "00:36.040",
+    "prob": 0.967,
+    "break": "none",
+    "pause_before": 0.0
+  },
+  {
+    "word": "my",
+    "start": 36.04,
+    "end": 36.22,
+    "start_fmt": "00:36.040",
+    "end_fmt": "00:36.220",
+    "prob": 0.996,
+    "break": "none",
+    "pause_before": 0.0
+  },
+  {
+    "word": "throat",
+    "start": 36.22,
+    "end": 36.44,
+    "start_fmt": "00:36.220",
+    "end_fmt": "00:36.440",
+    "prob": 0.999,
+    "break": "none",
+    "pause_before": 0.0
+  },
+  {
+    "word": "as",
+    "start": 36.44,
+    "end": 36.66,
+    "start_fmt": "00:36.440",
+    "end_fmt": "00:36.660",
+    "prob": 0.985,
+    "break": "none",
+    "pause_before": 0.0
+  },
+  {
+    "word": "a",
+    "start": 36.66,
+    "end": 36.78,
+    "start_fmt": "00:36.660",
+    "end_fmt": "00:36.780",
+    "prob": 0.993,
+    "break": "none",
+    "pause_before": 0.0
+  },
+  {
+    "word": "potent",
+    "start": 36.78,
+    "end": 37.1,
+    "start_fmt": "00:36.780",
+    "end_fmt": "00:37.100",
+    "prob": 0.989,
+    "break": "none",
+    "pause_before": 0.0
+  },
+  {
+    "word": "scent",
+    "start": 37.1,
+    "end": 37.46,
+    "start_fmt": "00:37.100",
+    "end_fmt": "00:37.460",
+    "prob": 0.977,
+    "break": "none",
+    "pause_before": 0.0
+  },
+  {
+    "word": "of",
+    "start": 37.46,
+    "end": 37.6,
+    "start_fmt": "00:37.460",
+    "end_fmt": "00:37.600",
+    "prob": 0.998,
+    "break": "none",
+    "pause_before": 0.0
+  },
+  {
+    "word": "musk",
+    "start": 37.6,
+    "end": 38.04,
+    "start_fmt": "00:37.600",
+    "end_fmt": "00:38.040",
+    "prob": 0.987,
+    "break": "none",
+    "pause_before": 0.0
+  },
+  {
+    "word": "and",
+    "start": 38.04,
+    "end": 38.46,
+    "start_fmt": "00:38.040",
+    "end_fmt": "00:38.460",
+    "prob": 0.809,
+    "break": "none",
+    "pause_before": 0.0
+  },
+  {
+    "word": "wildfire",
+    "start": 38.46,
+    "end": 39.04,
+    "start_fmt": "00:38.460",
+    "end_fmt": "00:39.040",
+    "prob": 0.966,
+    "break": "none",
+    "pause_before": 0.0
+  },
+  {
+    "word": "hit",
+    "start": 39.04,
+    "end": 39.3,
+    "start_fmt": "00:39.040",
+    "end_fmt": "00:39.300",
+    "prob": 0.996,
+    "break": "none",
+    "pause_before": 0.0
+  },
+  {
+    "word": "me",
+    "start": 39.3,
+    "end": 39.44,
+    "start_fmt": "00:39.300",
+    "end_fmt": "00:39.440",
+    "prob": 0.965,
+    "break": "none",
+    "pause_before": 0.0
+  },
+  {
+    "word": "Finian",
+    "start": 39.44,
+    "end": 39.84,
+    "start_fmt": "00:39.440",
+    "end_fmt": "00:39.840",
+    "prob": 0.45,
+    "break": "none",
+    "pause_before": 0.0
+  },
+  {
+    "word": "Rex,",
+    "start": 39.84,
+    "end": 40.06,
+    "start_fmt": "00:39.840",
+    "end_fmt": "00:40.060",
+    "prob": 0.809,
+    "break": "none",
+    "pause_before": 0.0
+  },
+  {
+    "word": "one",
+    "start": 40.58,
+    "end": 40.72,
+    "start_fmt": "00:40.580",
+    "end_fmt": "00:40.720",
+    "prob": 0.994,
+    "break": "long",
+    "pause_before": 0.52
+  },
+  {
+    "word": "of",
+    "start": 40.72,
+    "end": 40.84,
+    "start_fmt": "00:40.720",
+    "end_fmt": "00:40.840",
+    "prob": 0.997,
+    "break": "none",
+    "pause_before": 0.0
+  },
+  {
+    "word": "the",
+    "start": 40.84,
+    "end": 40.94,
+    "start_fmt": "00:40.840",
+    "end_fmt": "00:40.940",
+    "prob": 0.981,
+    "break": "none",
+    "pause_before": 0.0
+  },
+  {
+    "word": "Lycan",
+    "start": 40.94,
+    "end": 41.22,
+    "start_fmt": "00:40.940",
+    "end_fmt": "00:41.220",
+    "prob": 0.646,
+    "break": "none",
+    "pause_before": 0.0
+  },
+  {
+    "word": "King's",
+    "start": 41.22,
+    "end": 41.62,
+    "start_fmt": "00:41.220",
+    "end_fmt": "00:41.620",
+    "prob": 0.698,
+    "break": "none",
+    "pause_before": 0.0
+  },
+  {
+    "word": "guardians,",
+    "start": 41.62,
+    "end": 41.92,
+    "start_fmt": "00:41.620",
+    "end_fmt": "00:41.920",
+    "prob": 0.811,
+    "break": "none",
+    "pause_before": 0.0
+  },
+  {
+    "word": "a",
+    "start": 42.46,
+    "end": 42.58,
+    "start_fmt": "00:42.460",
+    "end_fmt": "00:42.580",
+    "prob": 0.995,
+    "break": "long",
+    "pause_before": 0.54
+  },
+  {
+    "word": "predator",
+    "start": 42.58,
+    "end": 42.9,
+    "start_fmt": "00:42.580",
+    "end_fmt": "00:42.900",
+    "prob": 0.964,
+    "break": "none",
+    "pause_before": 0.0
+  },
+  {
+    "word": "whose",
+    "start": 42.9,
+    "end": 43.26,
+    "start_fmt": "00:42.900",
+    "end_fmt": "00:43.260",
+    "prob": 0.924,
+    "break": "none",
+    "pause_before": 0.0
+  },
+  {
+    "word": "gaze",
+    "start": 43.26,
+    "end": 43.46,
+    "start_fmt": "00:43.260",
+    "end_fmt": "00:43.460",
+    "prob": 0.91,
+    "break": "none",
+    "pause_before": 0.0
+  },
+  {
+    "word": "promised",
+    "start": 43.46,
+    "end": 43.86,
+    "start_fmt": "00:43.460",
+    "end_fmt": "00:43.860",
+    "prob": 0.986,
+    "break": "none",
+    "pause_before": 0.0
+  },
+  {
+    "word": "both",
+    "start": 43.86,
+    "end": 44.18,
+    "start_fmt": "00:43.860",
+    "end_fmt": "00:44.180",
+    "prob": 0.998,
+    "break": "none",
+    "pause_before": 0.0
+  },
+  {
+    "word": "salvation",
+    "start": 44.18,
+    "end": 44.62,
+    "start_fmt": "00:44.180",
+    "end_fmt": "00:44.620",
+    "prob": 0.994,
+    "break": "none",
+    "pause_before": 0.0
+  },
+  {
+    "word": "and",
+    "start": 44.62,
+    "end": 45.2,
+    "start_fmt": "00:44.620",
+    "end_fmt": "00:45.200",
+    "prob": 0.996,
+    "break": "none",
+    "pause_before": 0.0
+  },
+  {
+    "word": "ruin.",
+    "start": 45.2,
+    "end": 45.52,
+    "start_fmt": "00:45.200",
+    "end_fmt": "00:45.520",
+    "prob": 0.997,
+    "break": "none",
+    "pause_before": 0.0
+  },
+  {
+    "word": "He",
+    "start": 46.28,
+    "end": 46.52,
+    "start_fmt": "00:46.280",
+    "end_fmt": "00:46.520",
+    "prob": 0.994,
+    "break": "long",
+    "pause_before": 0.76
+  },
+  {
+    "word": "emerged",
+    "start": 46.52,
+    "end": 46.78,
+    "start_fmt": "00:46.520",
+    "end_fmt": "00:46.780",
+    "prob": 0.993,
+    "break": "none",
+    "pause_before": 0.0
+  },
+  {
+    "word": "from",
+    "start": 46.78,
+    "end": 47.08,
+    "start_fmt": "00:46.780",
+    "end_fmt": "00:47.080",
+    "prob": 0.998,
+    "break": "none",
+    "pause_before": 0.0
+  },
+  {
+    "word": "the",
+    "start": 47.08,
+    "end": 47.22,
+    "start_fmt": "00:47.080",
+    "end_fmt": "00:47.220",
+    "prob": 0.996,
+    "break": "none",
+    "pause_before": 0.0
+  },
+  {
+    "word": "darkness,",
+    "start": 47.22,
+    "end": 47.54,
+    "start_fmt": "00:47.220",
+    "end_fmt": "00:47.540",
+    "prob": 0.981,
+    "break": "none",
+    "pause_before": 0.0
+  },
+  {
+    "word": "his",
+    "start": 48.1,
+    "end": 48.24,
+    "start_fmt": "00:48.100",
+    "end_fmt": "00:48.240",
+    "prob": 0.992,
+    "break": "long",
+    "pause_before": 0.56
+  },
+  {
+    "word": "black",
+    "start": 48.24,
+    "end": 48.52,
+    "start_fmt": "00:48.240",
+    "end_fmt": "00:48.520",
+    "prob": 0.986,
+    "break": "none",
+    "pause_before": 0.0
+  },
+  {
+    "word": "tunic",
+    "start": 48.52,
+    "end": 48.92,
+    "start_fmt": "00:48.520",
+    "end_fmt": "00:48.920",
+    "prob": 0.988,
+    "break": "none",
+    "pause_before": 0.0
+  },
+  {
+    "word": "stretched",
+    "start": 48.92,
+    "end": 49.2,
+    "start_fmt": "00:48.920",
+    "end_fmt": "00:49.200",
+    "prob": 0.991,
+    "break": "none",
+    "pause_before": 0.0
+  },
+  {
+    "word": "over",
+    "start": 49.2,
+    "end": 49.54,
+    "start_fmt": "00:49.200",
+    "end_fmt": "00:49.540",
+    "prob": 0.998,
+    "break": "none",
+    "pause_before": 0.0
+  },
+  {
+    "word": "a",
+    "start": 49.54,
+    "end": 49.72,
+    "start_fmt": "00:49.540",
+    "end_fmt": "00:49.720",
+    "prob": 0.991,
+    "break": "none",
+    "pause_before": 0.0
+  },
+  {
+    "word": "body",
+    "start": 49.72,
+    "end": 50.04,
+    "start_fmt": "00:49.720",
+    "end_fmt": "00:50.040",
+    "prob": 0.994,
+    "break": "none",
+    "pause_before": 0.0
+  },
+  {
+    "word": "forged",
+    "start": 50.04,
+    "end": 50.5,
+    "start_fmt": "00:50.040",
+    "end_fmt": "00:50.500",
+    "prob": 0.855,
+    "break": "none",
+    "pause_before": 0.0
+  },
+  {
+    "word": "for",
+    "start": 50.5,
+    "end": 50.78,
+    "start_fmt": "00:50.500",
+    "end_fmt": "00:50.780",
+    "prob": 0.998,
+    "break": "none",
+    "pause_before": 0.0
+  },
+  {
+    "word": "war,",
+    "start": 50.78,
+    "end": 51.1,
+    "start_fmt": "00:50.780",
+    "end_fmt": "00:51.100",
+    "prob": 0.996,
+    "break": "none",
+    "pause_before": 0.0
+  },
+  {
+    "word": "his",
+    "start": 51.54,
+    "end": 51.68,
+    "start_fmt": "00:51.540",
+    "end_fmt": "00:51.680",
+    "prob": 0.992,
+    "break": "short",
+    "pause_before": 0.44
+  },
+  {
+    "word": "molten",
+    "start": 51.68,
+    "end": 52.02,
+    "start_fmt": "00:51.680",
+    "end_fmt": "00:52.020",
+    "prob": 0.98,
+    "break": "none",
+    "pause_before": 0.0
+  },
+  {
+    "word": "gold",
+    "start": 52.02,
+    "end": 52.26,
+    "start_fmt": "00:52.020",
+    "end_fmt": "00:52.260",
+    "prob": 0.855,
+    "break": "none",
+    "pause_before": 0.0
+  },
+  {
+    "word": "eyes",
+    "start": 52.26,
+    "end": 52.6,
+    "start_fmt": "00:52.260",
+    "end_fmt": "00:52.600",
+    "prob": 0.997,
+    "break": "none",
+    "pause_before": 0.0
+  },
+  {
+    "word": "locking",
+    "start": 52.6,
+    "end": 53.02,
+    "start_fmt": "00:52.600",
+    "end_fmt": "00:53.020",
+    "prob": 0.992,
+    "break": "none",
+    "pause_before": 0.0
+  },
+  {
+    "word": "onto",
+    "start": 53.02,
+    "end": 53.36,
+    "start_fmt": "00:53.020",
+    "end_fmt": "00:53.360",
+    "prob": 0.688,
+    "break": "none",
+    "pause_before": 0.0
+  },
+  {
+    "word": "mine",
+    "start": 53.36,
+    "end": 53.62,
+    "start_fmt": "00:53.360",
+    "end_fmt": "00:53.620",
+    "prob": 0.99,
+    "break": "none",
+    "pause_before": 0.0
+  },
+  {
+    "word": "with",
+    "start": 53.62,
+    "end": 53.8,
+    "start_fmt": "00:53.620",
+    "end_fmt": "00:53.800",
+    "prob": 0.993,
+    "break": "none",
+    "pause_before": 0.0
+  },
+  {
+    "word": "a",
+    "start": 53.8,
+    "end": 53.96,
+    "start_fmt": "00:53.800",
+    "end_fmt": "00:53.960",
+    "prob": 0.942,
+    "break": "none",
+    "pause_before": 0.0
+  },
+  {
+    "word": "hunger",
+    "start": 53.96,
+    "end": 54.22,
+    "start_fmt": "00:53.960",
+    "end_fmt": "00:54.220",
+    "prob": 0.998,
+    "break": "none",
+    "pause_before": 0.0
+  },
+  {
+    "word": "that",
+    "start": 54.22,
+    "end": 54.46,
+    "start_fmt": "00:54.220",
+    "end_fmt": "00:54.460",
+    "prob": 0.997,
+    "break": "none",
+    "pause_before": 0.0
+  },
+  {
+    "word": "made",
+    "start": 54.46,
+    "end": 54.62,
+    "start_fmt": "00:54.460",
+    "end_fmt": "00:54.620",
+    "prob": 0.998,
+    "break": "none",
+    "pause_before": 0.0
+  },
+  {
+    "word": "my",
+    "start": 54.62,
+    "end": 54.82,
+    "start_fmt": "00:54.620",
+    "end_fmt": "00:54.820",
+    "prob": 0.987,
+    "break": "none",
+    "pause_before": 0.0
+  },
+  {
+    "word": "pulse",
+    "start": 54.82,
+    "end": 55.1,
+    "start_fmt": "00:54.820",
+    "end_fmt": "00:55.100",
+    "prob": 0.989,
+    "break": "none",
+    "pause_before": 0.0
+  },
+  {
+    "word": "stutter.",
+    "start": 55.1,
+    "end": 55.5,
+    "start_fmt": "00:55.100",
+    "end_fmt": "00:55.500",
+    "prob": 0.995,
+    "break": "none",
+    "pause_before": 0.0
+  },
+  {
+    "word": "You're",
+    "start": 56.22,
+    "end": 56.52,
+    "start_fmt": "00:56.220",
+    "end_fmt": "00:56.520",
+    "prob": 0.501,
+    "break": "long",
+    "pause_before": 0.72
+  },
+  {
+    "word": "dancing",
+    "start": 56.52,
+    "end": 56.9,
+    "start_fmt": "00:56.520",
+    "end_fmt": "00:56.900",
+    "prob": 0.989,
+    "break": "none",
+    "pause_before": 0.0
+  },
+  {
+    "word": "with",
+    "start": 56.9,
+    "end": 57.14,
+    "start_fmt": "00:56.900",
+    "end_fmt": "00:57.140",
+    "prob": 0.997,
+    "break": "none",
+    "pause_before": 0.0
+  },
+  {
+    "word": "death,",
+    "start": 57.14,
+    "end": 57.42,
+    "start_fmt": "00:57.140",
+    "end_fmt": "00:57.420",
+    "prob": 0.972,
+    "break": "none",
+    "pause_before": 0.0
+  },
+  {
+    "word": "Seraphina!",
+    "start": 57.64,
+    "end": 58.1,
+    "start_fmt": "00:57.640",
+    "end_fmt": "00:58.100",
+    "prob": 0.785,
+    "break": "short",
+    "pause_before": 0.22
+  },
+  {
+    "word": "He",
+    "start": 58.48,
+    "end": 58.68,
+    "start_fmt": "00:58.480",
+    "end_fmt": "00:58.680",
+    "prob": 0.593,
+    "break": "short",
+    "pause_before": 0.38
+  },
+  {
+    "word": "growled,",
+    "start": 58.68,
+    "end": 59.14,
+    "start_fmt": "00:58.680",
+    "end_fmt": "00:59.140",
+    "prob": 0.992,
+    "break": "none",
+    "pause_before": 0.0
+  },
+  {
+    "word": "his",
+    "start": 59.46,
+    "end": 59.62,
+    "start_fmt": "00:59.460",
+    "end_fmt": "00:59.620",
+    "prob": 0.963,
+    "break": "short",
+    "pause_before": 0.32
+  },
+  {
+    "word": "voice",
+    "start": 59.62,
+    "end": 59.82,
+    "start_fmt": "00:59.620",
+    "end_fmt": "00:59.820",
+    "prob": 0.999,
+    "break": "none",
+    "pause_before": 0.0
+  },
+  {
+    "word": "a",
+    "start": 59.82,
+    "end": 59.98,
+    "start_fmt": "00:59.820",
+    "end_fmt": "00:59.980",
+    "prob": 0.992,
+    "break": "none",
+    "pause_before": 0.0
+  },
+  {
+    "word": "low",
+    "start": 59.98,
+    "end": 60.26,
+    "start_fmt": "00:59.980",
+    "end_fmt": "01:00.260",
+    "prob": 0.92,
+    "break": "none",
+    "pause_before": 0.0
+  },
+  {
+    "word": "rumble,",
+    "start": 60.26,
+    "end": 60.68,
+    "start_fmt": "01:00.260",
+    "end_fmt": "01:00.680",
+    "prob": 0.961,
+    "break": "none",
+    "pause_before": 0.0
+  },
+  {
+    "word": "closing",
+    "start": 60.88,
+    "end": 61.12,
+    "start_fmt": "01:00.880",
+    "end_fmt": "01:01.120",
+    "prob": 0.954,
+    "break": "short",
+    "pause_before": 0.2
+  },
+  {
+    "word": "the",
+    "start": 61.12,
+    "end": 61.4,
+    "start_fmt": "01:01.120",
+    "end_fmt": "01:01.400",
+    "prob": 0.998,
+    "break": "none",
+    "pause_before": 0.0
+  },
+  {
+    "word": "distance",
+    "start": 61.4,
+    "end": 61.74,
+    "start_fmt": "01:01.400",
+    "end_fmt": "01:01.740",
+    "prob": 0.997,
+    "break": "none",
+    "pause_before": 0.0
+  },
+  {
+    "word": "until",
+    "start": 61.74,
+    "end": 62.06,
+    "start_fmt": "01:01.740",
+    "end_fmt": "01:02.060",
+    "prob": 0.929,
+    "break": "none",
+    "pause_before": 0.0
+  },
+  {
+    "word": "his",
+    "start": 62.06,
+    "end": 62.3,
+    "start_fmt": "01:02.060",
+    "end_fmt": "01:02.300",
+    "prob": 0.996,
+    "break": "none",
+    "pause_before": 0.0
+  },
+  {
+    "word": "heat",
+    "start": 62.3,
+    "end": 62.64,
+    "start_fmt": "01:02.300",
+    "end_fmt": "01:02.640",
+    "prob": 0.988,
+    "break": "none",
+    "pause_before": 0.0
+  },
+  {
+    "word": "consumed",
+    "start": 62.64,
+    "end": 63.04,
+    "start_fmt": "01:02.640",
+    "end_fmt": "01:03.040",
+    "prob": 0.998,
+    "break": "none",
+    "pause_before": 0.0
+  },
+  {
+    "word": "me.",
+    "start": 63.04,
+    "end": 63.4,
+    "start_fmt": "01:03.040",
+    "end_fmt": "01:03.400",
+    "prob": 0.997,
+    "break": "none",
+    "pause_before": 0.0
+  },
+  {
+    "word": "His",
+    "start": 64.16,
+    "end": 64.32,
+    "start_fmt": "01:04.160",
+    "end_fmt": "01:04.320",
+    "prob": 0.994,
+    "break": "long",
+    "pause_before": 0.76
+  },
+  {
+    "word": "fingers",
+    "start": 64.32,
+    "end": 64.66,
+    "start_fmt": "01:04.320",
+    "end_fmt": "01:04.660",
+    "prob": 0.998,
+    "break": "none",
+    "pause_before": 0.0
+  },
+  {
+    "word": "grazed",
+    "start": 64.66,
+    "end": 65.16,
+    "start_fmt": "01:04.660",
+    "end_fmt": "01:05.160",
+    "prob": 0.979,
+    "break": "none",
+    "pause_before": 0.0
+  },
+  {
+    "word": "my",
+    "start": 65.16,
+    "end": 65.34,
+    "start_fmt": "01:05.160",
+    "end_fmt": "01:05.340",
+    "prob": 0.996,
+    "break": "none",
+    "pause_before": 0.0
+  },
+  {
+    "word": "scarred",
+    "start": 65.34,
+    "end": 65.84,
+    "start_fmt": "01:05.340",
+    "end_fmt": "01:05.840",
+    "prob": 0.997,
+    "break": "none",
+    "pause_before": 0.0
+  },
+  {
+    "word": "cheek,",
+    "start": 65.84,
+    "end": 66.0,
+    "start_fmt": "01:05.840",
+    "end_fmt": "01:06.000",
+    "prob": 0.995,
+    "break": "none",
+    "pause_before": 0.0
+  },
+  {
+    "word": "igniting",
+    "start": 66.42,
+    "end": 66.78,
+    "start_fmt": "01:06.420",
+    "end_fmt": "01:06.780",
+    "prob": 0.99,
+    "break": "short",
+    "pause_before": 0.42
+  },
+  {
+    "word": "electric",
+    "start": 66.78,
+    "end": 67.2,
+    "start_fmt": "01:06.780",
+    "end_fmt": "01:07.200",
+    "prob": 0.993,
+    "break": "none",
+    "pause_before": 0.0
+  },
+  {
+    "word": "sparks,",
+    "start": 67.2,
+    "end": 67.6,
+    "start_fmt": "01:07.200",
+    "end_fmt": "01:07.600",
+    "prob": 0.998,
+    "break": "none",
+    "pause_before": 0.0
+  },
+  {
+    "word": "and",
+    "start": 68.04,
+    "end": 68.14,
+    "start_fmt": "01:08.040",
+    "end_fmt": "01:08.140",
+    "prob": 0.985,
+    "break": "short",
+    "pause_before": 0.44
+  },
+  {
+    "word": "I",
+    "start": 68.14,
+    "end": 68.28,
+    "start_fmt": "01:08.140",
+    "end_fmt": "01:08.280",
+    "prob": 0.996,
+    "break": "none",
+    "pause_before": 0.0
+  },
+  {
+    "word": "whimpered,",
+    "start": 68.28,
+    "end": 68.68,
+    "start_fmt": "01:08.280",
+    "end_fmt": "01:08.680",
+    "prob": 0.982,
+    "break": "none",
+    "pause_before": 0.0
+  },
+  {
+    "word": "a",
+    "start": 69.08,
+    "end": 69.22,
+    "start_fmt": "01:09.080",
+    "end_fmt": "01:09.220",
+    "prob": 0.994,
+    "break": "short",
+    "pause_before": 0.4
+  },
+  {
+    "word": "desperate",
+    "start": 69.22,
+    "end": 69.48,
+    "start_fmt": "01:09.220",
+    "end_fmt": "01:09.480",
+    "prob": 0.997,
+    "break": "none",
+    "pause_before": 0.0
+  },
+  {
+    "word": "need",
+    "start": 69.48,
+    "end": 69.76,
+    "start_fmt": "01:09.480",
+    "end_fmt": "01:09.760",
+    "prob": 0.984,
+    "break": "none",
+    "pause_before": 0.0
+  },
+  {
+    "word": "blooming",
+    "start": 69.76,
+    "end": 70.16,
+    "start_fmt": "01:09.760",
+    "end_fmt": "01:10.160",
+    "prob": 0.968,
+    "break": "none",
+    "pause_before": 0.0
+  },
+  {
+    "word": "as",
+    "start": 70.16,
+    "end": 70.44,
+    "start_fmt": "01:10.160",
+    "end_fmt": "01:10.440",
+    "prob": 0.958,
+    "break": "none",
+    "pause_before": 0.0
+  },
+  {
+    "word": "my",
+    "start": 70.44,
+    "end": 70.56,
+    "start_fmt": "01:10.440",
+    "end_fmt": "01:10.560",
+    "prob": 0.997,
+    "break": "none",
+    "pause_before": 0.0
+  },
+  {
+    "word": "body",
+    "start": 70.56,
+    "end": 70.88,
+    "start_fmt": "01:10.560",
+    "end_fmt": "01:10.880",
+    "prob": 0.999,
+    "break": "none",
+    "pause_before": 0.0
+  },
+  {
+    "word": "leaned",
+    "start": 70.88,
+    "end": 71.22,
+    "start_fmt": "01:10.880",
+    "end_fmt": "01:11.220",
+    "prob": 0.981,
+    "break": "none",
+    "pause_before": 0.0
+  },
+  {
+    "word": "into",
+    "start": 71.22,
+    "end": 71.54,
+    "start_fmt": "01:11.220",
+    "end_fmt": "01:11.540",
+    "prob": 0.973,
+    "break": "none",
+    "pause_before": 0.0
+  },
+  {
+    "word": "his",
+    "start": 71.54,
+    "end": 71.7,
+    "start_fmt": "01:11.540",
+    "end_fmt": "01:11.700",
+    "prob": 0.991,
+    "break": "none",
+    "pause_before": 0.0
+  },
+  {
+    "word": "touch.",
+    "start": 71.7,
+    "end": 71.98,
+    "start_fmt": "01:11.700",
+    "end_fmt": "01:11.980",
+    "prob": 0.991,
+    "break": "none",
+    "pause_before": 0.0
+  },
+  {
+    "word": "I'll",
+    "start": 72.78,
+    "end": 73.02,
+    "start_fmt": "01:12.780",
+    "end_fmt": "01:13.020",
+    "prob": 0.765,
+    "break": "long",
+    "pause_before": 0.8
+  },
+  {
+    "word": "break",
+    "start": 73.02,
+    "end": 73.24,
+    "start_fmt": "01:13.020",
+    "end_fmt": "01:13.240",
+    "prob": 0.997,
+    "break": "none",
+    "pause_before": 0.0
+  },
+  {
+    "word": "their",
+    "start": 73.24,
+    "end": 73.44,
+    "start_fmt": "01:13.240",
+    "end_fmt": "01:13.440",
+    "prob": 0.993,
+    "break": "none",
+    "pause_before": 0.0
+  },
+  {
+    "word": "chains",
+    "start": 73.44,
+    "end": 73.78,
+    "start_fmt": "01:13.440",
+    "end_fmt": "01:13.780",
+    "prob": 0.997,
+    "break": "none",
+    "pause_before": 0.0
+  },
+  {
+    "word": "for",
+    "start": 73.78,
+    "end": 74.02,
+    "start_fmt": "01:13.780",
+    "end_fmt": "01:14.020",
+    "prob": 0.998,
+    "break": "none",
+    "pause_before": 0.0
+  },
+  {
+    "word": "you,",
+    "start": 74.02,
+    "end": 74.18,
+    "start_fmt": "01:14.020",
+    "end_fmt": "01:14.180",
+    "prob": 0.999,
+    "break": "none",
+    "pause_before": 0.0
+  },
+  {
+    "word": "he",
+    "start": 74.52,
+    "end": 74.72,
+    "start_fmt": "01:14.520",
+    "end_fmt": "01:14.720",
+    "prob": 0.977,
+    "break": "short",
+    "pause_before": 0.34
+  },
+  {
+    "word": "murmured,",
+    "start": 74.72,
+    "end": 75.04,
+    "start_fmt": "01:14.720",
+    "end_fmt": "01:15.040",
+    "prob": 0.992,
+    "break": "none",
+    "pause_before": 0.0
+  },
+  {
+    "word": "his",
+    "start": 75.46,
+    "end": 75.6,
+    "start_fmt": "01:15.460",
+    "end_fmt": "01:15.600",
+    "prob": 0.991,
+    "break": "short",
+    "pause_before": 0.42
+  },
+  {
+    "word": "lips",
+    "start": 75.6,
+    "end": 75.84,
+    "start_fmt": "01:15.600",
+    "end_fmt": "01:15.840",
+    "prob": 0.999,
+    "break": "none",
+    "pause_before": 0.0
+  },
+  {
+    "word": "brushing",
+    "start": 75.84,
+    "end": 76.3,
+    "start_fmt": "01:15.840",
+    "end_fmt": "01:16.300",
+    "prob": 0.995,
+    "break": "none",
+    "pause_before": 0.0
+  },
+  {
+    "word": "my",
+    "start": 76.3,
+    "end": 76.5,
+    "start_fmt": "01:16.300",
+    "end_fmt": "01:16.500",
+    "prob": 0.997,
+    "break": "none",
+    "pause_before": 0.0
+  },
+  {
+    "word": "temple,",
+    "start": 76.5,
+    "end": 76.78,
+    "start_fmt": "01:16.500",
+    "end_fmt": "01:16.780",
+    "prob": 0.979,
+    "break": "none",
+    "pause_before": 0.0
+  },
+  {
+    "word": "hot",
+    "start": 77.18,
+    "end": 77.46,
+    "start_fmt": "01:17.180",
+    "end_fmt": "01:17.460",
+    "prob": 0.992,
+    "break": "short",
+    "pause_before": 0.4
+  },
+  {
+    "word": "and",
+    "start": 77.46,
+    "end": 77.7,
+    "start_fmt": "01:17.460",
+    "end_fmt": "01:17.700",
+    "prob": 0.993,
+    "break": "none",
+    "pause_before": 0.0
+  },
+  {
+    "word": "perilous,",
+    "start": 77.7,
+    "end": 78.36,
+    "start_fmt": "01:17.700",
+    "end_fmt": "01:18.360",
+    "prob": 0.989,
+    "break": "none",
+    "pause_before": 0.0
+  },
+  {
+    "word": "his",
+    "start": 78.74,
+    "end": 78.88,
+    "start_fmt": "01:18.740",
+    "end_fmt": "01:18.880",
+    "prob": 0.988,
+    "break": "short",
+    "pause_before": 0.38
+  },
+  {
+    "word": "hands",
+    "start": 78.88,
+    "end": 79.14,
+    "start_fmt": "01:18.880",
+    "end_fmt": "01:19.140",
+    "prob": 0.626,
+    "break": "none",
+    "pause_before": 0.0
+  },
+  {
+    "word": "sliding",
+    "start": 79.14,
+    "end": 79.6,
+    "start_fmt": "01:19.140",
+    "end_fmt": "01:19.600",
+    "prob": 0.997,
+    "break": "none",
+    "pause_before": 0.0
+  },
+  {
+    "word": "to",
+    "start": 79.6,
+    "end": 79.82,
+    "start_fmt": "01:19.600",
+    "end_fmt": "01:19.820",
+    "prob": 0.993,
+    "break": "none",
+    "pause_before": 0.0
+  },
+  {
+    "word": "my",
+    "start": 79.82,
+    "end": 79.96,
+    "start_fmt": "01:19.820",
+    "end_fmt": "01:19.960",
+    "prob": 0.998,
+    "break": "none",
+    "pause_before": 0.0
+  },
+  {
+    "word": "waist,",
+    "start": 79.96,
+    "end": 80.3,
+    "start_fmt": "01:19.960",
+    "end_fmt": "01:20.300",
+    "prob": 0.995,
+    "break": "none",
+    "pause_before": 0.0
+  },
+  {
+    "word": "stirring",
+    "start": 80.64,
+    "end": 80.94,
+    "start_fmt": "01:20.640",
+    "end_fmt": "01:20.940",
+    "prob": 0.978,
+    "break": "short",
+    "pause_before": 0.34
+  },
+  {
+    "word": "a",
+    "start": 80.94,
+    "end": 81.14,
+    "start_fmt": "01:20.940",
+    "end_fmt": "01:21.140",
+    "prob": 0.112,
+    "break": "none",
+    "pause_before": 0.0
+  },
+  {
+    "word": "forbidden",
+    "start": 81.14,
+    "end": 81.56,
+    "start_fmt": "01:21.140",
+    "end_fmt": "01:21.560",
+    "prob": 0.616,
+    "break": "none",
+    "pause_before": 0.0
+  },
+  {
+    "word": "ache.",
+    "start": 81.56,
+    "end": 81.94,
+    "start_fmt": "01:21.560",
+    "end_fmt": "01:21.940",
+    "prob": 0.975,
+    "break": "none",
+    "pause_before": 0.0
+  },
+  {
+    "word": "I",
+    "start": 82.74,
+    "end": 82.94,
+    "start_fmt": "01:22.740",
+    "end_fmt": "01:22.940",
+    "prob": 0.973,
+    "break": "long",
+    "pause_before": 0.8
+  },
+  {
+    "word": "was",
+    "start": 82.94,
+    "end": 83.04,
+    "start_fmt": "01:22.940",
+    "end_fmt": "01:23.040",
+    "prob": 0.999,
+    "break": "none",
+    "pause_before": 0.0
+  },
+  {
+    "word": "unraveling,",
+    "start": 83.04,
+    "end": 83.72,
+    "start_fmt": "01:23.040",
+    "end_fmt": "01:23.720",
+    "prob": 0.69,
+    "break": "none",
+    "pause_before": 0.0
+  },
+  {
+    "word": "my",
+    "start": 84.02,
+    "end": 84.14,
+    "start_fmt": "01:24.020",
+    "end_fmt": "01:24.140",
+    "prob": 0.986,
+    "break": "short",
+    "pause_before": 0.3
+  },
+  {
+    "word": "world",
+    "start": 84.14,
+    "end": 84.36,
+    "start_fmt": "01:24.140",
+    "end_fmt": "01:24.360",
+    "prob": 0.991,
+    "break": "none",
+    "pause_before": 0.0
+  },
+  {
+    "word": "shattered",
+    "start": 84.36,
+    "end": 84.82,
+    "start_fmt": "01:24.360",
+    "end_fmt": "01:24.820",
+    "prob": 0.961,
+    "break": "none",
+    "pause_before": 0.0
+  },
+  {
+    "word": "by",
+    "start": 84.82,
+    "end": 85.08,
+    "start_fmt": "01:24.820",
+    "end_fmt": "01:25.080",
+    "prob": 0.996,
+    "break": "none",
+    "pause_before": 0.0
+  },
+  {
+    "word": "Dorian's",
+    "start": 85.08,
+    "end": 85.52,
+    "start_fmt": "01:25.080",
+    "end_fmt": "01:25.520",
+    "prob": 0.967,
+    "break": "none",
+    "pause_before": 0.0
+  },
+  {
+    "word": "betrayal,",
+    "start": 85.52,
+    "end": 85.9,
+    "start_fmt": "01:25.520",
+    "end_fmt": "01:25.900",
+    "prob": 0.963,
+    "break": "none",
+    "pause_before": 0.0
+  },
+  {
+    "word": "his",
+    "start": 86.36,
+    "end": 86.46,
+    "start_fmt": "01:26.360",
+    "end_fmt": "01:26.460",
+    "prob": 0.985,
+    "break": "short",
+    "pause_before": 0.46
+  },
+  {
+    "word": "claws",
+    "start": 86.46,
+    "end": 86.88,
+    "start_fmt": "01:26.460",
+    "end_fmt": "01:26.880",
+    "prob": 0.988,
+    "break": "none",
+    "pause_before": 0.0
+  },
+  {
+    "word": "tearing",
+    "start": 86.88,
+    "end": 87.4,
+    "start_fmt": "01:26.880",
+    "end_fmt": "01:27.400",
+    "prob": 0.992,
+    "break": "none",
+    "pause_before": 0.0
+  },
+  {
+    "word": "through",
+    "start": 87.4,
+    "end": 87.62,
+    "start_fmt": "01:27.400",
+    "end_fmt": "01:27.620",
+    "prob": 0.993,
+    "break": "none",
+    "pause_before": 0.0
+  },
+  {
+    "word": "my",
+    "start": 87.62,
+    "end": 87.78,
+    "start_fmt": "01:27.620",
+    "end_fmt": "01:27.780",
+    "prob": 0.998,
+    "break": "none",
+    "pause_before": 0.0
+  },
+  {
+    "word": "flesh,",
+    "start": 87.78,
+    "end": 88.08,
+    "start_fmt": "01:27.780",
+    "end_fmt": "01:28.080",
+    "prob": 0.995,
+    "break": "none",
+    "pause_before": 0.0
+  },
+  {
+    "word": "his",
+    "start": 88.54,
+    "end": 88.66,
+    "start_fmt": "01:28.540",
+    "end_fmt": "01:28.660",
+    "prob": 0.985,
+    "break": "short",
+    "pause_before": 0.46
+  },
+  {
+    "word": "venomous",
+    "start": 88.66,
+    "end": 89.12,
+    "start_fmt": "01:28.660",
+    "end_fmt": "01:29.120",
+    "prob": 0.993,
+    "break": "none",
+    "pause_before": 0.0
+  },
+  {
+    "word": "words",
+    "start": 89.12,
+    "end": 89.38,
+    "start_fmt": "01:29.120",
+    "end_fmt": "01:29.380",
+    "prob": 0.999,
+    "break": "none",
+    "pause_before": 0.0
+  },
+  {
+    "word": "branding",
+    "start": 89.38,
+    "end": 89.88,
+    "start_fmt": "01:29.380",
+    "end_fmt": "01:29.880",
+    "prob": 0.966,
+    "break": "none",
+    "pause_before": 0.0
+  },
+  {
+    "word": "me",
+    "start": 89.88,
+    "end": 90.1,
+    "start_fmt": "01:29.880",
+    "end_fmt": "01:30.100",
+    "prob": 0.993,
+    "break": "none",
+    "pause_before": 0.0
+  },
+  {
+    "word": "a",
+    "start": 90.1,
+    "end": 90.22,
+    "start_fmt": "01:30.100",
+    "end_fmt": "01:30.220",
+    "prob": 0.973,
+    "break": "none",
+    "pause_before": 0.0
+  },
+  {
+    "word": "shackle",
+    "start": 90.22,
+    "end": 90.7,
+    "start_fmt": "01:30.220",
+    "end_fmt": "01:30.700",
+    "prob": 0.988,
+    "break": "none",
+    "pause_before": 0.0
+  },
+  {
+    "word": "to",
+    "start": 90.7,
+    "end": 90.84,
+    "start_fmt": "01:30.700",
+    "end_fmt": "01:30.840",
+    "prob": 0.987,
+    "break": "none",
+    "pause_before": 0.0
+  },
+  {
+    "word": "his",
+    "start": 90.84,
+    "end": 91.0,
+    "start_fmt": "01:30.840",
+    "end_fmt": "01:31.000",
+    "prob": 0.994,
+    "break": "none",
+    "pause_before": 0.0
+  },
+  {
+    "word": "true",
+    "start": 91.0,
+    "end": 91.24,
+    "start_fmt": "01:31.000",
+    "end_fmt": "01:31.240",
+    "prob": 0.985,
+    "break": "none",
+    "pause_before": 0.0
+  },
+  {
+    "word": "mate,",
+    "start": 91.24,
+    "end": 91.44,
+    "start_fmt": "01:31.240",
+    "end_fmt": "01:31.440",
+    "prob": 0.946,
+    "break": "none",
+    "pause_before": 0.0
+  },
+  {
+    "word": "Sophia,",
+    "start": 91.86,
+    "end": 92.18,
+    "start_fmt": "01:31.860",
+    "end_fmt": "01:32.180",
+    "prob": 0.915,
+    "break": "short",
+    "pause_before": 0.42
+  },
+  {
+    "word": "the",
+    "start": 93.14,
+    "end": 93.3,
+    "start_fmt": "01:33.140",
+    "end_fmt": "01:33.300",
+    "prob": 0.978,
+    "break": "long",
+    "pause_before": 0.96
+  },
+  {
+    "word": "hollow",
+    "start": 93.3,
+    "end": 93.6,
+    "start_fmt": "01:33.300",
+    "end_fmt": "01:33.600",
+    "prob": 0.864,
+    "break": "none",
+    "pause_before": 0.0
+  },
+  {
+    "word": "where",
+    "start": 93.6,
+    "end": 93.86,
+    "start_fmt": "01:33.600",
+    "end_fmt": "01:33.860",
+    "prob": 0.99,
+    "break": "none",
+    "pause_before": 0.0
+  },
+  {
+    "word": "my",
+    "start": 93.86,
+    "end": 94.02,
+    "start_fmt": "01:33.860",
+    "end_fmt": "01:34.020",
+    "prob": 0.995,
+    "break": "none",
+    "pause_before": 0.0
+  },
+  {
+    "word": "wolf",
+    "start": 94.02,
+    "end": 94.24,
+    "start_fmt": "01:34.020",
+    "end_fmt": "01:34.240",
+    "prob": 0.937,
+    "break": "none",
+    "pause_before": 0.0
+  },
+  {
+    "word": "once",
+    "start": 94.24,
+    "end": 94.5,
+    "start_fmt": "01:34.240",
+    "end_fmt": "01:34.500",
+    "prob": 0.997,
+    "break": "none",
+    "pause_before": 0.0
+  },
+  {
+    "word": "lived",
+    "start": 94.5,
+    "end": 94.84,
+    "start_fmt": "01:34.500",
+    "end_fmt": "01:34.840",
+    "prob": 0.998,
+    "break": "none",
+    "pause_before": 0.0
+  },
+  {
+    "word": "pulsed",
+    "start": 94.84,
+    "end": 95.42,
+    "start_fmt": "01:34.840",
+    "end_fmt": "01:35.420",
+    "prob": 0.868,
+    "break": "none",
+    "pause_before": 0.0
+  },
+  {
+    "word": "with",
+    "start": 95.42,
+    "end": 95.54,
+    "start_fmt": "01:35.420",
+    "end_fmt": "01:35.540",
+    "prob": 0.997,
+    "break": "none",
+    "pause_before": 0.0
+  },
+  {
+    "word": "absence,",
+    "start": 95.54,
+    "end": 96.04,
+    "start_fmt": "01:35.540",
+    "end_fmt": "01:36.040",
+    "prob": 0.944,
+    "break": "none",
+    "pause_before": 0.0
+  },
+  {
+    "word": "leaving",
+    "start": 96.52,
+    "end": 96.72,
+    "start_fmt": "01:36.520",
+    "end_fmt": "01:36.720",
+    "prob": 0.996,
+    "break": "short",
+    "pause_before": 0.48
+  },
+  {
+    "word": "me",
+    "start": 96.72,
+    "end": 96.92,
+    "start_fmt": "01:36.720",
+    "end_fmt": "01:36.920",
+    "prob": 0.999,
+    "break": "none",
+    "pause_before": 0.0
+  },
+  {
+    "word": "defenseless",
+    "start": 96.92,
+    "end": 97.52,
+    "start_fmt": "01:36.920",
+    "end_fmt": "01:37.520",
+    "prob": 0.949,
+    "break": "none",
+    "pause_before": 0.0
+  },
+  {
+    "word": "in",
+    "start": 97.52,
+    "end": 97.72,
+    "start_fmt": "01:37.520",
+    "end_fmt": "01:37.720",
+    "prob": 0.995,
+    "break": "none",
+    "pause_before": 0.0
+  },
+  {
+    "word": "this",
+    "start": 97.72,
+    "end": 97.86,
+    "start_fmt": "01:37.720",
+    "end_fmt": "01:37.860",
+    "prob": 0.989,
+    "break": "none",
+    "pause_before": 0.0
+  },
+  {
+    "word": "den",
+    "start": 97.86,
+    "end": 98.16,
+    "start_fmt": "01:37.860",
+    "end_fmt": "01:38.160",
+    "prob": 0.989,
+    "break": "none",
+    "pause_before": 0.0
+  },
+  {
+    "word": "of",
+    "start": 98.16,
+    "end": 98.32,
+    "start_fmt": "01:38.160",
+    "end_fmt": "01:38.320",
+    "prob": 0.998,
+    "break": "none",
+    "pause_before": 0.0
+  },
+  {
+    "word": "Lycans.",
+    "start": 98.32,
+    "end": 98.78,
+    "start_fmt": "01:38.320",
+    "end_fmt": "01:38.780",
+    "prob": 0.605,
+    "break": "none",
+    "pause_before": 0.0
+  },
+  {
+    "word": "Tonight",
+    "start": 99.62,
+    "end": 99.92,
+    "start_fmt": "01:39.620",
+    "end_fmt": "01:39.920",
+    "prob": 0.961,
+    "break": "long",
+    "pause_before": 0.84
+  },
+  {
+    "word": "I'd",
+    "start": 99.92,
+    "end": 100.24,
+    "start_fmt": "01:39.920",
+    "end_fmt": "01:40.240",
+    "prob": 0.939,
+    "break": "none",
+    "pause_before": 0.0
+  },
+  {
+    "word": "slipped",
+    "start": 100.24,
+    "end": 100.42,
+    "start_fmt": "01:40.240",
+    "end_fmt": "01:40.420",
+    "prob": 0.949,
+    "break": "none",
+    "pause_before": 0.0
+  },
+  {
+    "word": "from",
+    "start": 100.42,
+    "end": 100.66,
+    "start_fmt": "01:40.420",
+    "end_fmt": "01:40.660",
+    "prob": 0.997,
+    "break": "none",
+    "pause_before": 0.0
+  },
+  {
+    "word": "the",
+    "start": 100.66,
+    "end": 100.84,
+    "start_fmt": "01:40.660",
+    "end_fmt": "01:40.840",
+    "prob": 0.997,
+    "break": "none",
+    "pause_before": 0.0
+  },
+  {
+    "word": "servants'",
+    "start": 100.84,
+    "end": 101.06,
+    "start_fmt": "01:40.840",
+    "end_fmt": "01:41.060",
+    "prob": 0.596,
+    "break": "none",
+    "pause_before": 0.0
+  },
+  {
+    "word": "quarters,",
+    "start": 101.28,
+    "end": 101.52,
+    "start_fmt": "01:41.280",
+    "end_fmt": "01:41.520",
+    "prob": 0.996,
+    "break": "short",
+    "pause_before": 0.22
+  },
+  {
+    "word": "clutching",
+    "start": 102.06,
+    "end": 102.36,
+    "start_fmt": "01:42.060",
+    "end_fmt": "01:42.360",
+    "prob": 0.978,
+    "break": "long",
+    "pause_before": 0.54
+  },
+  {
+    "word": "a",
+    "start": 102.36,
+    "end": 102.5,
+    "start_fmt": "01:42.360",
+    "end_fmt": "01:42.500",
+    "prob": 0.996,
+    "break": "none",
+    "pause_before": 0.0
+  },
+  {
+    "word": "stolen",
+    "start": 102.5,
+    "end": 102.74,
+    "start_fmt": "01:42.500",
+    "end_fmt": "01:42.740",
+    "prob": 0.977,
+    "break": "none",
+    "pause_before": 0.0
+  },
+  {
+    "word": "vial",
+    "start": 102.74,
+    "end": 103.06,
+    "start_fmt": "01:42.740",
+    "end_fmt": "01:43.060",
+    "prob": 0.781,
+    "break": "none",
+    "pause_before": 0.0
+  },
+  {
+    "word": "of",
+    "start": 103.06,
+    "end": 103.2,
+    "start_fmt": "01:43.060",
+    "end_fmt": "01:43.200",
+    "prob": 0.998,
+    "break": "none",
+    "pause_before": 0.0
+  },
+  {
+    "word": "wolf's",
+    "start": 103.2,
+    "end": 103.58,
+    "start_fmt": "01:43.200",
+    "end_fmt": "01:43.580",
+    "prob": 0.687,
+    "break": "none",
+    "pause_before": 0.0
+  },
+  {
+    "word": "bane,",
+    "start": 103.58,
+    "end": 103.76,
+    "start_fmt": "01:43.580",
+    "end_fmt": "01:43.760",
+    "prob": 0.807,
+    "break": "none",
+    "pause_before": 0.0
+  },
+  {
+    "word": "my",
+    "start": 104.02,
+    "end": 104.14,
+    "start_fmt": "01:44.020",
+    "end_fmt": "01:44.140",
+    "prob": 0.996,
+    "break": "short",
+    "pause_before": 0.26
+  },
+  {
+    "word": "rebellion",
+    "start": 104.14,
+    "end": 104.54,
+    "start_fmt": "01:44.140",
+    "end_fmt": "01:44.540",
+    "prob": 0.974,
+    "break": "none",
+    "pause_before": 0.0
+  },
+  {
+    "word": "a",
+    "start": 104.54,
+    "end": 104.84,
+    "start_fmt": "01:44.540",
+    "end_fmt": "01:44.840",
+    "prob": 0.859,
+    "break": "none",
+    "pause_before": 0.0
+  },
+  {
+    "word": "flickering",
+    "start": 104.84,
+    "end": 105.3,
+    "start_fmt": "01:44.840",
+    "end_fmt": "01:45.300",
+    "prob": 0.97,
+    "break": "none",
+    "pause_before": 0.0
+  },
+  {
+    "word": "ember.",
+    "start": 105.3,
+    "end": 105.7,
+    "start_fmt": "01:45.300",
+    "end_fmt": "01:45.700",
+    "prob": 0.987,
+    "break": "none",
+    "pause_before": 0.0
+  },
+  {
+    "word": "Finian's",
+    "start": 106.32,
+    "end": 106.92,
+    "start_fmt": "01:46.320",
+    "end_fmt": "01:46.920",
+    "prob": 0.645,
+    "break": "long",
+    "pause_before": 0.62
+  },
+  {
+    "word": "presence",
+    "start": 106.92,
+    "end": 107.22,
+    "start_fmt": "01:46.920",
+    "end_fmt": "01:47.220",
+    "prob": 0.995,
+    "break": "none",
+    "pause_before": 0.0
+  },
+  {
+    "word": "was",
+    "start": 107.22,
+    "end": 107.48,
+    "start_fmt": "01:47.220",
+    "end_fmt": "01:47.480",
+    "prob": 0.999,
+    "break": "none",
+    "pause_before": 0.0
+  },
+  {
+    "word": "a",
+    "start": 107.48,
+    "end": 107.62,
+    "start_fmt": "01:47.480",
+    "end_fmt": "01:47.620",
+    "prob": 0.995,
+    "break": "none",
+    "pause_before": 0.0
+  },
+  {
+    "word": "storm,",
+    "start": 107.62,
+    "end": 108.0,
+    "start_fmt": "01:47.620",
+    "end_fmt": "01:48.000",
+    "prob": 0.996,
+    "break": "none",
+    "pause_before": 0.0
+  },
+  {
+    "word": "his",
+    "start": 108.44,
+    "end": 108.58,
+    "start_fmt": "01:48.440",
+    "end_fmt": "01:48.580",
+    "prob": 0.974,
+    "break": "short",
+    "pause_before": 0.44
+  },
+  {
+    "word": "power",
+    "start": 108.58,
+    "end": 109.0,
+    "start_fmt": "01:48.580",
+    "end_fmt": "01:49.000",
+    "prob": 0.997,
+    "break": "none",
+    "pause_before": 0.0
+  },
+  {
+    "word": "a",
+    "start": 109.0,
+    "end": 109.24,
+    "start_fmt": "01:49.000",
+    "end_fmt": "01:49.240",
+    "prob": 0.987,
+    "break": "none",
+    "pause_before": 0.0
+  },
+  {
+    "word": "blade,",
+    "start": 109.24,
+    "end": 109.62,
+    "start_fmt": "01:49.240",
+    "end_fmt": "01:49.620",
+    "prob": 0.988,
+    "break": "none",
+    "pause_before": 0.0
+  },
+  {
+    "word": "yet",
+    "start": 110.08,
+    "end": 110.18,
+    "start_fmt": "01:50.080",
+    "end_fmt": "01:50.180",
+    "prob": 0.962,
+    "break": "short",
+    "pause_before": 0.46
+  },
+  {
+    "word": "his",
+    "start": 110.18,
+    "end": 110.36,
+    "start_fmt": "01:50.180",
+    "end_fmt": "01:50.360",
+    "prob": 0.992,
+    "break": "none",
+    "pause_before": 0.0
+  },
+  {
+    "word": "touch",
+    "start": 110.36,
+    "end": 110.66,
+    "start_fmt": "01:50.360",
+    "end_fmt": "01:50.660",
+    "prob": 0.997,
+    "break": "none",
+    "pause_before": 0.0
+  },
+  {
+    "word": "awakened",
+    "start": 110.66,
+    "end": 111.04,
+    "start_fmt": "01:50.660",
+    "end_fmt": "01:51.040",
+    "prob": 0.985,
+    "break": "none",
+    "pause_before": 0.0
+  },
+  {
+    "word": "a",
+    "start": 111.04,
+    "end": 111.3,
+    "start_fmt": "01:51.040",
+    "end_fmt": "01:51.300",
+    "prob": 0.995,
+    "break": "none",
+    "pause_before": 0.0
+  },
+  {
+    "word": "reckless",
+    "start": 111.3,
+    "end": 111.72,
+    "start_fmt": "01:51.300",
+    "end_fmt": "01:51.720",
+    "prob": 0.932,
+    "break": "none",
+    "pause_before": 0.0
+  },
+  {
+    "word": "desire",
+    "start": 111.72,
+    "end": 112.26,
+    "start_fmt": "01:51.720",
+    "end_fmt": "01:52.260",
+    "prob": 0.998,
+    "break": "none",
+    "pause_before": 0.0
+  },
+  {
+    "word": "I",
+    "start": 112.26,
+    "end": 112.52,
+    "start_fmt": "01:52.260",
+    "end_fmt": "01:52.520",
+    "prob": 0.994,
+    "break": "none",
+    "pause_before": 0.0
+  },
+  {
+    "word": "couldn't",
+    "start": 112.52,
+    "end": 112.92,
+    "start_fmt": "01:52.520",
+    "end_fmt": "01:52.920",
+    "prob": 0.993,
+    "break": "none",
+    "pause_before": 0.0
+  },
+  {
+    "word": "suppress.",
+    "start": 112.92,
+    "end": 113.26,
+    "start_fmt": "01:52.920",
+    "end_fmt": "01:53.260",
+    "prob": 0.99,
+    "break": "none",
+    "pause_before": 0.0
+  },
+  {
+    "word": "You're",
+    "start": 114.2,
+    "end": 114.46,
+    "start_fmt": "01:54.200",
+    "end_fmt": "01:54.460",
+    "prob": 0.605,
+    "break": "long",
+    "pause_before": 0.94
+  },
+  {
+    "word": "too",
+    "start": 114.46,
+    "end": 114.62,
+    "start_fmt": "01:54.460",
+    "end_fmt": "01:54.620",
+    "prob": 0.989,
+    "break": "none",
+    "pause_before": 0.0
+  },
+  {
+    "word": "broken",
+    "start": 114.62,
+    "end": 114.94,
+    "start_fmt": "01:54.620",
+    "end_fmt": "01:54.940",
+    "prob": 0.946,
+    "break": "none",
+    "pause_before": 0.0
+  },
+  {
+    "word": "to",
+    "start": 114.94,
+    "end": 115.18,
+    "start_fmt": "01:54.940",
+    "end_fmt": "01:55.180",
+    "prob": 0.999,
+    "break": "none",
+    "pause_before": 0.0
+  },
+  {
+    "word": "hide,",
+    "start": 115.18,
+    "end": 115.5,
+    "start_fmt": "01:55.180",
+    "end_fmt": "01:55.500",
+    "prob": 0.999,
+    "break": "none",
+    "pause_before": 0.0
+  },
+  {
+    "word": "he",
+    "start": 115.9,
+    "end": 116.02,
+    "start_fmt": "01:55.900",
+    "end_fmt": "01:56.020",
+    "prob": 0.97,
+    "break": "short",
+    "pause_before": 0.4
+  },
+  {
+    "word": "growled,",
+    "start": 116.02,
+    "end": 116.48,
+    "start_fmt": "01:56.020",
+    "end_fmt": "01:56.480",
+    "prob": 0.992,
+    "break": "none",
+    "pause_before": 0.0
+  },
+  {
+    "word": "his",
+    "start": 116.78,
+    "end": 116.92,
+    "start_fmt": "01:56.780",
+    "end_fmt": "01:56.920",
+    "prob": 0.992,
+    "break": "short",
+    "pause_before": 0.3
+  },
+  {
+    "word": "grip",
+    "start": 116.92,
+    "end": 117.1,
+    "start_fmt": "01:56.920",
+    "end_fmt": "01:57.100",
+    "prob": 0.998,
+    "break": "none",
+    "pause_before": 0.0
+  },
+  {
+    "word": "tightening,",
+    "start": 117.1,
+    "end": 117.6,
+    "start_fmt": "01:57.100",
+    "end_fmt": "01:57.600",
+    "prob": 0.991,
+    "break": "none",
+    "pause_before": 0.0
+  },
+  {
+    "word": "pulling",
+    "start": 117.98,
+    "end": 118.18,
+    "start_fmt": "01:57.980",
+    "end_fmt": "01:58.180",
+    "prob": 0.996,
+    "break": "short",
+    "pause_before": 0.38
+  },
+  {
+    "word": "me",
+    "start": 118.18,
+    "end": 118.42,
+    "start_fmt": "01:58.180",
+    "end_fmt": "01:58.420",
+    "prob": 0.997,
+    "break": "none",
+    "pause_before": 0.0
+  },
+  {
+    "word": "flush",
+    "start": 118.42,
+    "end": 118.66,
+    "start_fmt": "01:58.420",
+    "end_fmt": "01:58.660",
+    "prob": 0.935,
+    "break": "none",
+    "pause_before": 0.0
+  },
+  {
+    "word": "against",
+    "start": 118.66,
+    "end": 119.04,
+    "start_fmt": "01:58.660",
+    "end_fmt": "01:59.040",
+    "prob": 0.997,
+    "break": "none",
+    "pause_before": 0.0
+  },
+  {
+    "word": "him.",
+    "start": 119.04,
+    "end": 119.3,
+    "start_fmt": "01:59.040",
+    "end_fmt": "01:59.300",
+    "prob": 0.998,
+    "break": "none",
+    "pause_before": 0.0
+  }
+]
