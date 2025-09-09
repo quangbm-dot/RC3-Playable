@@ -200,7 +200,7 @@ export function DefaultView({
       {/* Story Header Image */}
       {CONFIGS.Layout.halfCoverBook.isUse && (
         <motion.div
-          className="fixed top-0 left-0 right-0 z-10"
+          className="fixed top-0 left-0 right-0"
           style={{ height: smoothHeight }}
         >
           <motion.img

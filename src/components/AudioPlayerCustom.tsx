@@ -3,9 +3,12 @@ import { FaPlay, FaPause, FaHeadphones, FaBook } from "react-icons/fa";
 import { MdReplay10, MdForward10 } from "react-icons/md";
 import clsx from "clsx";
 import styles from "./AudioPlayerCustom.module.scss";
+import tutorial from "../assets/Tutorial/hand.png";
+
 import { useDarkMode } from "../provider/DarkModeProvider";
 import { CONFIGS } from "../data/configs";
 import type { Story } from "../types";
+import { TutorialOverlay } from "./TutorialOverlay";
 
 function secondsToMMSS(sec = 0) {
   const m = Math.floor(sec / 60)
@@ -26,8 +29,14 @@ interface AudioPlayerCustomProps {
 export function AudioPlayerCustom({ audioRef, onCallToAction, story }: AudioPlayerCustomProps) {
   const [isPlaying, setIsPlaying] = useState(false);
   const [current, setCurrent] = useState(0);
+  const [showTutorial, setShowTutorial] = useState(true);            // ⬅️ thêm
+
   const [duration, setDuration] = useState(0);
   const { darkMode } = useDarkMode();
+
+  useEffect(() => {
+    if (isPlaying && showTutorial) setShowTutorial(false);
+  }, [isPlaying, showTutorial]);
 
   // 1) Attach listeners + immediately grab metadata if already loaded
   useEffect(() => {
@@ -105,10 +114,23 @@ export function AudioPlayerCustom({ audioRef, onCallToAction, story }: AudioPlay
               <h3 className={styles.chapterHeader_title_name}>{story.name}</h3>
               <p className={styles.chapterHeader_title_chapter}>Chapter 1</p>
             </div>
-            <button onClick={togglePlay} className={styles.playBtn}>
-              {isPlaying ? <FaPause size={60} /> : <FaPlay size={60} />}
-            </button>
 
+            {showTutorial && <TutorialOverlay onDismiss={() => setShowTutorial(false)} />}
+
+            <button onClick={togglePlay} className={styles.playBtn}>
+              {/* Bong bóng hướng dẫn bám theo nút */}
+              {showTutorial && (
+                <div className={styles.tutorial}>
+                  <span className={styles.tutorial_text}>Tap to Play Audio</span>
+                  <img className={styles.tutorial_image} src={tutorial} alt="tutorial-hand" />
+                </div>
+              )}
+              {isPlaying ? (
+                <FaPause className={styles.playBtn_Icon} size={20} />
+              ) : (
+                <FaPlay className={styles.playBtn_Icon} size={20} />
+              )}
+            </button>
           </div>
         )
 
@@ -205,7 +227,7 @@ export function AudioPlayerCustom({ audioRef, onCallToAction, story }: AudioPlay
         <button onClick={onCallToAction} className={styles.mediaCTA_Readmore}>
           <FaBook size={24} /> <p className={styles.mediaCTA_Readmore_text}>Read More</p>
         </button>
-        <div style={{width: 20}}></div>
+        <div style={{ width: 20 }}></div>
         <button onClick={onCallToAction} className={styles.fullSeriesBtn}>
           <FaHeadphones size={24} color="#000" />
           <p className={clsx(styles.fullStoryText)}>Full Series</p>
