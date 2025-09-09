@@ -40,7 +40,7 @@
     "pause_before": 0.0
   },
   {
-    "word": "me?\"",
+    "word": "me",
     "start": 1.18,
     "end": 1.74,
     "start_fmt": "00:01.180",
@@ -60,7 +60,7 @@
     "pause_before": 0.0
   },
   {
-    "word": "whispered,",
+    "word": "whispered",
     "start": 1.9,
     "end": 2.36,
     "start_fmt": "00:01.900",
@@ -110,7 +110,7 @@
     "pause_before": 0.0
   },
   {
-    "word": "wail,",
+    "word": "wail",
     "start": 3.46,
     "end": 3.86,
     "start_fmt": "00:03.460",
@@ -200,7 +200,7 @@
     "pause_before": 0.0
   },
   {
-    "word": "retribution.",
+    "word": "retribution",
     "start": 6.5,
     "end": 7.1,
     "start_fmt": "00:06.500",
@@ -260,7 +260,7 @@
     "pause_before": 0.0
   },
   {
-    "word": "castle's",
+    "word": "castle’s",
     "start": 9.12,
     "end": 9.66,
     "start_fmt": "00:09.120",
@@ -280,7 +280,7 @@
     "pause_before": 0.0
   },
   {
-    "word": "windows,",
+    "word": "windows",
     "start": 10.18,
     "end": 10.48,
     "start_fmt": "00:10.180",
@@ -390,7 +390,7 @@
     "pause_before": 0.0
   },
   {
-    "word": "face,",
+    "word": "face",
     "start": 14.04,
     "end": 14.28,
     "start_fmt": "00:14.040",
@@ -460,7 +460,7 @@
     "pause_before": 0.0
   },
   {
-    "word": "I'd",
+    "word": "I’d",
     "start": 16.18,
     "end": 16.44,
     "start_fmt": "00:16.180",
@@ -470,7 +470,7 @@
     "pause_before": 0.0
   },
   {
-    "word": "lost.",
+    "word": "lost",
     "start": 16.44,
     "end": 16.68,
     "start_fmt": "00:16.440",
@@ -510,7 +510,7 @@
     "pause_before": 0.0
   },
   {
-    "word": "Vale,",
+    "word": "Vale",
     "start": 18.46,
     "end": 18.72,
     "start_fmt": "00:18.460",
@@ -560,7 +560,7 @@
     "pause_before": 0.0
   },
   {
-    "word": "Forest,",
+    "word": "Forest",
     "start": 20.26,
     "end": 20.66,
     "start_fmt": "00:20.260",
@@ -590,17 +590,7 @@
     "pause_before": 0.0
   },
   {
-    "word": "hollowed",
-    "start": 21.6,
-    "end": 21.92,
-    "start_fmt": "00:21.600",
-    "end_fmt": "00:21.920",
-    "prob": 0.952,
-    "break": "none",
-    "pause_before": 0.0
-  },
-  {
-    "word": "-out",
+    "word": "hollowed-out",
     "start": 21.92,
     "end": 22.02,
     "start_fmt": "00:21.920",
@@ -670,7 +660,7 @@
     "pause_before": 0.0
   },
   {
-    "word": "Dorian,",
+    "word": "Dorian",
     "start": 23.9,
     "end": 24.4,
     "start_fmt": "00:23.900",
@@ -750,7 +740,7 @@
     "pause_before": 0.0
   },
   {
-    "word": "womb.",
+    "word": "womb",
     "start": 26.34,
     "end": 26.58,
     "start_fmt": "00:26.340",
@@ -810,7 +800,7 @@
     "pause_before": 0.0
   },
   {
-    "word": "corridor,",
+    "word": "corridor",
     "start": 28.36,
     "end": 28.66,
     "start_fmt": "00:28.360",
@@ -840,7 +830,7 @@
     "pause_before": 0.0
   },
   {
-    "word": "servants",
+    "word": "servant’s",
     "start": 29.56,
     "end": 29.94,
     "start_fmt": "00:29.560",
@@ -850,7 +840,7 @@
     "pause_before": 0.0
   },
   {
-    "word": "dressed",
+    "word": "dress",
     "start": 29.94,
     "end": 30.24,
     "start_fmt": "00:29.940",
@@ -890,7 +880,7 @@
     "pause_before": 0.0
   },
   {
-    "word": "frame,",
+    "word": "frame",
     "start": 31.14,
     "end": 31.46,
     "start_fmt": "00:31.140",
@@ -960,7 +950,7 @@
     "pause_before": 0.0
   },
   {
-    "word": "feet.",
+    "word": "feet",
     "start": 33.48,
     "end": 33.74,
     "start_fmt": "00:33.480",
@@ -1140,7 +1130,7 @@
     "pause_before": 0.0
   },
   {
-    "word": "Finian",
+    "word": "Finnian",
     "start": 39.44,
     "end": 39.84,
     "start_fmt": "00:39.440",
@@ -1150,7 +1140,7 @@
     "pause_before": 0.0
   },
   {
-    "word": "Rex,",
+    "word": "Rex",
     "start": 39.84,
     "end": 40.06,
     "start_fmt": "00:39.840",
@@ -1200,7 +1190,7 @@
     "pause_before": 0.0
   },
   {
-    "word": "King's",
+    "word": "King’s",
     "start": 41.22,
     "end": 41.62,
     "start_fmt": "00:41.220",
@@ -1210,7 +1200,7 @@
     "pause_before": 0.0
   },
   {
-    "word": "guardians,",
+    "word": "Guardians",
     "start": 41.62,
     "end": 41.92,
     "start_fmt": "00:41.620",
@@ -1300,7 +1290,7 @@
     "pause_before": 0.0
   },
   {
-    "word": "ruin.",
+    "word": "ruin",
     "start": 45.2,
     "end": 45.52,
     "start_fmt": "00:45.200",
@@ -1350,7 +1340,7 @@
     "pause_before": 0.0
   },
   {
-    "word": "darkness,",
+    "word": "darkness",
     "start": 47.22,
     "end": 47.54,
     "start_fmt": "00:47.220",
@@ -1450,7 +1440,7 @@
     "pause_before": 0.0
   },
   {
-    "word": "war,",
+    "word": "war",
     "start": 50.78,
     "end": 51.1,
     "start_fmt": "00:50.780",
@@ -1600,7 +1590,7 @@
     "pause_before": 0.0
   },
   {
-    "word": "stutter.",
+    "word": "stutter",
     "start": 55.1,
     "end": 55.5,
     "start_fmt": "00:55.100",
@@ -1610,7 +1600,7 @@
     "pause_before": 0.0
   },
   {
-    "word": "You're",
+    "word": "You’re",
     "start": 56.22,
     "end": 56.52,
     "start_fmt": "00:56.220",
@@ -1640,7 +1630,7 @@
     "pause_before": 0.0
   },
   {
-    "word": "death,",
+    "word": "death",
     "start": 57.14,
     "end": 57.42,
     "start_fmt": "00:57.140",
@@ -1650,7 +1640,7 @@
     "pause_before": 0.0
   },
   {
-    "word": "Seraphina!",
+    "word": "Seraphina",
     "start": 57.64,
     "end": 58.1,
     "start_fmt": "00:57.640",
@@ -1660,7 +1650,7 @@
     "pause_before": 0.22
   },
   {
-    "word": "He",
+    "word": "he",
     "start": 58.48,
     "end": 58.68,
     "start_fmt": "00:58.480",
@@ -1670,7 +1660,7 @@
     "pause_before": 0.38
   },
   {
-    "word": "growled,",
+    "word": "growled",
     "start": 58.68,
     "end": 59.14,
     "start_fmt": "00:58.680",
@@ -1720,7 +1710,7 @@
     "pause_before": 0.0
   },
   {
-    "word": "rumble,",
+    "word": "rumble",
     "start": 60.26,
     "end": 60.68,
     "start_fmt": "01:00.260",
@@ -1800,7 +1790,7 @@
     "pause_before": 0.0
   },
   {
-    "word": "me.",
+    "word": "me",
     "start": 63.04,
     "end": 63.4,
     "start_fmt": "01:03.040",
@@ -1860,7 +1850,7 @@
     "pause_before": 0.0
   },
   {
-    "word": "cheek,",
+    "word": "cheek",
     "start": 65.84,
     "end": 66.0,
     "start_fmt": "01:05.840",
@@ -1890,7 +1880,7 @@
     "pause_before": 0.0
   },
   {
-    "word": "sparks,",
+    "word": "sparks",
     "start": 67.2,
     "end": 67.6,
     "start_fmt": "01:07.200",
@@ -1920,7 +1910,7 @@
     "pause_before": 0.0
   },
   {
-    "word": "whimpered,",
+    "word": "whimpered",
     "start": 68.28,
     "end": 68.68,
     "start_fmt": "01:08.280",
@@ -2030,7 +2020,7 @@
     "pause_before": 0.0
   },
   {
-    "word": "touch.",
+    "word": "touch",
     "start": 71.7,
     "end": 71.98,
     "start_fmt": "01:11.700",
@@ -2040,7 +2030,7 @@
     "pause_before": 0.0
   },
   {
-    "word": "I'll",
+    "word": "I’ll",
     "start": 72.78,
     "end": 73.02,
     "start_fmt": "01:12.780",
@@ -2090,7 +2080,7 @@
     "pause_before": 0.0
   },
   {
-    "word": "you,",
+    "word": "you",
     "start": 74.02,
     "end": 74.18,
     "start_fmt": "01:14.020",
@@ -2110,7 +2100,7 @@
     "pause_before": 0.34
   },
   {
-    "word": "murmured,",
+    "word": "murmured",
     "start": 74.72,
     "end": 75.04,
     "start_fmt": "01:14.720",
@@ -2160,7 +2150,7 @@
     "pause_before": 0.0
   },
   {
-    "word": "temple,",
+    "word": "temple",
     "start": 76.5,
     "end": 76.78,
     "start_fmt": "01:16.500",
@@ -2190,7 +2180,7 @@
     "pause_before": 0.0
   },
   {
-    "word": "perilous,",
+    "word": "perilous",
     "start": 77.7,
     "end": 78.36,
     "start_fmt": "01:17.700",
@@ -2210,7 +2200,7 @@
     "pause_before": 0.38
   },
   {
-    "word": "hands",
+    "word": "hand",
     "start": 78.88,
     "end": 79.14,
     "start_fmt": "01:18.880",
@@ -2250,7 +2240,7 @@
     "pause_before": 0.0
   },
   {
-    "word": "waist,",
+    "word": "waist",
     "start": 79.96,
     "end": 80.3,
     "start_fmt": "01:19.960",
@@ -2290,7 +2280,7 @@
     "pause_before": 0.0
   },
   {
-    "word": "ache.",
+    "word": "ache",
     "start": 81.56,
     "end": 81.94,
     "start_fmt": "01:21.560",
@@ -2320,7 +2310,7 @@
     "pause_before": 0.0
   },
   {
-    "word": "unraveling,",
+    "word": "unraveling",
     "start": 83.04,
     "end": 83.72,
     "start_fmt": "01:23.040",
@@ -2370,7 +2360,7 @@
     "pause_before": 0.0
   },
   {
-    "word": "Dorian's",
+    "word": "Dorian’s",
     "start": 85.08,
     "end": 85.52,
     "start_fmt": "01:25.080",
@@ -2380,7 +2370,7 @@
     "pause_before": 0.0
   },
   {
-    "word": "betrayal,",
+    "word": "betrayal",
     "start": 85.52,
     "end": 85.9,
     "start_fmt": "01:25.520",
@@ -2440,7 +2430,7 @@
     "pause_before": 0.0
   },
   {
-    "word": "flesh,",
+    "word": "flesh",
     "start": 87.78,
     "end": 88.08,
     "start_fmt": "01:27.780",
@@ -2550,7 +2540,7 @@
     "pause_before": 0.0
   },
   {
-    "word": "mate,",
+    "word": "mate",
     "start": 91.24,
     "end": 91.44,
     "start_fmt": "01:31.240",
@@ -2560,7 +2550,7 @@
     "pause_before": 0.0
   },
   {
-    "word": "Sophia,",
+    "word": "Sophia",
     "start": 91.86,
     "end": 92.18,
     "start_fmt": "01:31.860",
@@ -2570,7 +2560,7 @@
     "pause_before": 0.42
   },
   {
-    "word": "the",
+    "word": "The",
     "start": 93.14,
     "end": 93.3,
     "start_fmt": "01:33.140",
@@ -2660,7 +2650,7 @@
     "pause_before": 0.0
   },
   {
-    "word": "absence,",
+    "word": "absence",
     "start": 95.54,
     "end": 96.04,
     "start_fmt": "01:35.540",
@@ -2740,7 +2730,7 @@
     "pause_before": 0.0
   },
   {
-    "word": "Lycans.",
+    "word": "Lycans",
     "start": 98.32,
     "end": 98.78,
     "start_fmt": "01:38.320",
@@ -2760,7 +2750,7 @@
     "pause_before": 0.84
   },
   {
-    "word": "I'd",
+    "word": "I’d",
     "start": 99.92,
     "end": 100.24,
     "start_fmt": "01:39.920",
@@ -2800,7 +2790,7 @@
     "pause_before": 0.0
   },
   {
-    "word": "servants'",
+    "word": "servants",
     "start": 100.84,
     "end": 101.06,
     "start_fmt": "01:40.840",
@@ -2810,7 +2800,7 @@
     "pause_before": 0.0
   },
   {
-    "word": "quarters,",
+    "word": "quarters",
     "start": 101.28,
     "end": 101.52,
     "start_fmt": "01:41.280",
@@ -2870,17 +2860,7 @@
     "pause_before": 0.0
   },
   {
-    "word": "wolf's",
-    "start": 103.2,
-    "end": 103.58,
-    "start_fmt": "01:43.200",
-    "end_fmt": "01:43.580",
-    "prob": 0.687,
-    "break": "none",
-    "pause_before": 0.0
-  },
-  {
-    "word": "bane,",
+    "word": "wolfsbane",
     "start": 103.58,
     "end": 103.76,
     "start_fmt": "01:43.580",
@@ -2930,7 +2910,7 @@
     "pause_before": 0.0
   },
   {
-    "word": "ember.",
+    "word": "ember",
     "start": 105.3,
     "end": 105.7,
     "start_fmt": "01:45.300",
@@ -2940,7 +2920,7 @@
     "pause_before": 0.0
   },
   {
-    "word": "Finian's",
+    "word": "Finnian’s",
     "start": 106.32,
     "end": 106.92,
     "start_fmt": "01:46.320",
@@ -2980,7 +2960,7 @@
     "pause_before": 0.0
   },
   {
-    "word": "storm,",
+    "word": "storm",
     "start": 107.62,
     "end": 108.0,
     "start_fmt": "01:47.620",
@@ -3020,7 +3000,7 @@
     "pause_before": 0.0
   },
   {
-    "word": "blade,",
+    "word": "blade",
     "start": 109.24,
     "end": 109.62,
     "start_fmt": "01:49.240",
@@ -3110,7 +3090,7 @@
     "pause_before": 0.0
   },
   {
-    "word": "couldn't",
+    "word": "couldn’t",
     "start": 112.52,
     "end": 112.92,
     "start_fmt": "01:52.520",
@@ -3120,7 +3100,7 @@
     "pause_before": 0.0
   },
   {
-    "word": "suppress.",
+    "word": "suppress",
     "start": 112.92,
     "end": 113.26,
     "start_fmt": "01:52.920",
@@ -3130,7 +3110,7 @@
     "pause_before": 0.0
   },
   {
-    "word": "You're",
+    "word": "You’re",
     "start": 114.2,
     "end": 114.46,
     "start_fmt": "01:54.200",
@@ -3170,7 +3150,7 @@
     "pause_before": 0.0
   },
   {
-    "word": "hide,",
+    "word": "hide",
     "start": 115.18,
     "end": 115.5,
     "start_fmt": "01:55.180",
@@ -3190,7 +3170,7 @@
     "pause_before": 0.4
   },
   {
-    "word": "growled,",
+    "word": "growled",
     "start": 116.02,
     "end": 116.48,
     "start_fmt": "01:56.020",
@@ -3220,7 +3200,7 @@
     "pause_before": 0.0
   },
   {
-    "word": "tightening,",
+    "word": "tightening",
     "start": 117.1,
     "end": 117.6,
     "start_fmt": "01:57.100",
@@ -3270,7 +3250,7 @@
     "pause_before": 0.0
   },
   {
-    "word": "him.",
+    "word": "him",
     "start": 119.04,
     "end": 119.3,
     "start_fmt": "01:59.040",
