@@ -3,8 +3,8 @@ import { motion } from "framer-motion";
 import { WordHighlightPlayer } from "./WordHighlightPlayer";
 
 import transcript from "../assets/Stories/test.clean.json";
-import wordTranscript from "../assets/Stories/word_level_transcript.json";
-import audioFile from "../assets/Stories/Test/test.mp3";
+import wordTranscript from "../assets/voices/subtitles-blood-moons-bargain-words.json";
+import audioFile from "../assets/voices/blood-moons-bargain-voice_01.mp3";
 
 import { AudioPlayerCustom } from "./AudioPlayerCustom";
 import { CONFIGS } from "../data/configs";

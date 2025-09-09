@@ -10,7 +10,7 @@
   text-align: justify;
   /* giúp trình duyệt căn đều theo từ */
   text-justify: inter-word;       /* hỗ trợ trên nhiều trình duyệt */
-  line-height: 1.6;               /* tuỳ chỉnh cho dễ đọc */
+  line-height: 1.8;               /* tuỳ chỉnh cho dễ đọc */
   hyphens: auto;                  /* cho phép ngắt từ có gạch nối khi cần */
   padding-top: 32px;
   padding-bottom: 32vh;
@@ -23,7 +23,7 @@
   cursor: pointer;
 
   &.light { color: #3b3d47; }
-  &.white { color: #e6e6e6; }
+  &.white { color: #6e6e6e; }
 
   transition:
     color 300ms linear,
@@ -31,6 +31,6 @@
 }
 
 .text.highlighted {
-  color: #7722df;
+  color: #ffffff;
   font-weight: 500;
 }

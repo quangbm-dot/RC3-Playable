@@ -205,8 +205,8 @@ export function AudioPlayerCustom({ audioRef, onCallToAction, story }: AudioPlay
         <button onClick={onCallToAction} className={styles.mediaCTA_Readmore}>
           <FaBook size={24} /> <p className={styles.mediaCTA_Readmore_text}>Read More</p>
         </button>
-        <div style={{flex: 1}}></div>
-        <button onClick={onCallToAction} className={styles.fullStoryBtn}>
+        <div style={{width: 20}}></div>
+        <button onClick={onCallToAction} className={styles.fullSeriesBtn}>
           <FaHeadphones size={24} color="#000" />
           <p className={clsx(styles.fullStoryText)}>Full Series</p>
         </button>
