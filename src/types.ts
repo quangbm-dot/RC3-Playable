@@ -17,12 +17,13 @@ export interface AppData {
   stories: Story[];
 }
 
+// types.ts
 export interface StoryPath {
   name: string;
-  image: string;
-  titleImage: string;
-  bannerText: string;
-  imageTextRemove: string
-  chapter1: string;
+  image: string;           // hoặc: string | StaticImageData (nếu Next.js)
+  imageTextRemove?: string;
+  titleImage?: string;
+  bannerText?: string;
+  chapter1?: string;
   contentRewrite: string;
-} 
+}

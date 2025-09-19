@@ -1,22 +1,22 @@
-import { TheSilentWolfsReckoning} from './data';
+import { SilentHowl} from './data';
 import type { AppData } from '../types';
 import Icon from "../assets/Icon/icon.png";
 
 export const Data_Ver7_01: AppData = {
     appIcon:  Icon,
-    appName: 'RedChapter',
+    appName: 'Fantales',
     appSubtitle: 'Best Romance Stories',
     titleText: 'Choose Your Story',
     stories: [
         {
             id: '1',
             name: '',
-            image: TheSilentWolfsReckoning.image,
-            imageTextRemove: TheSilentWolfsReckoning.imageTextRemove,
-            bannerText: TheSilentWolfsReckoning.bannerText,
-            contentRewrite: TheSilentWolfsReckoning.contentRewrite,
-            chapter1: TheSilentWolfsReckoning.chapter1,
-            titleImage: TheSilentWolfsReckoning.titleImage,
+            image: SilentHowl.image,
+            imageTextRemove: SilentHowl.imageTextRemove,
+            bannerText: SilentHowl.bannerText,
+            contentRewrite: SilentHowl.contentRewrite,
+            chapter1: SilentHowl.chapter1,
+            titleImage: SilentHowl.titleImage,
         },
     ],
 };

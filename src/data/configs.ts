@@ -16,7 +16,7 @@ export class CONFIGS {
     static Layout = {
         Options: {
             isUseBgGradient: false,
-            isUseDarkMode: true,
+            isUseDarkMode: false,
             isHasNav: false,
             isUseBannerMode: false,
         },
