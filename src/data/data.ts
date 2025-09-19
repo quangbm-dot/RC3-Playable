@@ -1,25 +1,411 @@
-import TheBandedQueenImg from "../assets/assets_v10_rc/the-branded-queen-banner-remove.png";
-import TheBandedQueenTitleImg from "../assets/assets_v10_rc/the-branded-queen-banner.png";
-// import ScornedCanvasImg from "../assets/assets_v10_rc/scorned-canvas-banner-cover-remove.png";
-// import ScornedCanvasTitleImg from "../assets/assets_v10_rc/scorned-canvas-banner.png";
+// import RedAtValeheartImg from "../assets/assest_v15_rc2/red-at-valeheart-remove.png";
+// import RedAtValeheartTitleImg from "../assets/assest_v15_rc2/red-at-valeheart-banner.png";
+import SilentHowlImg from "../assets/assest_v15_rc2/silent-howl-remove.png";
+import SilentHowlTitleImg from "../assets/assest_v15_rc2/silent-howl-banner.png";
 
 
 import ribbonImg from "../assets/assest_v11/ribbon_1.png";
-import storyTitleImg from "../assets/assets_v10_rc/the-branded-queen-text.png"
+import storyTitleImg from "../assets/assest_v15_rc2/silent-howl-text-v2.png"
 
 import type { StoryPath } from "../types";
 
 
-export const TheBandedQueen: StoryPath = {
-    name: "The Banded Queen",
-    image: TheBandedQueenImg,
-    titleImage: TheBandedQueenTitleImg,
-    chapter1: `Kael’s POV.\n\nCRACK!\n\nA searing, blinding pain shot through my body as the whip split the air, landing across my back. I couldn’t suppress the cry that escaped my lips—sharp, guttural, and raw. I’d stepped in front of Finn, my little brother, just in time to absorb the blow meant for him. My muscles tensed, and my breath came in ragged gasps as I tried to steady myself.\n\n‘That boy,’ the lycan warrior sneered, his voice dripping with contempt, ‘just disrespected the alpha of your district’s pack. Step aside.’ The warrior’s eyes flicked past me, landing on Finn, who cowered behind me, his small frame trembling like a leaf in a storm.\n\n‘He’s six years old,’ I pleaded, my voice trembling but firm. ‘He didn’t mean to…’ Another crack cut through the air, and this time, the whip grazed my cheek. I brought my hand up instinctively, my fingertips brushing against the warm stickiness of blood. My face was bleeding. The metallic tang of it filled my nose, and I swallowed hard, trying to steady my breathing.\n\n‘Do you wish to make this a public punishment?’ the warrior growled, his voice low and dangerous. ‘I can assure you, human, it won’t end well for you if you don’t move aside.’ My stomach churned at the thought of another public flogging. The last one had left me bedridden for weeks, my back a canvas of scars and pain.\n\n‘He meant no disrespect,’ I insisted, my voice shaking but resolute. ‘He was just playing, please. He’s a child. Would you really stoop so low as to…’ The whip cracked again, this time slicing across my arm. I winced, my body jerking involuntarily, before a heavy fist connected with my jaw. The impact sent me stumbling backward, my mouth filling with the copper taste of blood. I spat it out, my head bowed in submission, my only thought to protect Finn.\n\nI felt Finn’s small hands clutching at the hem of my shirt, his wide, terrified eyes locked on mine. ‘To the courtyard!’ the warrior barked, and my heart plummeted. My head snapped up, panic flooding my veins.\n\n‘Run home and lock the doors! Stay with Mom!’ I whispered urgently, my voice barely audible. Finn hesitated for a moment, his fear palpable, before he turned and bolted toward our house in the human district. A small, relieved smile flickered across my face as I watched him go, but it was short-lived. Rough hands grabbed my arms, dragging me toward the courtyard as a crowd began to gather, their eyes filled with a mix of pity and fear.\n\nMy wrists were fastened to a post, the rough wood digging into my skin, and a leather strap was shoved into my mouth. The crowd was silent, the air heavy with anticipation. The lycans had a twisted sense of justice, forcing humans to witness these public punishments, a cruel reminder of their dominance.\n\nThe warrior’s claws grew, and with a swift motion, he shredded my shirt, exposing my scarred back to the crowd. Gasps rippled through the humans as the first lash landed, the sound of the whip cutting through the air like a gunshot. Pain exploded across my back, and I bit down hard on the leather strap, my body jerking with each strike. By the twentieth lash, I was shaking uncontrollably, my vision swimming. My back felt like it was on fire, and I knew without looking that blood was pooling around my feet.\n\nTwenty-nine lashes later, I slumped against the post, my body wrung out and numb. My hands were released, and I collapsed onto the stage, the wooden planks cold against my bare skin. I lay there, panting, the world spinning around me.\n\nThe warrior’s boot pressed into my abused back, and I bit back a cry of pain. ‘This is what happens when you forget your place,’ he snarled. ‘Wolves were made to be the superior species, and you will show us respect at all times. Am I understood?’ Mumbled ‘yeses’ echoed through the crowd before my hair was yanked, and I was thrown off the stage. My body hit the ground with a sickening thud, my arms scraping against the rough pavement. Blood pooled beneath me, and for a moment, I just lay there, too drained to move.\n\nIt wasn’t until the lycans had left the stage that anyone dared to approach me. A warm coat was draped over my back, and two men helped me to my feet. Their faces blurred as I struggled to focus, my legs trembling beneath me.\n\n‘Kael!’ The familiar voice of my best friend, Ethan Kiwal, cut through the haze. ‘What the hell did you do?’ He stared at me, his eyes wide with concern.\n\n‘Finn,’ I whispered, my voice barely audible. Ethan nodded, understanding flashing across his face.\n\nNow, let me introduce myself. My name is Kael Hayes. I’m 17 years old, with dark brown hair that’s almost black and plain brown eyes. I stand at about 5’6” and am a high school student. My younger brother, Finn, is six years old and has a knack for getting into trouble—hence why I often find myself taking the fall for him.\n\nMy father was killed by *their* kind almost five years ago, when the lycans first took over our town. He’d stood up with some of the neighbors to defend our home, but it was a lost cause. I watched as two fully shifted wolves ripped him apart. In the end, I had to shoot him to end his suffering. That day, I became the first human in our town to receive a public lashing. I was 12. The lycans have had it out for me ever since.\n\nBack to the present.\n\n‘Is Finn okay?’ Ethan asked, his voice laced with concern. I nodded weakly, my body swaying as the men holding me rushed me to Marina, the town’s human nurse. They carefully placed me stomach-down on the examination table, and Marina gasped at the sight of my back. She moved quickly, gathering supplies as I shivered in shock, the pain now a dull, distant throb.\n\n‘I’m going to administer some anesthetic,’ she said, her voice soothing. The sharp sting of the needle pierced my shoulder blade, and then… darkness.`,
-    chapter2: `Kael POV\n\nMy eyelids fluttered open, heavy with the weight of exhaustion. The stiffness in my neck was a dull reminder of the position I had been forced into—face down on a hard, unyielding wooden table. My back throbbed bitterly, the pain sharp and insistent. I glanced down at my torso, now wrapped in a pristine bandage that covered my chest, a stark contrast to the memory of my exposed skin. The faint scent of antiseptic lingered in the air.\n\nOutside, the sun was just beginning to rise, its golden rays spilling across the horizon, painting the sky in hues of amber and rose. I inhaled deeply, the crisp morning air filling my lungs, and braced myself as I swung my legs over the edge of the table. My feet hit the floor, but the moment I put weight on them, my legs buckled, sending me crashing to the ground. A small glass of water sat nearby, and I reached for it, gulping it down gratefully, the cool liquid soothing my parched throat.\n\nI knew I had to get ready for school. I scribbled a note for Marina, thanking her for her help and explaining where I was headed. My steps were slow and deliberate as I made my way up the hill to my house, each movement sending a fresh wave of pain through my body. Once inside, I headed straight to my room and pulled out the uniform that had become a symbol of my oppression—a long-sleeved grey button-up, high-necked top, and grey pants, paired with plain black flats. The lycans enforced this dress code with an iron fist, a constant reminder of our subjugation. I remembered one girl who dared to wear a skirt instead; she had been stripped and paraded through the streets, a humiliating spectacle for all to see.\n\nThe lycans were a vile and degrading species.\n\nThe walk to school was grueling, my back protesting with every step. What should have taken a mere 20 minutes stretched into half an hour, and by the time I arrived at the human entrance, I was late. The lycan in charge of human attendance stared me down, his piercing gaze drilling into me as he demanded, \"Name, and year!\" I bowed my head in submission, a gesture forced upon us by their rules.\n\n\"Kael Hayes, senior year,\" I muttered. He tapped on his electronic tablet, then grabbed my arm roughly, plunging a needle into my skin. The clear liquid he injected neutralized any traces of wolfsbane in our system—a syringe filled with humiliation and control.\n\n\"Get to class immediately,\" he growled. \"One more late, and you'll be joining gym class.\" My eyes widened. Gym class wasn’t for humans—it was a battleground where we were nothing more than prey for the wolves. The threat hung in the air like a storm cloud.\n\n\"Noted!\" I replied, unable to mask the sarcasm in my voice. The moment the words left my lips, I regretted them. The lycans were known for their volatile tempers, and I had just broken one of their sacred rules. My stance shifted, fear creeping into my demeanor. \"Get to class, scum, before I drag you there,\" he snarled. I nodded quickly and hurried down the corridor, head bowed, heart pounding. I passed only one lycan on the way, their presence a dark shadow looming over me.\n\nI knocked on the classroom door and waited for Mr. Whitaker, our human teacher, to grant me entry. The room fell silent as I stepped inside, all eyes turning to me. \"Kael? Why are you in?\" one of the girls asked. I forced a tired smile and turned to the teacher.\n\n\"I'm sorry I'm late.\" Mr. Whitaker shook his head and gestured for me to take a seat. As he turned back to the board, he paused and looked at me again. \"You don’t need to apologize. What happened yesterday, Kael?\" I sighed, knowing I couldn’t avoid the question.\n\n\"My brother, Finn, disrespected the alpha. It was either him or me.\" I shrugged, turning my head away.\n\n\"Where was your mom?\" It was Lila who asked, her voice sharp. She sat near the front of the class, her mating mark on full display, a branding of her betrayal. I glared at her.\n\n\"None of your business. Wolf fucker.\" The words tumbled out before I could stop them, my hatred boiling over. Mr. Whitaker looked at me, shocked.\n\n\"Kael! Don’t make me give you a detention.\" I scowled. The only thing I despised more than the lycans was the humans who willingly joined them.\n\nLila and I had once been friends, but that changed the moment her mate turned 17. We were walking through the hall, heads down, when the beta of our district’s pack seized her arm and uttered the word no human ever wants to hear: 'mate.' Within 48 hours, she bore his mark, and her loyalty shifted.\n\nThe mated humans in our class were a sorry sight—pregnant girls and boys about to become fathers, all relegated to the left side of the room. They were part of the hierarchy the lycans had imposed: upper class for the wolves, middle class for mated humans, and lower class for the rest of us—scum in their eyes.\n\n\"Kael, you know we didn’t have a choice. We are their mates,\" Lila pleaded, tears welling in her eyes.\n\n\"Bullshit,\" I snapped. \"A wolf can’t mark their mate without permission—it’ll kill you. So shut the fuck up and enjoy betraying your own kind.\" I knew I was harsh, but I couldn’t stomach their excuses.\n\n\"I hope you end up with a mate,\" she spat, her voice trembling. \"Then you’ll know how hard it is to resist the person you’re destined to be with.\" I glared at her, my eyes burning with fury. She recoiled, tears spilling down her cheeks.\n\n\"If one of those things ever says that word to me, I’ll kill myself,\" I declared, my voice cold and unwavering. The class gasped, but I meant every word. I would rather die than be bound to one of them.\n\n\"Kael, don’t even joke about things like that,\" Mr. Whitaker said, his voice filled with concern. But we both knew I wasn’t joking. I wasn’t built for this world, and everyone knew it.\n\n\"One more word out of you, Kael, and I’ll send you to the principal. After what happened yesterday, I would have thought you’d be on your best behavior.\" His words only fueled my frustration.\n\n\"They threatened a six-year-old kid,\" I snapped, slamming my hands on the desk as I stood. \"They publicly humiliated me just for standing up for my little brother. What’s the point in following their stupid rules if we’re just going to get punished anyway? Fuck that.\"\n\nThe room erupted. Ethan stood, followed by half the class, while the mated humans stayed seated, their fear palpable. Mr. Whitaker raised his hands to calm us. \"Sit down, all of you. I’m on your side, but starting a rebellion right this minute isn’t the way to go. I hate the lycans, but I won’t condone the bullying of our own kind.\" I scoffed but sat down, watching as the others followed.\n\n\"Don’t you dare call those traitors our own kind,\" I muttered, my gaze fixed on Lila, who was now fully crying. The pregnant girl rubbed her stomach, and Gary, the mated male, turned his head to the door.\n\nBefore anyone could speak again, the intercom crackled to life, and the principal’s voice filled the room. \"Humans,\" he began, and I clenched my fists, my anger simmering. \"As most of you know, the Alpha twins will be celebrating their birthday tomorrow. As such, festivities are in order. All students will be present to greet them, with humans on the left and lycans on the right. Mated humans will be at the front of the line for their year. That is all.\"\n\nThe room erupted in chatter. \"We haven’t had a school gathering since the alpha king visited three years ago,\" Ethan said, his voice tinged with dread. The last gathering had been a grim affair, a reminder of the alpha king’s renouncement of his title to his son, Asher.\n\n\"That sick bastard wants to make sure everyone is there so those idiot twins can find their mates,\" I seethed, slamming my fist on the table. The twins, Damien and Sierra, were the worst of the lycans, their entitlement boundless. Finding a mate was sacred to their kind, and once that word was spoken, your fate was sealed. They would twist your mind, mold you into one of them, and take away any semblance of free will.\n\nBut not me. I would never let that happen. I was determined to live in a world as it once was, where I could choose my own path. No one—no lycan—would take that dream away from me.`,
-    chapter3: `Kael’s POV\n\nThe moment I stepped through the creaky door of our modest home, I called out, \"Mom? I'm home!\" My voice echoed off the worn wooden walls, and almost immediately, I heard the hurried clatter of footsteps descending the stairs. She appeared in a flurry, her face etched with worry, and before I could say another word, she enveloped me in a tight embrace. Her tears dampened my shoulder as she clung to me, her voice trembling with guilt.\n\n\"Kael, I'm... I'm so sorry about yesterday. I sat with you for hours, but you didn’t move. I had to get home to Finn.\" Her sobs were thick with emotion, but I couldn’t help but roll my eyes. I’ve never been one for hugs; they always made me feel awkward, and my mother’s tendency for melodrama only made it worse.\n\n\"Mom, I’m fine,\" I muttered, my voice flat. She eventually loosened her grip, stepping back to wipe her eyes with the sleeve of her faded cardigan. Her gaze lingered on me, a mixture of pride and sorrow in her eyes.\n\n\"Your dad would be so proud of the strong young woman you’ve become.\" The mention of him brought a faint smile to my lips, but I turned quickly, heading toward the stairs before the moment could linger. \"Kael...\" she called after me, her voice softening. \"I... I made your favorite.\" The rich aroma of beef broth wafted through the air, and I paused, surprised. It was a rare treat, one we couldn’t often afford. She must have gone out of her way to get the ingredients.\n\n\"Thanks, Mom,\" I said, nodding in acknowledgment. Our relationship was complicated—sometimes strained, but always rooted in love. We didn’t talk much, our personalities clashing more often than not. She’d wanted a proper, delicate daughter, but she got me instead—a tomboy through and through. Still, despite our differences, she tried. She always tried.\n\n\"Dilly!\" A small voice interrupted my thoughts, and I barely had time to brace myself as Finn launched himself from the sixth stair. I caught him with a grunt, his laughter filling the room as he wrapped his legs around my waist. The impact sent a sharp pain shooting through my back, and I winced.\n\n\"Finn, be careful. I’m still hurting a lot,\" I groaned, setting him down gently. He grinned up at me, his little hand clutching mine as he dragged me toward the dining table.\n\n\"Kael... your back is...\" My mother’s voice trailed off as she entered the room, two bowls of broth in her hands. Her eyes were fixed on my back, and I could feel her concern radiating across the room. Slowly, I reached behind me, my fingers brushing against the damp fabric of my shirt. The bandages were soaked again, the wounds beneath no doubt bleeding once more.\n\n\"Shit,\" I muttered, wiping a smear of blood from my hand. \"I’ll have to go see the nurse again after dinner.\"\n\n\"Why don’t you let me help? I can patch you up after we eat,\" she offered, setting the bowls down on the table. I shook my head, forcing a smile.\n\n\"It’s fine. You’ll be too gentle, and it needs wrapping tightly. Thank you, though.\" She sighed but didn’t argue, retreating to the kitchen to fetch her own bowl before joining us at the table.\n\nAs we ate, the silence between us was heavy, broken only by Finn’s occasional chatter. My mind wandered, thoughts of the day’s events and the pain in my back pressing in on me. By the time we finished, exhaustion weighed heavily on my shoulders. All I wanted was to sleep.\n\nAfter dinner, I sat on a small stool my mother kept in the storage closet, my shirt discarded as she prepared to tend to my wounds. Finn stayed at the table, engrossed in his homework, while my mother returned with a bowl of warm salt water and a bundle of cotton. I braced myself, knowing this would hurt.\n\nShe worked slowly, unwrapping the bandages with care, but even her gentleness couldn’t dull the sharp sting as the fabric peeled away from my wounds. \"Jesus!\" she exclaimed when the last layer came off, her voice trembling. The cool air against my back was a relief, but her reaction was anything but. Tears streamed down her face as she took in the sight of the jagged lash marks.\n\n\"Mom, I’m fine. It’s alright,\" I reassured her, though my voice lacked conviction. She shook her head, her guilt palpable.\n\n\"It’s not alright. I’m your mother. I shouldn’t let these things happen. I’m so sorry. Your father would have...\" Her words trailed off, and I sighed, my patience wearing thin.\n\n\"Stop being stupid!\" I snapped, my tone harsher than I’d intended. \"Dad is dead. We don’t know what he’d do because he never knew this life. He never knew this world.\" I knew what she was thinking—that he’d have fought back, that he’d have protected us. But the truth was, he was gone, and we had to face this reality without him. \"The best thing you can do for me is stop crying and help me. Next time, don’t insist on helping if you can’t handle it.\"\n\nShe nodded, though her hands still trembled as she began cleaning my wounds. The salt water burned like fire, and I bit down hard on my lip to stifle my cries of pain. \"Some of these are really deep, Kael,\" she whispered, her voice breaking.\n\n\"I told you, I’m fine. Just wrap me back up so I can get to bed,\" I insisted, my words clipped. She worked quickly, applying fresh bandages and wrapping them tightly to provide compression. When she was done, the bowl of water was tinged red, a stark reminder of the blood I’d lost.\n\n\"Can you keep your head down, please? At least just this week. You can’t take any more lashings,\" she pleaded, her eyes searching mine for reassurance. I nodded, too exhausted to argue.\n\nI stood, my movements stiff, and walked over to Finn, ruffling his hair affectionately. \"Good night, squirt,\" I said, my voice softer now.\n\n\"Night, Dilly,\" he replied with a sleepy smile. I made my way upstairs to my small bedroom, closing the door behind me before collapsing onto my bed. The moment I was alone, the tears came, silent and uncontrollable. I pressed a hand to my mouth, stifling the sobs that threatened to escape. I couldn’t let anyone see me like this. I had to be strong—for my mother, for Finn, for myself. But as the pain in my back throbbed and the weight of the world pressed down on me, I couldn’t help but wonder how much longer I could keep it all together.`,
+// export const RedAtValeheart: StoryPath = {
+//     name: "Red At Valeheart",
+//     image: RedAtValeheartImg,
+//     titleImage: RedAtValeheartTitleImg,
+//     chapter1: `Eighteen Summers Converge
+// In the shadowed hollow of the council hall, Arden Wrenstone froze as if an invisible hand had tightened around her throat. Her breath snagged, shoulders trembling, heart pounding like a war drum. Beyond the door left ajar, the fire in the hearth blazed scarlet, spilling jagged light across the dark wooden walls. Against that flickering backdrop, an elder’s voice rang out - low, rasping, venomous, each word dripping like blood onto cold stone.
+// “The Alpha of Silverwood will not bind himself to a Wrenstone girl.”
+// The tone was a poisoned blade. The crone paused, then hissed again, each word slicing new wounds into Arden’s chest.
+// “Not after what we’ve whispered in his ear. Her blood is too thin, her spirit too wild. He’ll see it soon - and when he does…”
+// A dry, rattling laugh echoed, ghastly, beating through the wooden slats like the wings of carrion birds.
+// The wolf within Arden clawed and howled - Run. Now.
+// But her feet rooted to the cold stone. Her back pressed against the coarse wood, the ridges digging into her skin, making her heart twist tighter. She whispered, barely audible even to herself,
+// “Thin blood - wild spirit - why me?”
+// The door creaked open, golden light pouring out, but the room inside lay empty. No laughter. No hissing. Only the venomous echo lingering, heavy as coal smoke.
+// Arden stumbled out of the council hall. Summer night air crashed into her, thick with pine sap and damp earth, yet it choked her all the same. Today - her eighteenth birthday - should have been all light and hope. Instead, her world cracked at the edges, shards of glass cutting every breath.
+// The clearing outside unfurled like a dream washed in sunset. Blue banners fluttered among ancient pines, flowers blazing bright around feast tables laden with steaming venison, crimson strawberry cakes, and jars of golden honey gleaming in the firelight. Laughter roared through the pack; children chased each other as wolf pups yipped underfoot.
+// But to Arden, it all warped. Every smile seemed a mask, every nod shadowed with deceit.
+// “Arden! There you are.”
+// Mira’s voice rang sharp, snapping Arden from her haze. Mira bounded over, red hair tousled, eyes glinting with equal parts mischief and curiosity.
+// “You look like you’ve seen a ghost.” Mira giggled, grabbing Arden’s hand. “Or are you just shaking ‘cause today’s the day? Come on, tell me - why do you look so pale?”
+// Arden forced a smile, burying the ache deep.
+// “Just - the weight of it all. Dad had me training at dawn. ‘Stand tall, Arden. Be the bridge.’ Like I’m not already carrying this whole pack on my back.”
+// She smoothed her green tunic, silver embroidery glinting like woven starlight. Her gaze slid to the forest’s edge, where Jasper Hale could appear at any moment. Alpha of Silverwood. Her fated mate. Or so the prophecy claimed.
+// Mira snorted, looping an arm around Arden’s waist.
+// “A bridge? More like bait. But hey, if Jasper’s half as breathtaking as the rumors, I might just be jealous. Remember that merchant from the Lowlands last month? The way he looked at you - like peeling you bare - and smelled like a lightning strike. So - Arden Wrenstone, are you ready?”
+// Arden let out a shaky laugh, loosening the knot in her chest.
+// “Ready? Mira, I’ve trained for this since my first shift. Threads of fate, alliances, all of it - Dad says it’s our future. Azure Ridge and Silverwood - unbreakable.”
+// But in her mind, the venomous voice still hissed: Her spirit is too wild.
+// Across the crowd, Liora - Arden’s mother - appeared, moving like forest wind, graceful and sure. She tucked a sprig of lavender into Arden’s braid, cool fragrance calming her heart for a fleeting beat.
+// “There you are, my little lantern.” Liora’s hazel-green eyes swept her daughter’s face - warm, yet piercing. “But - something’s wrong. Tell me what storms are spinning in that head of yours.”
+// Arden hesitated, lips trembling. Then the words spilled, bitter.
+// “Mother - I overheard the elders. They said Jasper won’t want me. That my blood is ‘too thin.’ What does that even mean? Is it - true?”
+// Liora’s hand faltered, a flicker of shock. But in the next heartbeat, her face softened again.
+// “The elders and their dull knives of tongues. Don’t let them nick your heart. They carry grudges from border wars long past. Jasper comes because of fate. The threads never lie.”
+// Her voice lowered, a whisper meant only for Arden.
+// “But tonight, open your eyes wide. Trust the wolf in you. It’s wiser than any prophecy.”
+// Before Arden could answer, Kaelen Wrenstone - her father - strode into view. Broad and solid as living stone, eyes stern yet glowing with pride. He cut through the crowd like a blade through waves.
+// “Arden! Look at you - my daughter, ready at last.” He crushed her in a fierce embrace, smelling of leather and warm earth. “The whole pack is buzzing. Even old Thorne’s nodding along - and you know that’s rarer than a blood moon.”
+// Arden leaned into his chest, seeking strength.
+// “Dad, do you really think this will be simple? The bond, the alliance - what if -”
+// Kaelen pulled back, eyes narrowing, voice like iron.
+// “What if? Doubt? This is your eighteenth summer. Every hunt, every lesson led to tonight. Jasper Hale will see the fire in you. Now chin up.”
+// Behind him, Mira smirked, sing-songing,
+// “Well, speech of the century from our Beta. But Arden, if that Alpha struts in brooding and silent, remember you’ve got me - and the dagger in your boot. Whichever you need first.”
+// Her quip drew a ripple of laughter, easing the air.
+// But as the sun sank, the sky blazing orange-red, a hush rippled across the clearing. All eyes turned to the forest. Hoofbeats thudded from afar, steady, growing louder. The air tightened, anticipation crackling like thunder.
+// And then - he emerged.
+// Jasper Hale, Alpha of Silverwood.
+// Tall, broad-shouldered, carved by battle. He swung off his horse in one fluid motion, boots touching earth without a sound. His scent hit like a storm: sharp ozone, deep forest loam, primal musk. Arden’s wolf howled inside her - Mate. Destiny.
+// The crowd parted like waves before a tempest. Jasper’s storm-gray eyes swept over them, sharp, commanding. When they found Arden, time faltered.
+// Kaelen stepped forward, voice ringing out,
+// “Alpha Hale! Azure Ridge welcomes you with open arms - and sharp claws, if need be.”
+// Jasper’s mouth curved in a flicker of lightning.
+// “Beta Wrenstone. Your hospitality is as fierce as your borders. I’ve heard tales - and see they weren’t exaggerations.”
+// Then his gaze turned to Arden, bowing his head slightly, eyes pulling her in like a tide.
+// “And this must be Arden. The prophecy could never capture the spirit burning in you.”
+// Heat flooded her cheeks, but she held his gaze.
+// “Prophecies are just stories, Alpha. I’m more interested in the man standing before me.”
+// A wave of whispers rippled through the pack. Jasper’s eyes flashed with amusement.
+// “Bold. But careful - words like that may bind us faster than the threads of fate.”
+// He offered his hand. When Arden placed hers in it, sparks ignited. Her wolf howled in exultation. But beneath his gaze, Arden caught a shadow - cold, searching, like a blade probing for cracks.
+// Mira leaned in, murmuring,
+// “Told you - lightning strike. But watch that scar on his cheek. Rumor says it cost blood to hide a secret.”
+// The feast surged to life, laughter and music rising. But to Arden, the council’s venomous whispers still coiled like a thorn deep in her heart.
+// This day was meant to forge her future.
+// Now it felt like walking into a trap.
+// Her wolf paced inside, fur bristling, whispering on the wind:
+// Trust no one completely. Not even your mate.
+// Blue banners whipped in the blood-red dusk, like warning signals from the gods.
+// Arden drew a slow breath, a single question ringing in her chest - one no one could answer:
+// Will this thread of destiny save me - or shatter my world to pieces?`,
+//     chapter2: `The Unveiling of Jasper Hale
+// A hand suddenly clamped around her wrist, yanking Arden back into the shadows beneath the gnarled pine roots. Rough bark scraped her spine, and the sharp tang of resin burst in her nose. Her breath snagged in her chest as if she had just sprinted out of a chasing dream. Overhead, the sunset bled dark red threads across the canopy, weaving a prison of light.
+// “He’s not what he looks like, Arden.” Mira whispered, brown eyes glinting with caution, her small hand hard as an iron clasp. “I saw him with Thorne last night - whispering, trading looks like they were plotting a hunt. Something’s wrong.”
+// Arden’s heart jerked; the wolf inside her arched, hackles bristling, a growl stuck in her throat. Betrayal - from whom? Thorne? Jasper? Or from the fragile trust she had clung to all these years? She peered through the leaves. Out there, the Azure Ridge clearing sprawled like a tapestry of fire and wind: blue flags fluttering, torches blazing, the heat of the coals making the air ripple like silk.
+// “Stay calm.” Mira loosened her grip but still blocked half of Arden’s body. “Just look at him - a storm wearing skin.”
+// Jasper Hale stood at the circle’s heart, tall enough that his shadow swallowed a patch of tender grass. He moved with the ease of a predator accustomed to pressure: broad shoulders, steady hips, every step weighted with intent. A dark tunic molded to his sculpted frame, and a thin scar cut across his left cheek, flashing under the firelight - a signature carved by battle or a blood-sworn vow. He carried the scent of ozone, forest loam, and primal musk - an intoxicating mix that stirred Arden’s deepest instincts.
+// Mate. The wolf inside her spoke, drumming through her bones like ancient war drums.
+// “Don’t let his scent blind you.” Mira added, lips curling in a half-smile, half-snarl. “Lightning’s pretty, but it burns down forests.”
+// Kaelen, her father, appeared at her side like an anchor driven into earth. His shoulders were straight as a blade, breath even and deep, eyes sweeping over Jasper - not with fear, but appraisal.
+// “Stay sharp, Arden,” Kaelen murmured, his heavy hand dropping onto her shoulder like a weight of legacy. “He’s an Alpha, but even legends cast shadows.”
+// “I know.” Arden whispered back, though her chest rose and fell too fast. Excitement and doubt twined inside her like twin serpents strangling her mind.
+// Jasper’s storm-grey eyes swept the crowd, silencing it as swiftly as wind snuffs out grassfire. The packer parted instinctively - space opening under his boots like a river cleaving around a prow. Drumbeats stopped, replaced by the syncopated pounding of hearts.
+// “You still think he’s a knight wrapped in fur?” Mira murmured, fingers brushing the hidden knife in her boot. “Those eyes - seen more blood than promises.”
+// “Jasper came for alliance, Mira.” Arden forced a smile as thin as a blade. “For me. The prophecy wasn’t wrong.” But her voice betrayed a tremor, like a harp string drawn too tight.
+// She stepped out of the trees. Firelight caught the silver embroidery on her teal tunic, making it shimmer like fish scales under moonlight. Each step was deliberate; her chin lifted so high courage brushed arrogance. The wolf in her paced alongside - an invisible shadow, ears low, golden eyes alert.
+// “Alpha Hale!” Kaelen called, greeting and warning in velvet. “Azure Ridge welcomes Silverwood. We honor your strength and the bond to be forged today.”
+// “Your pack has fire.” Jasper nodded, lips quirking faintly without touching his eyes. “I came to see how it burns.”
+// His gaze locked on Arden. Invisible lightning cracked between them, flaring along raw nerves. Up close, his scar was no longer a line - it was a sewn-shut story hanging between them like a gauntlet.
+// “Arden.” His voice was low, gravel rolling over steel. “The girl who carries her pack’s hope. Tell me - do you feel its weight?”
+// “I’ve carried it all my life, Alpha.” Arden said, eyes unblinking. “It’s lighter than what’s coming.” The words slipped out bolder than she meant, and at their fall, she heard the hush ripple - shock, approval, envy - braiding through the air like smoke.
+// “The words of a true wolf.” Jasper tilted his head as if scenting a promising hunt. “We’ll see if your spirit matches.”
+// He turned to greet the elders, but his hand drifted near hers - close enough for heat to bloom, for sparks to lick her wrist. Her heart stumbled. The wolf howled, sure and wild, while her mind recoiled at Mira’s warning: Predator’s scheme - two figures hunched under night.
+// Thorne - gaunt face, eyes too bright - stepped forward. His smile stretched like a honeyed trap.
+// “Alpha Hale, we have long awaited this union,” Thorne purred, each word winding cold thread around Arden’s spine. “Azure Ridge offers you our finest - our Arden.”
+// Arden’s stomach knotted. The way he glanced at her - measuring, weighing - wasn’t pride but appraisal of rare goods. A memory crashed back: venomous hissing in the council chamber, the smell of ash, the phrase “its blood is too thin” - scissors shearing off her identity.
+// “Breathe, darling.” Liora appeared, her touch soft as falling leaves. “Don’t let their games dim your light.”
+// “Thorne has whispered with Silverwood for weeks,” she breathed near Arden’s ear. “Watch him - Jasper isn’t the only one.”
+// Arden gave a slight nod, shifting her stance into readiness - a habit drilled by her father: stand like a pine, flow like a stream. Her gaze fixed on the two men conferring. Jasper inclined his head, Thorne tilted his just so, lips moving in words no one else heard. Around them, laughter burst near the roasting tables, knives clinked, cups clashed - but beneath it all, tension wound like wire.
+// “What’s the plan?” Mira nudged, her smile velvet-wrapped steel. “Seduce the Alpha, or dig up Thorne’s game? I vote for daggers.”
+// “Seduction first.” Arden smirked just enough to smooth Mira’s worry-crease. “But keep your blade ready.”
+// “Always.” Mira winked. “They go with everything.”
+// Arden strode forward. Each step stitched resolve into the ground. Jasper turned before she spoke - as if some invisible wind whispered where her heart was. He offered his hand; the calluses across his palm told a wordless tale.
+// “Walk with me, Arden?” Jasper said, voice flat but storm-deep. “A mate should know her Alpha’s mind.”
+// “And an Alpha should know his mate’s heart.” Arden placed her hand in his, skin on skin, electricity crackling sharp beneath her wrist. “Otherwise, the bond is just a noose.”
+// They walked the edge of the ceremony grounds. Blue flags brushed their shoulders like pieces of sky, while fire crackled secrets. The pack watched - some nodding approval, some narrowing in suspicion. Kaelen stood like a pillar in the distance; Liora clasped her hands, praying but wary. Mira melted into shadows, eyes blade-sharp on Thorne.
+// “I hear you hunt by ear, not by eye,” Jasper said, gaze on the treeline. “Hear the earth breathe, hear leaf kiss leaf.”
+// “And hear lies.” Arden answered softly, fingers slipping then tightening on his hand - a test and reply. “And hear my heartbeat change when someone plants poison in my ear.”
+// “Such people should mind a wolf’s teeth.” Jasper smiled, his scar stretching slightly. “Rumors tend to bite back.”
+// “Rumors don’t grow legs on their own.” Arden tilted her head, breath misting her words. “Someone walks them.”
+// He halted. In the silence, Arden smelled the storm thickening on his skin - not just scent, but a premonition: the air charging before thunder.
+// “Are you asking or accusing?” Jasper asked, eyes fathomless as a well. “Arden, the bond makes me more honest than usual.”
+// “I’m not asking - I’m listening.” Arden blinked slow, letting her pupils adjust to the dense dark. “And I hear you were with Thorne last night.”
+// “I walk with many.” Jasper exhaled a laugh without sound. “An Alpha can’t ignore what’s whispered to him.”
+// “And the things they don’t want overheard?” Arden nudged a grass blade with her toe, feeling its edge slice her ankle. “They cost more.”
+// “Arden.” Jasper’s voice sank, his hand pressing the hollow between her collarbone and shoulder - not possessive, but steadying. “I didn’t come to break. I came to bind.”
+// “Bindings can strangle if one side pulls too hard.” Arden said, though the muscle beneath his palm softened - a truth for him and herself alike.
+// From the center, laughter burst. Thorne raised a cup, eyes flashing - triumphant, like a man who had sold rare goods at a steal.
+// “Thorne likes to toast,” Jasper muttered, smile snuffed like a candle. “Drink enough and you stumble.”
+// “Or forget what you’ve said.” Arden clenched her tunic hem, the rough silver thread biting her fingers - something real to keep her grounded.
+// A spark leapt from a torch, fluttering then dying in the grass. The wolf in her bolted along the forest’s edge in her mind: Trap. Iron scent. Lies. At the treeline, Mira shifted - fingers grazing her blade, steel flashing then gone.
+// “Want to know what I really think?” Jasper asked, tone darkening, honesty raw enough to raise goosebumps.
+// “Speak.” Arden said, her heart thudding three times in one word.
+// “I think Thorne wants a rope he holds at both ends,” Jasper said flatly. “And I think those who whisper ‘thin blood’ fear what can’t be diluted - instinct, and choice.”
+// “Whose choice?” Arden asked, each word like pulling thorns.
+// “Mine - and yours.” Jasper’s voice was calm, dangerously so. “Destiny is the path. But how we walk is our own.”
+// Wind whipped the trees, snapping the blue flags, revealing a silver crescent cut into the sky. At the center, Kaelen shifted his weight - a subtle tell only pack-raised eyes saw: the Beta tightening his cord. Liora stepped from the fire’s ring, taking an angled post - a lantern on a porch, warm yet watchful.
+// “Then prove it.” Arden said, and this time she reached out, tapping the thin scar on his cheek - a touch like a vow. “Prove you’re not Thorne’s shears.”
+// “I will.” Jasper’s shoulders tightened then eased - as if stepping from a porch into rain. “But tonight, I need you to stand with me - even if the pack - or your heart - shifts.”
+// “Stand with,” Arden echoed, tasting its salt-sweet. “But not behind.”
+// “I don’t want you behind.” Jasper smiled - and this time, it reached his eyes. “I want you beside me.”
+// He offered his hand. Arden placed hers in it - not pulled, but chosen. They returned to the fire circle. The pack’s gaze rustled like leaves. At the rim, Mira lowered her shoulders just enough that her blade no longer brushed her sleeve; she smirked and sent Arden a nod: go - I've got your back.
+// Thorne welcomed them with wine-heavy cheer.
+// “Alpha Hale! And the bloom of Azure Ridge.” Thorne raised his cup. “Shall we discuss the binding now? The night is too fine to waste on vague things.”
+// “A fine night for honesty,” Arden smiled, dripping honey over hidden thorns. “Bonds tied with silk last longer than with twine.”
+// “Oh, a sharp one.” Thorne laughed, but his eyes twitched - the mask slipping a fraction. “I like her.”
+// “I like honesty better.” Jasper cut in, setting his cup on the table. “Tomorrow, I want to meet those who spoke of ‘thin blood.’ Face to face.”
+// The air tightened like drumskin. Elders flinched. Kaelen’s chin rose a fraction. Liora’s lips curved. Mira - grinned and muttered, “Oh, this’ll be fun.”
+// “Of course, of course.” Thorne waved, his smile stretched by invisible strings. “We are a pack of transparency.”
+// “Good,” Arden said softly, yet enough for many to hear. “Transparency doesn’t need shadows.”
+// The fire crackled as if in applause. At the edge, a wolf pup darted past, leaving swirling dust that faded. Overhead, the crescent moon scored silver across black.
+// Tonight was meant to bind her to Jasper. But Arden saw it clearly now: this was a dance on a blade’s edge - and if she must dance, she would dance to her own heartbeat. The wolf in her stepped from shadow, beside her, not ahead or behind. It licked its lips: iron and lies still lingered, but something else - choice - was rising stronger.
+// “Tomorrow,” Jasper murmured for her alone. “We tear the veil.”
+// “Tomorrow,” Arden echoed, letting go of his hand at the perfect moment - for all to see they weren’t being pulled, but walking. “And tonight, I keep my eyes open.”
+// Blue flags fluttered above them like hands clapping. In the shadows, Mira twirled a silver whistle between two fingers before pocketing it - a silent signal ready. Thorne raised his cup again, but his eyes slid away. Kaelen closed half the distance - close enough to shield, far enough to respect.
+// In the grass, Arden’s and Jasper’s footprints ran side by side - neither crossing nor tangling. Somewhere deep in the woods, an owl beat its wings. The wind shifted; the fire leaned.
+// The blade-dance had begun.
+// And for the first time all day, Arden smiled because of it.`,
+//     chapter3: `The Thorned Circle
+// The warmth of the hand that had just held her snuffed out like a coal crushed by wind. The forest fire crackled, shadows stretched long across the grass, and Jasper’s voice split the air like a blade slicing water.
+// “Arden Wrenstone.”
+// His voice rang out - resonant, cold, flat, like metal left too long in the frost.
+// “You are not what I was promised.”
+// The air froze. Blue banners went still, caught as if by a spell. Laughter shattered into shards that clattered at people’s feet. The wolf inside Arden shrank back, fur bristling, a pained hiss tearing through the silence of her chest.
+// Not my mate. Not my Alpha.
+// Each word was a thorn growing backward, burrowing into her heart.
+// The wavering firelight threw shadows like coils of barbed wire tightening around her heart. The turquoise tunic hung heavy as rain-soaked armor. The lavender sprig in her hair - once a blessing - now reeked of mockery. Arden opened her mouth - no sound - only the salt of humiliation rising to her throat.
+// Kaelen lunged forward, the Beta’s steps like lightning striking pine roots, his roar upending the sky:
+// “Alpha Hale, what is this? You dare insult my daughter - my pack - on sacred ground?”
+// His fists were bone-white, and though steel was hammered into his tone, a thin tremor bled through - the tremor of a father being torn from his pride.
+// Jasper raised a hand, calm but unmovable, as though snuffing out a storm with a command:
+// “This is no insult, Beta. It is truth.”
+// He stepped closer, just enough for the fire to rake across the scar on his cheek - a white slash like a blade etching a vow:
+// “The matebond demands purity, power untainted. In Arden - I see a flaw.”
+// He turned to the crowd, his voice flaring, hooking words into every wolf’s ear:
+// “Her spirit is too wild. Her loyalty - uncertain. Silverwood will not bind itself to weakness.”
+// The ground tilted beneath Arden. Her breath came ragged. Her knees buckled - until a flash of a hand steadied her.
+// Mira - slender, unshaking as a stake driven into frozen earth.
+// “Don’t you fall, Arden,” Mira hissed, lips pressed bloodless. “He’s lying - look at Thorne’s smile. That fox just swallowed a bowl of honey.”
+// Arden followed her gaze. Thorne - gaunt face, eyes too bright - stood just beyond the firelight. His smile was thin as an oiled blade, slick and glinting.
+// A noose, and he braided it himself.
+// The thought rose sharp as a thorn.
+// “Lying?” Arden rasped, throat dry as cracked forest stone. “He’s my mate, Mira. He can feel it - How can he -”
+// Jasper’s gaze flicked to her. Gone was the warmth, the curiosity of earlier hours - only the chill of a judge on high remained. That blade-tip look struck hers, and her pride bled.
+// Liora surged forward, parting the crowd like a stream cutting grass. Hazel eyes ablaze, a mother wolf with her hackles raised:
+// “Jasper Hale, you speak of purity? Then look at the whispers within your own pack. Who fed you these lies about my daughter?”
+// The scar on Jasper’s cheek twitched, as if a memory sparked then died:
+// “The truth came from Azure Ridge itself, Liora. Ask your elders.”
+// His gaze sliced the space, pinning Thorne. The meadow inhaled as one. Murmurs erupted - pebbles of doubt skipping across still water. Faces that once spoon-fed Arden as a pup, once carved her arrows, now blurred into strangers - mixed of pity, suspicion, and the thrill of naming the fallen.
+// Kaelen spun, fury igniting in his chest:
+// “You? You poisoned this mating?”
+// “Poisoned?” Thorne shrugged, his smile crackling like flint. “I only said what others feared to. Silverwood deserves a mate untouched by - complications. Arden’s fire is bright, but too wild to chain to an Alpha.”
+// The wolf inside Arden clawed at her ribs, breath fogging her bones. But shame pressed her nape, a giant’s hand forcing her to kneel.
+// Arden inhaled - flame slid down her throat - and she rose half an inch taller.
+// “I’ve done nothing wrong,” she said, voice cracked but unbroken. “I’ve trained, bled, lived for this pack. Tell me - what flaw? What lie?”
+// Her hands trembled, but her gaze was a spear, leveled at Jasper, daring him to cross his own line.
+// Jasper’s jaw locked. Something flickered - thin as a moth wing - then snuffed cold by will:
+// “Your heart hides darkness, Arden. I can feel it. The matebond does not lie.”
+// He stepped back half a pace, turned to the crowd - movement sharp as a coffin lid slamming:
+// “This mating is unworthy. Silverwood withdraws.”
+// Gasps burst in waves, lifting, crashing, spinning.
+// “She’s tainted,” someone hissed, voice sour as sap.
+// “Beta’s pride -临 - shattered,” another whispered, hollow as rot.
+// Each word was an arrow punching through her chest, pinning her self to the dirt. The wolf within Arden whimpered, the matebond inside her tearing open - a wound leaking unseen blood, salt as betrayal.
+// Mira clutched her, nails biting deep, pain sharp enough to anchor:
+// “Let them talk, Arden. You’re no failure. Jasper’s playing, Thorne’s pulling strings. We’ll drag truth to the fire.”
+// Liora pulled her daughter close, her warmth a prayer, a bandage:
+// “You are enough. Always.”
+// But the words drifted fragile among the wind of scorn, breaking like dew on a leaf. Pack eyes branded Arden’s brow - disgrace, unworthy. Kaelen stood casting a long shadow, pride in his gaze cracking like thaw ice, the sound almost audible to anyone still enough to listen.
+// Arden swallowed a thorn. Breath steadied, deep, like a blacksmith drawing bellows.
+// She was not porcelain. She was steel.
+// Steel needs hammer - and fire.
+// “I am not broken,” Arden said loud.
+// Her voice slashed through the storm of words like a ram’s horn through canvas.
+// Wolves on the edges flinched - ears twitching, necks turning.
+// “You’re wrong, Jasper. And I will prove it.”
+// Jasper half-turned. Firelight leaned toward him, crowning the scar with mute glory. He did not answer. He walked away, raising walls of bone, flesh, and decision. Each stride squeezed the pack’s lungs. The void devoured his shadow, swallowing the last of the warmth.
+// The earth shifted under Arden. The feast - banners, torches, berry cakes, honeywine - blurred like a painting struck by rain. The promises of eighteen summers fell from their branches, ashed.
+// A thorned circle tightened around her soul.
+// Mira leaned close, voice edged in steel:
+// “What do you want to do - right now?”
+// “Stand.” Arden answered, clear as naming. “And watch until the last breath. Then - hunt.”
+// Kaelen placed a hand on her shoulder - the weight of mountains, the steadiness of earth:
+// “I will demand answers, before the pack and before the moon.”
+// “I will stand with her,” Liora said, her eyes twin arrows, fletched white, striking deeper than any steel.
+// Thorne laughed, his voice pouring wine on flame, flaring it into cruel mirth:
+// “Oh come now, don’t be dramatic. Silverwood has its standards. Azure Ridge should know its place in the food chain.”
+// Mira slid a step, a blade’s shadow skimming the table edge:
+// “And where are you in the chain?” she murmured, smile sweet as honey laced with venom. “On others’ backs - or under an Alpha’s belly?”
+// Thorne’s smirk twitched - fast as a cicada shedding skin. He didn’t answer; only raised his cup, clinking it against the air - as if toasting Jasper’s fading shadow.
+// Arden lifted her hand, plucked the lavender from her hair. Purple scent burst, seeping like summer’s apology into her palm. She crushed the blossom, letting its fragrance soak her skin - a new mark, hers alone, owed to no one’s promise.
+// “Listen well.”
+// Her voice wasn’t loud, yet carried far, clinging to the hall’s beams, scaling the flags.
+// “From tonight on, if anyone speaks of ‘thin blood,’ bring it to the training grounds at dawn. Bring proof - or bring courage.”
+// “You challenge the pack?” an elder gasped, brows trembling like hooked reeds.
+// “I challenge lies,” Arden said, eyes locking on Thorne. “And I challenge masks.”
+// The pack shifted - knots loosening, whispers fracturing, some eyes dropping, some sparking fresh respect.
+// Kaelen nodded slowly - approval made of stone, not words. Liora exhaled, stepping from Arden’s shoulder but not her side - never ahead, never behind. Mira sidled closer, voice dropping to where only wolves hear:
+// “Dawn, training grounds. Long blades or short?”
+// “Words first, blades after,” Arden replied, the corner of her mouth lifting half a beat. “But sharpen both.”
+// From the treeline, a cold gust swept through, snapping flags like dry applause. Fire leaned, its heat brushing Arden’s cheek. The wolf within her raised its head, stepping from shadow - not trembling now, only breathing steady as war drums.
+// At the edge of Silverwood’s retreat, Jasper paused - a heartbeat thin as paper.
+// He didn’t look back, but the storm-scent around him thickened, then thinned with hoofbeats.
+// In that flicker, Arden understood:
+// The thorns didn’t only coil around her.
+// They coiled around him.
+// Truth, perhaps, wasn’t cleaner - only sharper.
+// “Tomorrow,” Arden said, to no one and to herself, like planting a stone in a rushing river.
+// “I cut the circle.”
+// “Tomorrow,” Mira echoed, voice warming. “I’ll bring the whetstone.”
+// “Tomorrow,” Kaelen rumbled, the Beta’s seal stamping the earth. “The pack will hear and see.”
+// “Tomorrow,” Liora whispered, the gentle light in her eyes trembling yet unyielding.
+// “My daughter is not to be defined - but to define.”
+// Night cradled Azure Ridge.
+// Above, the newborn moon was a silver sickle, honed.
+// Below, Arden stood tall among fire and people, letting whispers flow past like smoke - catching their scent, memorizing their taste, but giving them no grip.
+// Her hand opened. The lavender split in two, its calm scent blooming again - not as an old blessing, but as a new sign: serenity in the storm.
+// And as Silverwood’s last hoofbeats dissolved into the deep woods, Arden closed her eyes once, opened them on Thorne - and smiled.
+// Thin as silver thread. Stronger than iron nails.
+// Then she turned her back and stepped into the fire.
+// Not to burn -
+// but to be forged.
+// Because thorns, when heated, grow soft.
+// And steel, once it has drunk fire, no longer fears the dark.`,
+//     ribbon: ribbonImg,
+//     storyTitle: storyTitleImg,
+//     blurb: `"Under the whispering pines of a hidden werewolf world, Red at Valeheart draws you into a dark, sensual romance where rejection ignites a journey of hidden strength. Arden "Red" Wrenstone, once bound by fate in her birth pack, flees into the shadows of human life after a shattering betrayal. Years later, in the glow of a rainy diner, she encounters Finnian Vale, the enigmatic Alpha of a pack that values every soul. As ancient laws of bonds and looming threats stir, Finn offers a path to belonging without chains. Will Red embrace this fragile chance at redemption, or will echoes of her past pull her under? Immerse yourself in this slow-burn tale of second chances and fierce loyalty to discover her fat..."\n------------------------------------\n`
+// }
+export const SilentHowl: StoryPath = {
+    name: "Silent Howl",
+    image: SilentHowlImg,
+    titleImage: SilentHowlTitleImg,
+    chapter1: ` The Curse in the Shadows
+The radiant dawn spilled through the dense canopy of Moonvale Forest, painting the sky in delicate shades of rose and pale gold. Morning light shimmered like scattered gems, clinging to blades of grass still jeweled with dew, as if the earth itself were awakening in a breath of pure magic. The air was fresh and sharp, steeped in the mingled scents of pine resin and damp soil after the night’s rain. It was a symphony of life - birds trilling from lofty branches, while the breeze caressed bare skin with whispers of the wild.
+Fourteen-year-old Elara darted between the trees, her bare feet moving with feline grace, barely disturbing the ground as beads of dew splashed cold against her skin. Her heart thundered - not from fear, but from the delirious joy of running free, as though a river of untamed life surged within her chest. In her mind, Lira - the omega wolf spirit bound to her soul - laughed, the sound chiming like silver bells laced with the low growl of a distant storm. That primal mirth rippled through Elara’s body, setting her nerves alight with exultation.
+“Faster, Elara! We are the wind! Nothing can catch us!”
+Lira’s voice rumbled with fierce delight, an intoxicating command that pushed Elara to stretch further, to run swifter.
+“Watch this, Lira!”
+Elara’s laughter rang bright through the forest as she vaulted over a fallen trunk, twisting midair before landing in perfect silence. The earth seemed to embrace her feet, the scent of moss and decay rising like a greeting from the ancient woods. “We’ll show them that an omega is not merely born to soothe - but to lead.”
+From behind, a young male’s voice echoed, sharp with worry:
+“Don’t go too far! The kidnappers have been sighted nearby!”
+“I’m fine!”
+Elara called back, her smile radiant as sunlight, her eyes glimmering beneath shafts of gold filtering through the leaves. “Lira will protect me!”
+“Yes! I’ll tear them apart if they dare touch you,”
+Lira growled with pride, her warmth flooding Elara like fire, leaving her feeling untouchable, invincible.
+The light dappled her face - still tender with childhood’s innocence, unmarked by scars the world had yet to carve. She tilted her gaze to the open sky, her heart swelling with blind faith that the world was boundless for the brave, that her role as omega - a healer, a unifier, the spirit of her pack - would one day be honored. A gift, not a burden. She did not know - in mere minutes, this paradise would unravel into hell, the gentle dawn swallowed by darkness, and her laughter shattered like glass beneath the hammer of fate.
+Then it came.
+A guttural snarl ripped through the underbrush, thunder out of a clear sky, scattering birds into panicked flight as the forest itself trembled. Lira’s warning roar surged within her, raw and primal:
+“Run - NOW!”
+Elara froze, breath catching as the acrid stench hit her - cold iron, foul machine oil, human sweat reeking of lust and hate. It smothered the forest’s perfume, twisting her stomach with dread.
+“Lira - what is it?” she whispered, her voice shaking, eyes scanning the shifting shadows, where the dark itself seemed to move, prowling closer. Her heart pounded like a war drum.
+Too late.
+A crack split the air. A silver net hurled from the trees, glinting like lightning, wrapping around her body. The threads bit into her flesh, searing, releasing smoke as though her skin burned alive. Elara screamed, thrashing, her nails raking uselessly at the bindings. Blood welled from the cuts, metallic stench mingling with the acrid smoke. A needle plunged into her neck - cold suppressant flooding her veins like ice, strangling her omega power, paralyzing her limbs.
+“No - Lira - don’t leave me -!”
+Her cry broke into sobs, tears streaming as her mind clawed desperately for her wolf. But Lira’s voice fractured, then faded, leaving a hollow silence so profound it was like her soul had been torn apart.
+The world tilted. The sky blurred. Darkness devoured her whole.
+When Elara awoke, she was chained in a stone chamber rank with mildew, iron, and old blood. The damp air clung like poison to her skin, each breath like swallowing rot. Shackles gnawed at her wrists and ankles, ropes rubbed her skin raw until blood seeped in bruised blossoms. Water dripped from the ceiling, each drop echoing like a blade carving time into eternity. A jaundiced lantern swung above, its sickly light twisting shadows on the walls into monstrous forms.
+“Lira?” she whispered, broken-voiced, eyes raking the dark for her wolf’s presence. Silence answered. Silence, and the aching void where her soul had once felt whole.
+The iron door groaned open, hinges shrieking like tortured metal. Elara flinched, her body trembling. A hulking man entered, his smile a grotesque sneer, teeth yellowed, foul breath wafting like rot.
+“A fresh omega,” he rasped, voice thick with hunger. “Soft. Clean. She’ll fetch a fine price.”
+“Test her first,” another chuckled, his tone slick with venom, brandishing a whip.
+They dragged her forward, chaining her arms to the ceiling. The cuffs bit deeper, blood slick against rusted iron. The whip cracked -
+Snap!
+Fire lashed across her back, flesh splitting, blood soaking her torn tunic.
+Snap!
+The second blow struck her chest, agony radiating like lightning, her scream breaking hoarse against stone.
+“Cry louder, omega!” the man bellowed, drunk on cruelty. The whip fell again and again, blood spattering the walls, the stench of iron mingling with sweat and tears.
+“Inject her,”
+Kael ordered, his voice cold. Another needle plunged into her arm, liquid fire coursing her veins, convulsions wracking her body. Fever burned through her, heart hammering wild, skin aflame as though hell itself consumed her. She sobbed, broken:
+“Lira - please - save me…”
+But silence answered. Her wolf had receded into the abyss, abandoning her to agony and emptiness.
+Days bled into months. Torture came in shifting forms - dank caves with dripping water, cages thick with filth, basements that reeked of decay. Each place another face of hell. They beat her with whips, chains, fists heavy as hammers. Her body blossomed with bruises, bled in rivers. When she fainted, they doused her with icy, fetid water, dragging her back to pain.
+“Drink, weak omega,” one jeered, forcing foul water down her throat as she gagged.
+They laughed when she wept.
+“You’re nothing but merchandise. Scream, so the alphas pay more!”
+When she begged,
+“Please - let me go - I’ve done nothing…”
+They sneered:
+“You’re not human. You’re livestock.”
+And they violated her. Again and again, rough hands crushing her throat, tearing her body, leaving her bloodied and broken. Each assault was another blade to her soul, her tears and blood mingling, the stench of her own suffering choking her.
+“Why did you abandon me?”
+she whispered to the silence where her wolf once was. Her voice dissolved into sobs, but only darkness answered.
+Her hope withered. She stopped screaming. She stopped crying. She stopped calling for Lira. All that remained was emptiness.
+Until the storm came.
+Rain pelted the earth like icy arrows, wind howling like freedom’s cry. Thunder shook the dungeon walls, lightning seared the night. Drunken guards slumped into stupor. The storm drowned their jeers.
+Then - an explosion. Stone shuddered as if ripped apart by claws of titans. Smoke and gunfire roared, wolf howls tearing through the dark. The iron door burst wide. A towering figure surged through the rain, golden eyes blazing like suns.
+“Elara!”
+His deep voice cut through the chaos, scented with pine and earth, pure and fierce. Strong arms lifted her from her chains, pulling her against his chest, warmth shielding her from the cold storm. Rain washed the filth and blood from her ravaged skin. Behind them, the clash of steel and teeth rang as wolves tore into their captors.
+“Protect her!” another voice thundered, as two gray wolves leapt to block the path, snapping and ripping through the enemy.
+Elara, barely conscious, felt a flicker of will ignite - fragile yet fierce, like a flame rising from ash. She raised her gaze, meeting the fierce, protective eyes of her savior.
+“I’m alive - I’ll find my wolf again,” she whispered, before the darkness claimed her once more, gentle this time - like rain on leaves, like the growl of allies at her side.`,
+    chapter2: ` Air Among Jagged Mountains
+The wind of New Mexico bit into Elara’s skin - cold, sharp, and clean. A stark contrast to the suffocating darkness of the place where she had been caged. It whipped her ragged shirt against her ribs, carrying with it the resinous sting of pine and the metallic tang of fear that still clung to her like a second shadow.
+Rescued from the shifter traffickers, she had learned that freedom was not a gentle release, but a brutal awakening - a tearing apart of the fragile threads that had barely kept her alive. The chill air dragged memories from before, before the kidnappers came like phantoms, wrenching her from her pack and casting her into a world of chains and lies.
+The sky stretched vast above her, scattered with stars like cold diamonds, exposing her smallness. Every rustling leaf, every shadow dancing among the pines plucked at her frayed nerves, summoning echoes of torment. Her body ached with each breath, muscles resisting every movement. The omega brand on her hip seared - a cruel mark of the alphas who had paid to exploit her, chasing the myth of ultimate ecstasy. She still felt the sting of needles pumping fire into her veins, her body betraying her while her soul withered in silence.
+She shivered - not only from the cold. The wind tangled her hair, stirring the tremors carved into her bones after months of subjugation. Yet, somewhere deep inside, a spark still glimmered. Elara drew a long breath, forcing herself to take in the world: the sharp scent of pine, the earthy promise of rain, the sting of clean air in her lungs that made her cough. Her scarred hands, pale with the faint traces of rope burns, were proof of survival.
+“Lira…” she whispered, voice quivering, reaching for the wolf within. Silence answered - an aching void where once her omega spirit had burned. “Are you still there…?”
+The mountains loomed around her, jagged peaks like a predator’s teeth - beautiful, but merciless. Dark ravines yawned with hidden threats. Even through exhaustion, her senses caught the hoot of an owl, the scuttle of something darting through the undergrowth.
+“Lira, please - don’t leave me alone,” she breathed, praying the suppressant drugs were fading with each gust of fresh air.
+A twig snapped. Her heart clenched. Her eyes darted toward the sound.
+“Who’s there?” she cried, voice sharp with panic, terror rising at the thought of traffickers hunting escaped omegas.
+No answer. Only a faint glow through the trees - a fire. A camp. It could be the Midnight Pack the rescuers had spoken of - or a trap.
+Her knees trembled, but Elara stepped forward, stumbling on roots tangled in the uneven ground. The wind carried the ghost of Lira’s laughter, faint but vivid, reminding her of the strength she had lost.
+“Keep moving,” she rasped to herself. “You are not prey anymore…”
+The glow sharpened into the flicker of flames. Voices carried on the wind - shifters. Familiar scents of earth and pine from the rescue clung in the air. A tall figure barked orders, his eyes glinting gold in the firelight. Another turned, gaze catching hers and holding it.
+Elara froze behind a boulder, her pulse hammering.
+“Come out,” a woman’s voice called, husky but gentle, cutting through the dark.
+“Friend or foe?” Elara demanded, her voice trembling but firm, her scarred hands gripping the stone.
+“Friend - if you are who I think,” the woman replied, stepping forward - slender, but watchful. “You’re Elara, aren’t you? The one Kael pulled from the compound?”
+“Kael…” Elara echoed, her voice faltering. The name conjured the alpha striding through wreckage, pine and earth masking the reek of blood. “How do you know my name?”
+“We’ve been watching since the rescue,” the woman said softly. “I’m Jessa, of the Midnight Pack. Here, you are safe.”
+“Safe…” Elara let out a laugh, brittle and almost a sob. “I don’t even remember what that feels like.”
+“You will,” Jessa promised, a faint smile touching her lips. “But first - let us care for you.”
+“What if this is a trap?” Elara asked, eyes scanning the shadows. “They’re always hunting escaped omegas…”
+“No one dares here.”
+The voice that answered was deep, steady, commanding.
+Kael Draven stepped into the firelight, towering, his presence drawing the flames tighter around him. His golden eyes pierced her, unwavering.
+“No one touches you - while I stand here,” he said, his voice iron and stone.
+“You’re the one who saved me,” Elara whispered, stepping from behind the rock. “Why…?”
+“Because no one deserves to live in a cage,” Kael replied, gaze steady but not cruel. “And - because I could.”
+“Could what?” she asked softly, fear sparking into challenge. “Play the hero? Demand payment later?”
+“No.” Kael shook his head, his tone resolute. “You owe me nothing. Just - keep walking forward.”
+Jessa approached, her voice like a spring breeze. “He’s right, Elara. You are no longer alone. Let us show you a new beginning.”
+Elara lowered her scarred hands, the firelight catching the pale marks. “I don’t know how to trust anyone anymore,” she confessed, voice ragged. “Not after - everything.”
+“Then start with the smallest things,” Kael answered, his voice gentler now. “Sit by the fire. Eat something. Rest. The rest - can wait.”
+The wind stirred, urging her forward. Elara looked into the firelight, then raised her eyes to him.
+“What if - Lira is gone forever?” she whispered, voice breaking.
+“She was never gone,” Kael said, certainty anchoring every word. “She’s only sleeping. And she’ll return when you’re ready.”
+Elara nodded, stepping toward the fire. Each stride was an act of defiance against her past. She was no longer the carefree girl she once had been, nor the prey they had made of her. She was a survivor - scarred, but unbroken. Ready to face what lay ahead. Not a victim. A seeker of her own rebirth.`,
+    chapter3: ` The Majestic Presence of a Wolf
+The night air cloaked Elara like a heavy shroud, sharp with the scents of pine and damp earth, yet powerless to drive away the bone-deep chill that gnawed her marrow. Every breath was a reminder of her rescue - a violent wrench from the stifling cells of the shifter traffickers. Freedom had struck like an earthquake, shattering the grim reality she had endured. The star-strewn sky stretched vast and merciless above, reflecting the abyss that threatened to swallow her whole.
+Her senses - honed razor-sharp by months of torment - twitched at every stir of underbrush. Memories clawed at her: rough hands, needles forced into her veins, the searing omega brand at her hip. A rare mark, it had made her desirable and disposable in equal measure. She hugged herself tightly, knuckles white, wrists scarred, every line etched proof of her stolen autonomy.
+Rescued.
+The word rang hollow - a fragile promise her mind struggled to grasp. The Ironfang Pack, led by Alpha Kael Draven, had torn her from hell. Whispers of him carried both awe and dread, a legend of primal wrath unleashed upon traffickers with merciless fury. All she remembered was his scent - pine and earth, cutting through blood and terror - and his golden eyes searing into her as chaos raged.
+“Lira, where are you?” she whispered, aching for her omega wolf’s voice, but silence stabbed back. A faint throb pulsed inside her chest, weak but present, as though the mountain air itself dulled the suppressant’s grip.
+Then came the sound - not the wind, but deliberate, heavy steps crushing needles and twigs underfoot. Her heart seized.
+“Who’s there?” she called, voice trembling yet defiant, terrified of traffickers still hunting escaped omegas.
+Kael Draven emerged from the pines, a giant etched against the starry firmament. Commanding. He was forged of the wild itself - broad-shouldered, clad in dark leather that could not hide the sheer power of his frame. He moved with a predator’s grace, every step measured yet thrumming with restrained might. His face was carved in the lines of leadership - high cheekbones, a ruthless jaw. And his golden eyes, flecked with amber, pierced her, noting every detail with a focus so intense it echoed the darkness in her own soul.
+“You are safe now,” he said, his gaze unyielding but not cruel - the hard truth of a warrior who understood the world’s brutality.
+“Safe?” Elara gave a brittle laugh, almost a sob. “I feel like prey before a predator. There’s something out there - I know it.”
+“Nothing moves in this forest unseen by me,” Kael replied, eyes narrowing, voice ironclad. “You are under my protection.”
+From the shadows, Jessa - the woman who had helped save her - stepped forward, her tone gentle yet edged with worry. “Kael, she has endured too much. Give her time.”
+“Time is a luxury,” Kael said, cutting her a glance. “The wind grows colder. We must move.” He nodded toward the darkened forest. “Shelter lies ahead.”
+“Where?” Elara asked, voice quivering, eyes sweeping the gloom. “I don’t know if I can make it.”
+“A cave, not far,” Kael answered, uncompromising. “One step at a time. You will.”
+“And if they come after us?” she pressed, fear rising. “They never give up on omegas.”
+“They won’t get the chance,” Kael said, his eyes locking onto hers, certainty burning in his tone. “I dealt with them.”
+His scent - pine, earth, raw authority - filled her lungs, battling her fear, settling like a dare within her chest. She felt small before him, a flicker of flame against his storm. Yet there was a flicker of care in his gaze, sparking defiance in hers.
+“Why save me?” she demanded, voice unsteady yet resolute. “What am I to you?”
+“No one deserves a cage,” Kael said, striding forward without looking back. “And I had the power to free you.”
+Elara faltered, fear warring with resolve.
+A distant howl tore through the night, sharp and urgent. Kael’s head snapped up, his jaw clenched.
+“What was that?” Elara gasped, scanning the darkness. “Traffickers?”
+“No,” Kael rumbled. “My pack. There’s trouble. Move.”
+“How do I know this isn’t another trap?” she shouted, stumbling after him. “I’ve seen promises turn into chains!”
+“Then stay where you are and cower,” Kael’s voice cut sharp, though his eyes softened briefly. “Or follow me - and live.”
+She followed, tripping over roots in the uneven earth. Kael’s figure loomed ahead, a beacon in the dark, terrifying yet steady. Another howl rose, closer this time, carrying the scent of earth and command, familiar from the rescue. Jessa kept pace beside her, eyes sharp, watchful.
+“Who are they?” Elara asked, breath ragged as she struggled to keep up. “Your pack?”
+“Ironfang,” Jessa confirmed firmly. “They fight for you, Elara. For all like you.”
+“But why?” she cried, eyes fixed on Kael. “Why risk their lives for me?”
+“Because it’s right,” Kael said, his voice low but fierce. “And because I hate traffickers more than death itself.”
+Elara stumbled but pressed on, each step an act of rebellion against her past. She was no longer the girl chained in darkness - though she did not yet know who she had become.
+Kael Draven, her savior and her storm, led her through the forest, toward a future uncertain. Safety was a promise she could not yet believe in - yet one she had no choice but to chase.`,
     ribbon: ribbonImg,
     storyTitle: storyTitleImg,
-    blurb: `"When 17-year-old Kael Hayes steps in front of a lycan's whip to save her little brother, she becomes a target in a world ruled by wolves. Branded as 'Human Scum' for her defiance, Kael's life takes a shocking turn when the Lycan King declares her his mate. Now, caught between her hatred for his kind and the inescapable bond he insists is real, Kael must decide: will she submit to a fate she despises, or find a way to shatter the chains of destiny? What price is she willing to pay for freedom?"\n------------------------------------\n`
+    blurb: `"Beneath the starlit peaks of the Sangre de Cristo Mountains, Omega in the Dark weaves a haunting tale of resilience and forbidden desire. Elara, a young omega scarred by captivity, is freed by Kael, the fierce Alpha of the Ironfang Pack, whose touch sparks a dangerous pull. As whispers of a fated bond to another threaten to unravel their connection, shadows of betrayal and a sinister trafficking ring loom closer. With trust hard-earned through open doors and fleeting glances, will Elara reclaim her strength and defy destiny, or will secrets tear her from the one who stands between her and the dark? Uncover this gritty, slow-burn werewolf romance to find out..."\n------------------------------------\n`
 }
 // export const ScornedCanvas: StoryPath = {
 //     name: "Scorned Canvas",
