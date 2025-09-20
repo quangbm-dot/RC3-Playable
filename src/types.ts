@@ -1,12 +1,17 @@
 export interface Story {
-  id: string;
+  id: string,
   name: string;
-    image: string;
+    image: string;           // hoặc: string | StaticImageData (nếu Next.js)
+  imageTextRemove: string;
   titleImage: string;
   bannerText: string;
-  imageTextRemove: string
+  chapters: Chapter[];
   chapter1: string;
-  contentRewrite: string;
+  chapter2: string;
+  chapter3: string;
+  ribbon: string;
+  storyTitle: string;
+  blurb: string;
 }
 
 export interface AppData {
@@ -17,13 +22,22 @@ export interface AppData {
   stories: Story[];
 }
 
-// types.ts
 export interface StoryPath {
   name: string;
-  image: string;           // hoặc: string | StaticImageData (nếu Next.js)
-  imageTextRemove?: string;
-  titleImage?: string;
-  bannerText?: string;
-  chapter1?: string;
-  contentRewrite: string;
+    image: string;           // hoặc: string | StaticImageData (nếu Next.js)
+  imageTextRemove: string;
+  titleImage: string;
+  bannerText: string;
+  chapters: Chapter[];
+  chapter1: string;
+  chapter2: string;
+  chapter3: string;
+  ribbon: string;
+  storyTitle: string;
+  blurb: string;
+} 
+
+interface Chapter {
+  title: string;
+  content: string;
 }

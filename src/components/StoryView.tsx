@@ -226,16 +226,36 @@ export function StoryView({
           )}
 
           {!CONFIGS.Layout.audioTransition.isUse &&
-            story.contentRewrite.split("\n").map((paragraph, index) => (
-              <motion.p
-                key={index}
-                initial={{ opacity: 0, y: 10 }}
-                animate={{ opacity: 1, y: 0 }}
-                transition={{ duration: 0.3, delay: 0.3 + index * 0.05 }}
+                       story.chapters.map((chapter, chapterIndex) => (
+            <div key={chapterIndex}>
+              <motion.h2
+                className={`mb-6 text-3xl font-bold ${
+                  CONFIGS.Layout.fullCorverBook.isUse
+                    ? "text-white"
+                    : "text-gray-900"
+                } dark:text-white ${
+                  CONFIGS.Story.isChapterHasUnderLine ? "underline" : ""
+                }`}
+                initial={{ opacity: 0, x: -20 }}
+                animate={{ opacity: 1, x: 0 }}
+                transition={{ duration: 0.3, delay: 0.3 }}
               >
-                {paragraph}
-              </motion.p>
-            ))}
+                {chapter.title}
+              </motion.h2>
+
+              {chapter.content.split("\n").map((paragraph, index) => (
+                <motion.p
+                  key={index}
+                  className="mb-4"
+                  initial={{ opacity: 0, y: 10 }}
+                  animate={{ opacity: 1, y: 0 }}
+                  transition={{ duration: 0.3, delay: 0.3 + index * 0.05 }}
+                >
+                  {paragraph}
+                </motion.p>
+              ))}
+            </div>
+          ))}
         </div>
       </motion.div>
 
