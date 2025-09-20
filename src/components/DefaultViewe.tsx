@@ -8,7 +8,9 @@ import {
 } from "framer-motion";
 import "../styles/animations.css";
 import { CONFIGS } from "../data/configs";
-import { useState, useMemo } from "react";
+import { useState, 
+  // useMemo 
+} from "react";
 import clsx from "clsx";
 import styles from "./DefaultView.module.scss";
 
@@ -19,32 +21,32 @@ interface DefaultViewProps {
   onCallToAction: () => void;
 }
 
-function toRoman(num: number): string {
-  const pairs: Array<[number, string]> = [
-    [1000, "M"],
-    [900, "CM"],
-    [500, "D"],
-    [400, "CD"],
-    [100, "C"],
-    [90, "XC"],
-    [50, "L"],
-    [40, "XL"],
-    [10, "X"],
-    [9, "IX"],
-    [5, "V"],
-    [4, "IV"],
-    [1, "I"],
-  ];
-  let n = Math.max(1, Math.floor(num));
-  let out = "";
-  for (const [val, sym] of pairs) {
-    while (n >= val) {
-      out += sym;
-      n -= val;
-    }
-  }
-  return out;
-}
+// function toRoman(num: number): string {
+//   const pairs: Array<[number, string]> = [
+//     [1000, "M"],
+//     [900, "CM"],
+//     [500, "D"],
+//     [400, "CD"],
+//     [100, "C"],
+//     [90, "XC"],
+//     [50, "L"],
+//     [40, "XL"],
+//     [10, "X"],
+//     [9, "IX"],
+//     [5, "V"],
+//     [4, "IV"],
+//     [1, "I"],
+//   ];
+//   let n = Math.max(1, Math.floor(num));
+//   let out = "";
+//   for (const [val, sym] of pairs) {
+//     while (n >= val) {
+//       out += sym;
+//       n -= val;
+//     }
+//   }
+//   return out;
+// }
 
 export function DefaultView({
   data,
@@ -98,24 +100,24 @@ export function DefaultView({
   const ribbonY = useSpring(useTransform(progress, [0, 1], [-3, -6]));
 
   // ======= CHAPTERS: build danh sách từ story.chapterN =======
-  const chapters = useMemo(() => {
-    // Lấy tất cả các field chapterN (chapter1, chapter2, ...)
-    const entries = Object.entries(story)
-      .filter(
-        ([k, v]) =>
-          /^chapter\d+$/i.test(k) && typeof v === "string" && v.trim().length
-      )
-      .sort((a, b) => {
-        const na = parseInt(a[0].match(/\d+/)![0], 10);
-        const nb = parseInt(b[0].match(/\d+/)![0], 10);
-        return na - nb;
-      });
+  // const chapters = useMemo(() => {
+  //   // Lấy tất cả các field chapterN (chapter1, chapter2, ...)
+  //   const entries = Object.entries(story)
+  //     .filter(
+  //       ([k, v]) =>
+  //         /^chapter\d+$/i.test(k) && typeof v === "string" && v.trim().length
+  //     )
+  //     .sort((a, b) => {
+  //       const na = parseInt(a[0].match(/\d+/)![0], 10);
+  //       const nb = parseInt(b[0].match(/\d+/)![0], 10);
+  //       return na - nb;
+  //     });
 
-    return entries.map(([_, body], idx) => ({
-      title: `CHAPTER ${toRoman(idx + 1)}`,
-      body: body as string,
-    }));
-  }, [story]);
+  //   return entries.map(([_, body], idx) => ({
+  //     title: `CHAPTER ${toRoman(idx + 1)}`,
+  //     body: body as string,
+  //   }));
+  // }, [story]);
 
   return (
     <motion.div
@@ -286,12 +288,13 @@ export function DefaultView({
         )}
 
         {/* Render tất cả chương */}
-        {chapters.map((ch, ci) => (
-          <section key={`ch-${ci}`} className="mb-10">
-            {CONFIGS.Story.isShowChapterText && (
+            {story.chapters.map((chapter, chapterIndex) => (
+            <div key={chapterIndex}>
               <motion.h2
                 className={`mb-6 text-3xl font-bold ${
-                  CONFIGS.Layout.fullCorverBook.isUse ? "text-white" : "text-gray-900"
+                  CONFIGS.Layout.fullCorverBook.isUse
+                    ? "text-white"
+                    : "text-gray-900"
                 } dark:text-white ${
                   CONFIGS.Story.isChapterHasUnderLine ? "underline" : ""
                 }`}
@@ -299,18 +302,13 @@ export function DefaultView({
                 animate={{ opacity: 1, x: 0 }}
                 transition={{ duration: 0.3, delay: 0.3 }}
               >
-                {ch.title}
+                {chapter.title}
               </motion.h2>
-            )}
 
-            <div
-              className={`space-y-4 text-lg sm:text-xl leading-normal ${
-                CONFIGS.Layout.fullCorverBook.isUse ? "text-white" : "text-gray-800"
-              } dark:text-gray-200 text-justify`}
-            >
-              {ch.body.split("\n").map((paragraph, index) => (
+              {chapter.content.split("\n").map((paragraph, index) => (
                 <motion.p
-                  key={`ch-${ci}-p-${index}`}
+                  key={index}
+                  className="mb-4"
                   initial={{ opacity: 0, y: 10 }}
                   animate={{ opacity: 1, y: 0 }}
                   transition={{ duration: 0.3, delay: 0.3 + index * 0.05 }}
@@ -319,8 +317,7 @@ export function DefaultView({
                 </motion.p>
               ))}
             </div>
-          </section>
-        ))}
+          ))}
       </motion.div>
 
       {/* ===== CTA Button ===== */}

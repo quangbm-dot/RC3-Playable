@@ -2,6 +2,7 @@ export interface Story {
   id: string;
   name: string;
   image: string;
+  chapters: Chapter[];
   chapter1: string;
   chapter2: string;
   chapter3: string;
@@ -22,6 +23,7 @@ export interface AppData {
 export interface StoryPath {
   name: string;
   image: string;
+  chapters: Chapter[];
   chapter1: string;
   chapter2: string;
   chapter3: string;
@@ -30,3 +32,8 @@ export interface StoryPath {
   storyTitle: string;
   blurb: string;
 } 
+
+interface Chapter {
+  title: string;
+  content: string;
+}

@@ -30,13 +30,16 @@ export function DefaultView({
   // const [wrapperClass, setWrapperClass] = useState("");
   const { scrollY } = useScroll();
 
+  console.log("alo");
+  
+
   useMotionValueEvent(scrollY, "change", (latest) => {
     if (latest >= 400) {
       setHeaderImage(story.titleImage);
-      setStoryTitleImage("hidden")
+      setStoryTitleImage("hidden");
     } else {
       setHeaderImage(story.image);
-      setStoryTitleImage("visible")
+      setStoryTitleImage("visible");
     }
   });
 
@@ -53,21 +56,20 @@ export function DefaultView({
 
   //#region SetV10Layout
   if (CONFIGS.Layout.V10_Layout.isUse) {
-
-  } CONFIGS.Layout.halfCoverBook.isUse = true;
+  }
+  CONFIGS.Layout.halfCoverBook.isUse = true;
 
   const progress = useTransform(scrollY, [0, 400], [0, 1]);
 
   // scale từ 0.45 -> 0
-  const ribbonScale = useSpring(
-    useTransform(progress, [0, 1], [0.3, 0]),
-    { damping: 20, stiffness: 100 }
-  );
+  const ribbonScale = useSpring(useTransform(progress, [0, 1], [0.3, 0]), {
+    damping: 20,
+    stiffness: 100,
+  });
 
   // offset cũng có thể chạy song song nếu muốn
   const ribbonX = useSpring(useTransform(progress, [0, 1], [-3, -12])); // ví dụ
   const ribbonY = useSpring(useTransform(progress, [0, 1], [-3, -6]));
-
 
   // const storyTitleScale = useSpring(
   //   useTransform(scrollY, [0, 400], [1, 0]),
@@ -78,8 +80,7 @@ export function DefaultView({
     <motion.div
       className={`min-h-screen w-screen
         ${CONFIGS.Layout.V10_Layout.isUse ? "bg-black" : "dark:bg-gray-900"}
-        ${CONFIGS.Layout.fullCorverBook.isUse ? "pt-[30vh]" : "pt-[50vh]"
-        }`}
+        ${CONFIGS.Layout.fullCorverBook.isUse ? "pt-[30vh]" : "pt-[50vh]"}`}
       initial={{ opacity: 0 }}
       animate={{ opacity: 1 }}
       exit={{ opacity: 0 }}
@@ -230,15 +231,20 @@ export function DefaultView({
                 style={{
                   scale: ribbonScale, // mượt theo scroll
                   x: ribbonX,
-                  y: ribbonY,      // nếu có
+                  y: ribbonY, // nếu có
                 }}
               />
             </div>
           )}
 
-          <div className={`absolute inset-0 bg-gradient-to-t 
-            ${CONFIGS.Layout.V10_Layout.isUse ? "from-black/100 via-black/10 to-black/30"
-              : "from-black/80 via-black/20 to-black/30"}`} />
+          <div
+            className={`absolute inset-0 bg-gradient-to-t 
+            ${
+              CONFIGS.Layout.V10_Layout.isUse
+                ? "from-black/100 via-black/10 to-black/30"
+                : "from-black/80 via-black/20 to-black/30"
+            }`}
+          />
 
           <motion.h1
             className="absolute bottom-0 left-0 right-0 text-3xl sm:text-5xl font-semibold text-center my-3 px-4 text-white"
@@ -257,13 +263,13 @@ export function DefaultView({
       }
       {/* Chapter Content */}
       <motion.div
-        className={`mx-auto max-w-3xl px-6 pb-40 z-10 pt-10 ${CONFIGS.Layout.fullCorverBook.isUse ? "relative text-white" : ""
-          }`}
+        className={`mx-auto max-w-3xl px-6 pb-40 z-10 pt-10 ${
+          CONFIGS.Layout.fullCorverBook.isUse ? "relative text-white" : ""
+        }`}
         initial={{ opacity: 0 }}
         animate={{ opacity: 1 }}
         transition={{ duration: 0.3, delay: 0.2 }}
       >
-
         {/* {console.log(story.blurb)} */}
         {CONFIGS.Layout.V10_Layout.isUse && (
           <div
@@ -282,7 +288,7 @@ export function DefaultView({
           </div>
         )}
 
-        {CONFIGS.Story.isShowChapterText && (
+        {/* {CONFIGS.Story.isShowChapterText && (
           <motion.h2
             className={`mb-6 text-3xl font-bold ${CONFIGS.Layout.fullCorverBook.isUse
               ? "text-white"
@@ -296,13 +302,45 @@ export function DefaultView({
             CHAPTER I
           
           </motion.h2>
-        )}
-
+        )} */}
         <div
-          className={`space-y-4 text-lg sm:text-xl leading-normal ${CONFIGS.Layout.fullCorverBook.isUse ? "text-white" : "text-gray-800"
-            } dark:text-gray-200 text-justify`}
+          className={`space-y-4 text-lg sm:text-xl leading-normal ${
+            CONFIGS.Layout.fullCorverBook.isUse ? "text-white" : "text-gray-800"
+          } dark:text-gray-200 text-justify`}
         >
-          {story.chapter1.split("\n").map((paragraph, index) => (
+          
+          {/* {story.chapters.map((chapter, chapterIndex) => (
+            <div key={chapterIndex}>
+              <motion.h2
+                className={`mb-6 text-3xl font-bold ${
+                  CONFIGS.Layout.fullCorverBook.isUse
+                    ? "text-white"
+                    : "text-gray-900"
+                } dark:text-white ${
+                  CONFIGS.Story.isChapterHasUnderLine ? "underline" : ""
+                }`}
+                initial={{ opacity: 0, x: -20 }}
+                animate={{ opacity: 1, x: 0 }}
+                transition={{ duration: 0.3, delay: 0.3 }}
+              >
+                {chapter.title}
+              </motion.h2>
+
+              {chapter.content.split("\n").map((paragraph, index) => (
+                <motion.p
+                  key={index}
+                  className="mb-4"
+                  initial={{ opacity: 0, y: 10 }}
+                  animate={{ opacity: 1, y: 0 }}
+                  transition={{ duration: 0.3, delay: 0.3 + index * 0.05 }}
+                >
+                  {paragraph}
+                </motion.p>
+              ))}
+            </div>
+          ))} */}
+
+          {/* {story.chapter1.split("\n").map((paragraph, index) => (
             <motion.p
               key={index}
               initial={{ opacity: 0, y: 10 }}
@@ -311,7 +349,7 @@ export function DefaultView({
             >
               {paragraph}
             </motion.p>
-          ))}
+          ))} */}
         </div>
       </motion.div>
 
@@ -339,7 +377,10 @@ export function DefaultView({
       >
         <motion.div
           onClick={onCallToAction}
-          className={clsx(styles.CTA_btns_inner, " px-8 sm:px-12 py-2 sm:py-4 text-xl sm:text-4xl font-semibold text-black bg-yellow-300 rounded-xl mx-6")}
+          className={clsx(
+            styles.CTA_btns_inner,
+            " px-8 sm:px-12 py-2 sm:py-4 text-xl sm:text-4xl font-semibold text-black bg-yellow-300 rounded-xl mx-6"
+          )}
           whileHover={{ scale: 1.05 }}
           whileTap={{ scale: 0.95 }}
         >

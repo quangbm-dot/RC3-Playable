@@ -13,6 +13,7 @@ export const Data_Ver7_01: AppData = {
             id: '1',
             name: '',
             image: SilentHowl.image,
+            chapters: SilentHowl.chapters,
             chapter1: SilentHowl.chapter1,
             chapter2: SilentHowl.chapter2,
             chapter3: SilentHowl.chapter3,
