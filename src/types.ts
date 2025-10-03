@@ -5,6 +5,8 @@ export interface Story {
   chapter1: string;
   chapter2: string;
   chapter3: string;
+  chapter4: string;
+  chapter5: string;
   titleImage: string;
   ribbon: string;
   storyTitle: string;
@@ -25,6 +27,8 @@ export interface StoryPath {
   chapter1: string;
   chapter2: string;
   chapter3: string;
+  chapter4: string;
+  chapter5: string;
   titleImage: string;
   ribbon: string;
   storyTitle: string;
