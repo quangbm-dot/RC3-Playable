@@ -1,4 +1,4 @@
-import {CrimsonWolfTheRejectedMate} from './data';
+import {MoonbornDominion} from './data';
 import type { AppData } from '../types';
 import Icon from "../assets/Icon/icon.png";
 
@@ -12,16 +12,16 @@ export const Data_Ver7_01: AppData = {
         {
             id: '1',
             name: '',
-            image: CrimsonWolfTheRejectedMate.image,
-            chapter1: CrimsonWolfTheRejectedMate.chapter1,
-            chapter2: CrimsonWolfTheRejectedMate.chapter2,
-            chapter3: CrimsonWolfTheRejectedMate.chapter3,
-            chapter4: CrimsonWolfTheRejectedMate.chapter4,
-            chapter5: CrimsonWolfTheRejectedMate.chapter5,
-            titleImage: CrimsonWolfTheRejectedMate.titleImage,
-            ribbon: CrimsonWolfTheRejectedMate.ribbon,
-            blurb: CrimsonWolfTheRejectedMate.blurb,
-            storyTitle: CrimsonWolfTheRejectedMate.storyTitle
+            image: MoonbornDominion.image,
+            chapter1: MoonbornDominion.chapter1,
+            chapter2: MoonbornDominion.chapter2,
+            chapter3: MoonbornDominion.chapter3,
+            chapter4: MoonbornDominion.chapter4,
+            chapter5: MoonbornDominion.chapter5,
+            titleImage: MoonbornDominion.titleImage,
+            ribbon: MoonbornDominion.ribbon,
+            blurb: MoonbornDominion.blurb,
+            storyTitle: MoonbornDominion.storyTitle
         }
         
     ],
