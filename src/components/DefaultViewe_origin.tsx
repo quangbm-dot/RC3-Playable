@@ -256,7 +256,7 @@ export function DefaultView({
       {
         //#region Chapter Content
       }
-      {/* Chapter Content */}
+      Chapter Content
       <motion.div
         className={`mx-auto max-w-3xl px-6 pb-40 z-10 pt-10 ${CONFIGS.Layout.fullCorverBook.isUse ? "relative text-white" : ""
           }`}

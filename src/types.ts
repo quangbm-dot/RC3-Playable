@@ -3,10 +3,6 @@ export interface Story {
   name: string;
   image: string;
   chapter1: string;
-  chapter2: string;
-  chapter3: string;
-  chapter4: string;
-  chapter5: string;
   titleImage: string;
   ribbon: string;
   storyTitle: string;
@@ -20,17 +16,9 @@ export interface AppData {
   titleText: string;
   stories: Story[];
 }
-
-export interface StoryPath {
-  name: string;
-  image: string;
-  chapter1: string;
-  chapter2: string;
-  chapter3: string;
-  chapter4: string;
-  chapter5: string;
-  titleImage: string;
-  ribbon: string;
-  storyTitle: string;
-  blurb: string;
-} 
+export type StoryPath = {
+  name: string,
+  image: string,
+  titleImage: string,
+  chapterText: string
+};

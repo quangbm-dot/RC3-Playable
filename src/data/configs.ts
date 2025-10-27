@@ -20,8 +20,8 @@ export class CONFIGS {
         },
         
         Options: {
-            isUseBgGradient: false,
-            isUseDarkMode: false,
+            isUseBgGradient: true,
+            isUseDarkMode: true,
             isHasNav: false,
             isUseBannerMode: false,
             isUseBtnZoomInOutAnim: true,
@@ -40,7 +40,7 @@ export class CONFIGS {
             isUse: false,
             isWordHightlight: false,
             isParagraphHightlight: true, 
-            isShowDarkModeBtn: false,
+            isShowDarkModeBtn: true,
             versions: [
                 {isUse: false},
                 {isUse: true},

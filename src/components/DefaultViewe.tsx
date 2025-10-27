@@ -7,6 +7,7 @@ import {
   useMotionValueEvent,
 } from "framer-motion";
 import "../styles/animations.css";
+import imgcontents from "../assets/v19_rc2/crimson-wolf-the-rejected-mate-img-3.png";
 import { CONFIGS } from "../data/configs";
 import { useState, useMemo } from "react";
 import clsx from "clsx";
@@ -85,7 +86,18 @@ export function DefaultView({
   if (CONFIGS.Layout.V10_Layout.isUse) {
     // giữ nguyên, nếu sau này cần set thêm
   }
+
   CONFIGS.Layout.halfCoverBook.isUse = true;
+
+  let pagePaddingTop = CONFIGS.Layout.halfCoverBook.isUse ? "pt-[50vh]" : "pt-[30vh]";
+  let CTAButtonOverlay = `from-black/100 via-black/80 to-black/10`;
+
+  if(CONFIGS.Layout.V18_Layout.isUse){
+    CONFIGS.Layout.halfCoverBook.isUse = false;
+    CTAButtonOverlay = `from-white/100 via-white/80 to-white/10`;
+    pagePaddingTop = "pt-[0]"
+  }
+
 
   const progress = useTransform(scrollY, [0, 400], [0, 1]);
 
@@ -123,7 +135,7 @@ export function DefaultView({
     <motion.div
       className={`min-h-screen w-screen
         ${CONFIGS.Layout.V10_Layout.isUse ? "bg-black" : "dark:bg-gray-900"}
-        ${CONFIGS.Layout.fullCorverBook.isUse ? "pt-[30vh]" : "pt-[50vh]"}
+        ${pagePaddingTop}
         `}
       initial={{ opacity: 0 }}
       animate={{ opacity: 1 }}
@@ -275,7 +287,7 @@ export function DefaultView({
 
 
         {/* QuangBM */}
-        <img src={story.image} alt="" />
+        <img src={imgcontents} alt="" />
 
         {/* Blurb */}
         {CONFIGS.Layout.V10_Layout.isUse && (
@@ -335,7 +347,8 @@ export function DefaultView({
       <motion.div
         className={clsx(
           styles.CTA_Button,
-          "fixed bottom-0 left-0 right-0 z-10 text-center bg-gradient-to-t from-black/100 via-black/80 to-black/10"
+          "fixed bottom-0 left-0 right-0 z-10 text-center bg-gradient-to-t",
+          CTAButtonOverlay
         )}
         style={
           CONFIGS.Layout.Options.isUseBannerMode
