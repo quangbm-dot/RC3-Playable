@@ -58,6 +58,8 @@ export function DefaultView({
   );
   const { scrollY } = useScroll();
 
+//  console.log("check");
+
   useMotionValueEvent(scrollY, "change", (latest) => {
     if (latest >= 400) {
       setHeaderImage(story.titleImage);
@@ -269,6 +271,12 @@ export function DefaultView({
         animate={{ opacity: 1 }}
         transition={{ duration: 0.3, delay: 0.2 }}
       >
+
+
+
+        {/* QuangBM */}
+        <img src={story.image} alt="" />
+
         {/* Blurb */}
         {CONFIGS.Layout.V10_Layout.isUse && (
           <div className="space-y-4 text-lg sm:text-xl leading-normal text-[#FDDD8E] text-justify mb-6">

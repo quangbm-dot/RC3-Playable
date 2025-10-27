@@ -21,10 +21,10 @@ export class CONFIGS {
         
         Options: {
             isUseBgGradient: false,
-            isUseDarkMode: true,
+            isUseDarkMode: false,
             isHasNav: false,
             isUseBannerMode: false,
-            isUseBtnZoomInOutAnim: false,
+            isUseBtnZoomInOutAnim: true,
         },
 
         fullCorverBook: {
@@ -40,15 +40,18 @@ export class CONFIGS {
             isUse: false,
             isWordHightlight: false,
             isParagraphHightlight: true, 
-            isShowDarkModeBtn: true,
+            isShowDarkModeBtn: false,
             versions: [
                 {isUse: false},
                 {isUse: true},
             ]
         },
         V10_Layout: {
-            isUse: true,
+            isUse: false,
 
+        },
+        V18_Layout: {
+            isUse: true,
         }
     }
 
@@ -59,7 +62,7 @@ export class CONFIGS {
      * @returns configs cho Story
      */
     static Story = {
-        isShowChapterText: true,
-        isChapterHasUnderLine: false,
+        isShowChapterText: false,
+        isChapterHasUnderLine: true,
     }
 }

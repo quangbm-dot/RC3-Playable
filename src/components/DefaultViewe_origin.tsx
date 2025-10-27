@@ -29,6 +29,7 @@ export function DefaultView({
   const [storyTitleImage, setStoryTitleImage] = useState("visible");
   // const [wrapperClass, setWrapperClass] = useState("");
   const { scrollY } = useScroll();
+  
 
   useMotionValueEvent(scrollY, "change", (latest) => {
     if (latest >= 400) {

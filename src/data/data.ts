@@ -1,7 +1,7 @@
 // import CrimsonWolfTheRejectedMateImg from "../assets/v17_rc2/crimson-wolf-the-rejected-mate-remove.png";
 // import CrimsonWolfTheRejectedMateTitleImg from "../assets/v17_rc2/crimson-wolf-the-rejected-mate-remove-banner.png";
-import TheCrimsonWolfCharmImg from "../assets/v17_rc2/the-crimson-wolf-charm-remove.png";
-import TheCrimsonWolfCharmTitleImg from "../assets/v17_rc2/the-crimson-wolf-charm-remove-banner.png";
+import TheCrimsonWolfCharmImg from "../assets/v18_rc2/the-crimson-wolf-charm-remove-v2.png";
+import TheCrimsonWolfCharmTitleImg from "../assets/v18_rc2/the-crimson-wolf-charm-remove-banner-v2.png";
 // import RequiemOfTheMoonWolfImg from "../assets/v17_rc2/requiem-of-the-moon-wolf-remove.png";
 // import RequiemOfTheMoonWolfTitleImg from "../assets/v17_rc2/requiem-of-the-moon-wolf-remove-banner.png";
 // import MoonbornDominionImg from "../assets/v17_rc2/moonborn-dominion-remove.png";
