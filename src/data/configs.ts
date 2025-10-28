@@ -21,7 +21,7 @@ export class CONFIGS {
         
         Options: {
             isUseBgGradient: true,
-            isUseDarkMode: true,
+            isUseDarkMode: false,
             isHasNav: false,
             isUseBannerMode: false,
             isUseBtnZoomInOutAnim: true,

@@ -26,6 +26,8 @@ export function DarkModeProvider({ children }: { children: ReactNode }) {
   });
 
   useEffect(() => {
+    console.log(darkMode);
+    
     const root = document.documentElement;
     root.classList.toggle("dark", darkMode);
     root.classList.toggle("light", !darkMode);

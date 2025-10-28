@@ -7,7 +7,7 @@ import {
   useMotionValueEvent,
 } from "framer-motion";
 import "../styles/animations.css";
-import imgcontents from "../assets/v19_rc2/crimson-wolf-the-rejected-mate-img-3.png";
+import imgcontents from "../assets/v20_rc2/crimson-wolf-the-rejected-mate-remove-v6.png";
 import { CONFIGS } from "../data/configs";
 import { useState, useMemo } from "react";
 import clsx from "clsx";
