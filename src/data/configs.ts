@@ -18,10 +18,10 @@ export class CONFIGS {
             default: false,
             Merriweather: true,
         },
-        
+
         Options: {
             isUseBgGradient: true,
-            isUseDarkMode: false,
+            isUseDarkMode: true,
             isHasNav: false,
             isUseBannerMode: false,
             isUseBtnZoomInOutAnim: true,
@@ -39,11 +39,11 @@ export class CONFIGS {
             refUrl: "https://heavy-byte-03094827.figma.site/",
             isUse: false,
             isWordHightlight: false,
-            isParagraphHightlight: true, 
+            isParagraphHightlight: true,
             isShowDarkModeBtn: true,
             versions: [
-                {isUse: false},
-                {isUse: true},
+                { isUse: false },
+                { isUse: true },
             ]
         },
         V10_Layout: {

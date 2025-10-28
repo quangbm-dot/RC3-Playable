@@ -58,6 +58,10 @@ export function DefaultView({
     "visible"
   );
   const { scrollY } = useScroll();
+  let wrapperClassList: string = "";
+  let textColorClassList: string = "";
+    let pagePaddingTop = CONFIGS.Layout.halfCoverBook.isUse ? "pt-[50vh]" : "pt-[30vh]";
+  let CTAButtonOverlay = `from-black/100 via-black/80 to-black/10`;
 
 //  console.log("check");
 
@@ -87,14 +91,24 @@ export function DefaultView({
     // giữ nguyên, nếu sau này cần set thêm
   }
 
+
+  // #region DarkmodeClassList
+  if(CONFIGS.Layout.Options.isUseDarkMode) {
+    CONFIGS.Layout.V10_Layout.isUse ? "bg-black" : "light:bg-gray-900";
+    textColorClassList = "text-white"
+  } else {
+    wrapperClassList = "bg-white";
+    textColorClassList = "text-gray-800";
+    CTAButtonOverlay = `from-white/100 via-white/80 to-white/10`;
+  }
+
+
   CONFIGS.Layout.halfCoverBook.isUse = true;
 
-  let pagePaddingTop = CONFIGS.Layout.halfCoverBook.isUse ? "pt-[50vh]" : "pt-[30vh]";
-  let CTAButtonOverlay = `from-black/100 via-black/80 to-black/10`;
+
 
   if(CONFIGS.Layout.V18_Layout.isUse){
     CONFIGS.Layout.halfCoverBook.isUse = false;
-    CTAButtonOverlay = `from-white/100 via-white/80 to-white/10`;
     pagePaddingTop = "pt-[0]"
   }
 
@@ -134,7 +148,7 @@ export function DefaultView({
   return (
     <motion.div
       className={`min-h-screen w-screen
-        ${CONFIGS.Layout.V10_Layout.isUse ? "bg-black" : "dark:bg-gray-900"}
+        ${wrapperClassList}
         ${pagePaddingTop}
         `}
       initial={{ opacity: 0 }}
@@ -325,7 +339,7 @@ export function DefaultView({
 
             <div
               className={`space-y-4 text-lg sm:text-xl leading-normal ${
-                CONFIGS.Layout.fullCorverBook.isUse ? "text-white" : "text-gray-800"
+                textColorClassList
               } dark:text-gray-200 text-justify`}
             >
               {ch.body.split("\n").map((paragraph, index) => (
