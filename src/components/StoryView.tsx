@@ -229,7 +229,7 @@ export function StoryView({
                        story.chapters.map((chapter, chapterIndex) => (
             <div key={chapterIndex}>
               <motion.h2
-                className={`mb-6 text-3xl font-bold ${
+                className={`mb-6 text-2xl font-bold ${
                   CONFIGS.Layout.fullCorverBook.isUse
                     ? "text-white"
                     : "text-gray-900"

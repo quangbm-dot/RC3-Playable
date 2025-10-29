@@ -1,4 +1,4 @@
-import {SilentHowl} from './data';
+import {TheCrimsonWolfCharm} from './data';
 import type { AppData } from '../types';
 import Icon from "../assets/Icon/icon.png";
 
@@ -12,17 +12,17 @@ export const Data_Ver7_01: AppData = {
         {
             id: '1',
             name: '',
-            image: SilentHowl.image,
-            chapters: SilentHowl.chapters,
-            chapter1: SilentHowl.chapter1,
-            chapter2: SilentHowl.chapter2,
-            chapter3: SilentHowl.chapter3,
-            titleImage: SilentHowl.titleImage,
-            ribbon: SilentHowl.ribbon,
-            blurb: SilentHowl.blurb,
-            storyTitle: SilentHowl.storyTitle,
-            imageTextRemove: SilentHowl.imageTextRemove,
-            bannerText: SilentHowl.bannerText,
+            image: TheCrimsonWolfCharm.image,
+            chapters: TheCrimsonWolfCharm.chapters,
+            chapter1: TheCrimsonWolfCharm.chapter1,
+            chapter2: TheCrimsonWolfCharm.chapter2,
+            chapter3: TheCrimsonWolfCharm.chapter3,
+            titleImage: TheCrimsonWolfCharm.titleImage,
+            ribbon: TheCrimsonWolfCharm.ribbon,
+            blurb: TheCrimsonWolfCharm.blurb,
+            storyTitle: TheCrimsonWolfCharm.storyTitle,
+            imageTextRemove: TheCrimsonWolfCharm.imageTextRemove,
+            bannerText: TheCrimsonWolfCharm.bannerText,
         }
         
     ],
