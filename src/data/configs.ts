@@ -19,6 +19,7 @@ export class CONFIGS {
             isUseDarkMode: false,
             isHasNav: false,
             isUseBannerMode: false,
+            isUseBtnZoomInOutAnim: true,
         },
 
         fullCorverBook: {
