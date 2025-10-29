@@ -282,7 +282,7 @@ export function StoryView({
       >
         <motion.div
           onClick={onCallToAction}
-          className=" px-8 sm:px-12 py-2 sm:py-4 text-xl sm:text-4xl font-semibold text-black bg-yellow-300 rounded-xl mx-6"
+          className=" px-8 sm:px-12 py-2 sm:py-4 text-xl sm:text-4xl font-black text-black bg-yellow-300 rounded-xl mx-6"
           whileHover={{ scale: 1.05 }}
           whileTap={{ scale: 0.95 }}
         >
