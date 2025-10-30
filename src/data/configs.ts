@@ -47,11 +47,11 @@ export class CONFIGS {
             ]
         },
         V10_Layout: {
-            isUse: false,
+            isUse: true,
 
         },
         V18_Layout: {
-            isUse: true,
+            isUse: false,
         }
     }
 
