@@ -1,19 +1,23 @@
 /**
- * build-inline.cjs — Multi-story playable build inliner
+ * build-inline.cjs — Multi-story playable build inliner (final version)
  * Usage:
- *   node build-inline.cjs unity
- *   node build-inline.cjs tiktok
- *   node build-inline.cjs ironsource
+ *   node build-inline.cjs unity ./dist/ahihi
+ *   node build-inline.cjs tiktok ./dist/ahehe
+ *
+ * Nếu không truyền path, mặc định là ./dist/
  */
 
 const fs = require("fs");
 const path = require("path");
 
-// === PATH SETUP ===
-const buildPathReact = "./dist/";
+// === ARGUMENTS ===
+const args = process.argv.slice(2);
+const adsNetwork = args[0] || "google";
+const buildPathReact = args[1] || "./dist/"; // 🟢 thư mục dist/story cụ thể
 const buildPathTarget = "./build/";
 const pluginDir = "./plugin-ads/";
 
+// === SDK PATHS ===
 const paths = {
   exiapi: `${pluginDir}/exitapi.js`,
   dapi: `${pluginDir}/dapi.js`,
@@ -23,40 +27,49 @@ const paths = {
   ironsource: `${pluginDir}/ironsource_api.js`,
 };
 
-// === ARGUMENTS ===
-const args = process.argv.slice(2);
-const adsNetwork = args[0] || "google";
-
-console.log(`📦 Building inline HTML for ads network: ${adsNetwork}\n`);
-
-// === MAIN ===
+// === MAIN ENTRY ===
 (async function main() {
-  if (!fs.existsSync(buildPathTarget))
-    fs.mkdirSync(buildPathTarget, { recursive: true });
+  console.log(`📦 Building inline HTML for ads network: ${adsNetwork}`);
+  console.log(`📂 Scanning folder: ${buildPathReact}\n`);
 
-  // Tìm toàn bộ .html trong dist (bao gồm subfolder)
+  if (!fs.existsSync(buildPathReact)) {
+    console.log(`❌ Folder not found: ${buildPathReact}`);
+    process.exit(1);
+  }
+
+  if (!fs.existsSync(buildPathTarget)) {
+    fs.mkdirSync(buildPathTarget, { recursive: true });
+  }
+
+  // 🔍 Tìm toàn bộ .html trong thư mục dist/story hiện tại
   const htmlFiles = findAllHtmlFiles(buildPathReact);
 
   if (!htmlFiles.length) {
-    console.log("❌ No HTML files found in ./dist/");
+    console.log("❌ No HTML files found.");
     return;
   }
 
   console.log(`Found ${htmlFiles.length} HTML files:`);
-  htmlFiles.forEach(f => console.log(" -", f));
+  htmlFiles.forEach((f) => console.log(" -", f));
   console.log();
 
   for (const filePath of htmlFiles) {
+    const storyFolder = path.basename(path.dirname(filePath));
     const storyName = path.basename(filePath, ".html");
-    const outputPath = path.join(buildPathTarget, `${storyName}_${adsNetwork}.html`);
+    const outputPath = path.join(buildPathTarget, `${storyFolder}_${adsNetwork}.html`);
+
+    console.log(`🧩 Processing ${storyFolder}/${storyName}.html`);
 
     let html = await fs.promises.readFile(filePath, "utf8");
 
-    // 🧹 Clean up CSS links
+    // 🧹 Clean up <link ... />
     html = html.replace(/<link(.+?)\/>/gs, "");
 
-    // 🔤 Fix charset + viewport
-    html = html.replace(/<meta\s+charset=["'][^"']*["']\s*\/?>/gi, '<meta charset="UTF-8" />');
+    // 🔤 Ensure charset & viewport
+    html = html.replace(
+      /<meta\s+charset=["'][^"']*["']\s*\/?>/gi,
+      '<meta charset="UTF-8" />'
+    );
     if (html.match(/<meta\s+name=["']viewport["'][^>]*>/i)) {
       html = html.replace(
         /<meta\s+name=["']viewport["'][^>]*>/i,
@@ -69,34 +82,34 @@ console.log(`📦 Building inline HTML for ads network: ${adsNetwork}\n`);
       );
     }
 
-    // 🧩 Thêm SDK tương ứng với mạng ads
+    // 🧩 Add ad network scripts
     if (adsNetwork === "google") {
-      console.log(`[${storyName}] + Google ExitAPI`);
+      console.log(`   + Google ExitAPI`);
       html = await addScript(html, paths.exiapi);
     }
 
     if (adsNetwork === "ironsource") {
-      console.log(`[${storyName}] + IronSource DAPI & ironsource_api`);
+      console.log(`   + IronSource DAPI & ironsource_api`);
       html = await addScript(html, paths.dapi);
       html = await addScript(html, paths.ironsource);
     }
 
     if (adsNetwork === "unity" || adsNetwork === "applovin") {
-      console.log(`[${storyName}] + Fix MRAID`);
+      console.log(`   + Fix MRAID for ${adsNetwork}`);
       html = await addScript(html, paths.fixmraid);
     }
 
     if (adsNetwork === "mindwork") {
-      console.log(`[${storyName}] + MindworkAPI`);
+      console.log(`   + MindworkAPI`);
       html = await addScript(html, paths.mindwork);
     }
 
     if (adsNetwork === "tiktok") {
-      console.log(`[${storyName}] + TikTok SDK`);
+      console.log(`   + TikTok SDK`);
       html = await addScript(html, paths.tiktok, "body");
     }
 
-    // 🧠 Inject custom playable wrapper script
+    // 🧠 Inject playable wrapper
     html = await addInlineScript(
       html,
       `${injectCustomScript.toString()};injectCustomScript();`,
@@ -145,20 +158,20 @@ async function addInlineScript(html, scriptContent, tag = "head") {
   );
 }
 
-// === CUSTOM SCRIPT INJECTION (unchanged) ===
+// === CUSTOM SCRIPT INJECTION ===
 function injectCustomScript() {
   setTimeout(window.boot, 1);
   window.CustomCreateScript = function () {
     var s = document.createElement("script");
-    s.removeEventListener = function () {};
+    s.removeEventListener = function () { };
     s.addEventListener = function (eventName, cb) {
       this.src = "";
       if (eventName === "load") setTimeout(() => cb && cb(), 10);
     };
     return s;
   };
-  var x = (window.CustomXMLHttpRequest = function () {});
-  x.prototype.send = function () {};
+  var x = (window.CustomXMLHttpRequest = function () { });
+  x.prototype.send = function () { };
   x.prototype.open = function (method, url) {
     const self = this;
     this.status = 200;
@@ -181,7 +194,7 @@ function injectCustomScript() {
         c.charCodeAt(0)
       ).buffer;
   };
-  x.prototype.setRequestHeader = function () {};
+  x.prototype.setRequestHeader = function () { };
   x.prototype.send = function () {
     this.isloaded && this.onload && this.onload();
   };
