@@ -15,7 +15,7 @@ export class CONFIGS {
      */
     static Layout = {
         Font: {
-            default: false,
+            default: true,
             Merriweather: true,
         },
 

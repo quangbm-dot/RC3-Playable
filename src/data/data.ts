@@ -1,9 +1,9 @@
 
-import TheCrimsonWolfCharmImg from "../assets/v23_rc2/crimson-wolf-the-rejected-mate-cover.png";
-import TheCrimsonWolfCharmTitleImg from "../assets/v23_rc2/the-crimson-wolf-charm-remove-banner.png";
+import TheCrimsonWolfCharmImg from "../assets/v27_rc2/the-crimson-wolf-charm-cover.png";
+import TheCrimsonWolfCharmTitleImg from "../assets/v27_rc2/the-crimson-wolf-charm-remove-banner-v2.png";
 
 import ribbonImg from "../assets/assest_v11/ribbon_1.png";
-import storyTitleImg from "../assets/v23_rc2/the-crimson-wolf-charm-text.png"
+import storyTitleImg from "../assets/v27_rc2/the-crimson-wolf-charm-remove-text-v2.png"
 import type { StoryPath } from "./types";
 
 // export const TheCrimsonWolfCharm: StoryPath = {
@@ -37,41 +37,36 @@ export const TheCrimsonWolfCharm: StoryPath = {
     name: "The Crimson Wolf Charm",
     image: TheCrimsonWolfCharmImg,
     titleImage: TheCrimsonWolfCharmTitleImg,
-    chapterText: `
-“Run” - Run fast, almost to the main road!
-I could hear the engines roaring behind me.
-I crashed through the dense bushes, my breath racing, heart pounding like thunder. The Frosthaven scouts were closing in, their voices sharp in the night, pushing me forward. I clutched the Crimson Wolf Charm tightly to my chest, its warmth pulsing like a second heartbeat, guiding me through the shadows.
+    chapterText: `“So that’s it!”  
+“I thought you were generous with your love, Stephen.”  
+Mona had waited for a title, a promise — something real.  
+He’d sworn it. Vowed it.  
+He’d peeled away every barrier between them…  
+Until the moment she let her guard down completely, lost in the heat of the night — he walked away.
+Mona said
+“When my hands held you tight, when our breaths synced in rhythm — what did you promise me? Do you even remember?”  
+“When you traced every inch of me with that wild hunger, that intoxicating scent — what did you swear then?”  
 
-“I can’t stop now,” I told myself, thinking of my parents, my little sister, and the Redwood pack-home felt so far away.
-Suddenly, I slipped on the wet leaves, my body tumbling forward-straight into a strong, steady figure standing like a guardian in the dark. A firm hand caught my shoulder, pulling me upright, the warmth spreading through me like sunlight.
+A cold smirk curled Stephen’s lips.  
+“We were just… mutually beneficial, Mona.”  
+“What more did you expect from me?”  
+“I came when you needed. I left when I wanted. Didn’t we both get what we came for?”  
 
-“Mona?!” the voice I knew so well gasped.
-I looked up into "Stephen’s gray eyes", glowing under the moonlight-eyes I’d dreamed of for so long. The Alpha’s son of Redwood stood before me, his presence a wall between me and the danger.
+Her chest tightened. Rage choked her.  
+Mona clenched the Crimson Wolf Charm in her fist.  
+A red glow pulsed from the charm — it knew everything that had happened to its owner.  
 
-“Stephen…" I whispered, relief flooding my voice.
-“They’re coming-the "Frosthaven scouts!” I urged, glancing back as distant shouts echoed closer.
+Bare shoulders. A single tear. The air grew colder.  
+Mona walked alone… but a cryptic smile played on her lips.  
+“You can leave, Stephen.  
+But your heart? It’s already in the palm of my hand.”  
 
-He pulled me into a hidden hollow tree, shielded by thick roots and soft moss.
-“Stay close,” he whispered, voice low and calm, guiding me into the safety of the shadows.
+She gently squeezed the Crimson Wolf.  
 
-We pressed together in the quiet, his breath warm against my ear. The scouts’ voices drifted near  
-“Wolf scent… this way?” one muttered.
-“Keep moving,” another barked, their footsteps fading into the rustle of leaves.
-
-Only when silence returned did I exhale, the charm glowing softly between us.
-Stephen’s eyes searched mine, full of worry and something deeper.
-“What are you doing out here, Mona?” he asked, voice gentle.
-I told him: lost during the hunt, found the charm, and now running from Frosthaven.
-His jaw tightened, but his hand stayed steady on mine.
-
-“I won’t let them take you,” he said, voice firm.
-I looked at him, hope rising like dawn.
-“Stephen… us…” I whispered, eyes asking the question my heart already knew.
-
-Before he could answer, a powerful call rang from the woods
-“Stephen! Your father summons you!”
-He stood, pulling me up with him, the charm flaring red like a vow.
-In that moment, he leaned close and whispered…
+From the opposite direction —  
+Stephen winced, clutching his chest.  
+“What’s happening… my heart…”  
+“Mona… what have you done to me…?”
 🎉 Discover the full story in "The Crimson Wolf Charm!"`,
 blurb: ``,
     ribbonImg: ribbonImg,
