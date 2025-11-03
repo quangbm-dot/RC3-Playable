@@ -1,224 +1,188 @@
-const path = require("path");
-const fs = require("fs");
+/**
+ * build-inline.cjs — Multi-story playable build inliner
+ * Usage:
+ *   node build-inline.cjs unity
+ *   node build-inline.cjs tiktok
+ *   node build-inline.cjs ironsource
+ */
 
+const fs = require("fs");
+const path = require("path");
+
+// === PATH SETUP ===
 const buildPathReact = "./dist/";
 const buildPathTarget = "./build/";
-const exiapiPath = "./plugin-ads/exitapi.js";
-const dapiPath = "./plugin-ads/dapi.js";
-const mraidFixPath = "./plugin-ads/fixmraid.js";
-const mindworkApiPath = "./plugin-ads/mindworkapi.js";
-const tiktokApiPath = "./plugin-ads/playable-sdk.js";
-const ironsourceApiPath = "./plugin-ads/ironsource_api.js";
+const pluginDir = "./plugin-ads/";
 
-let args = process.argv.slice(2);
-let adsNetwork;
-if (typeof args[0] == undefined) {
-  adsNetwork = "google";
-} else {
-  adsNetwork = args[0];
-}
+const paths = {
+  exiapi: `${pluginDir}/exitapi.js`,
+  dapi: `${pluginDir}/dapi.js`,
+  fixmraid: `${pluginDir}/fixmraid.js`,
+  mindwork: `${pluginDir}/mindworkapi.js`,
+  tiktok: `${pluginDir}/playable-sdk.js`,
+  ironsource: `${pluginDir}/ironsource_api.js`,
+};
 
-console.log(`Build html file for ads network ${adsNetwork}\n`);
+// === ARGUMENTS ===
+const args = process.argv.slice(2);
+const adsNetwork = args[0] || "google";
 
-buildInlineHTML();
+console.log(`📦 Building inline HTML for ads network: ${adsNetwork}\n`);
 
-async function buildInlineHTML() {
+// === MAIN ===
+(async function main() {
   if (!fs.existsSync(buildPathTarget))
     fs.mkdirSync(buildPathTarget, { recursive: true });
 
-  let htmlFileContent = await fs.promises.readFile(
-    `${buildPathReact}index.html`,
-    "utf8"
-  );
-  // Remove CSS & favicon
-  htmlFileContent = htmlFileContent.replace(/<link(.+?)\/>/gs, "");
+  // Tìm toàn bộ .html trong dist (bao gồm subfolder)
+  const htmlFiles = findAllHtmlFiles(buildPathReact);
 
-  // Đảm bảo chỉ còn 1 thẻ <meta charset="UTF-8" />
-  htmlFileContent = htmlFileContent.replace(
-    /<meta\s+charset=["'][^"']*["']\s*\/?>/gi,
-    '<meta charset="UTF-8" />'
-  );
-
-  // Thay thế nội dung thẻ viewport nếu có
-  if (htmlFileContent.match(/<meta\s+name=["']viewport["'][^>]*>/i)) {
-    htmlFileContent = htmlFileContent.replace(
-      /<meta\s+name=["']viewport["'][^>]*>/i,
-      `<meta name="viewport" content="width=device-width,user-scalable=no,initial-scale=1.0, minimum-scale=1.0,maximum-scale=1.0"/>`
-    );
-  } else {
-    // Nếu không có thì thêm ngay sau <meta charset>
-    htmlFileContent = htmlFileContent.replace(
-      /(<meta\s+charset=["'][^"']*["']\s*\/?>)/i,
-      `$1\n<meta name="viewport" content="width=device-width,user-scalable=no,initial-scale=1.0, minimum-scale=1.0,maximum-scale=1.0"/>`
-    );
+  if (!htmlFiles.length) {
+    console.log("❌ No HTML files found in ./dist/");
+    return;
   }
 
-  if (adsNetwork == "google") {
-    console.log(`--- Add google ads script`);
-    // htmlFileContent = await addScriptSourceToHTML(htmlFileContent, 'https://tpc.googlesyndication.com/pagead/gadgets/html5/api/exitapi.js', 'head')
+  console.log(`Found ${htmlFiles.length} HTML files:`);
+  htmlFiles.forEach(f => console.log(" -", f));
+  console.log();
 
-    let dapiContent = await fs.promises.readFile(`${exiapiPath}`, "utf8");
-    htmlFileContent = await addScriptContentToHTML(
-      htmlFileContent,
-      dapiContent
-    );
-  }
+  for (const filePath of htmlFiles) {
+    const storyName = path.basename(filePath, ".html");
+    const outputPath = path.join(buildPathTarget, `${storyName}_${adsNetwork}.html`);
 
-  if (adsNetwork == "ironsource") {
-    console.log(`--- Add ironsources ads script`);
-    let dapiContent = await fs.promises.readFile(`${dapiPath}`, "utf8");
-    htmlFileContent = await addScriptContentToHTML(
-      htmlFileContent,
-      dapiContent
-    );
-    let apiContent2 = await fs.promises.readFile(
-      `${ironsourceApiPath}`,
-      "utf8"
-    );
-    htmlFileContent = await addScriptContentToHTML(
-      htmlFileContent,
-      apiContent2
-    );
-  }
+    let html = await fs.promises.readFile(filePath, "utf8");
 
-  if (adsNetwork == "unity" || adsNetwork == "applovin") {
-    console.log(`--- Fix mraid For Unity & Applovin script`);
-    let mraidFixContent = await fs.promises.readFile(`${mraidFixPath}`, "utf8");
-    htmlFileContent = await addScriptContentToHTML(
-      htmlFileContent,
-      mraidFixContent
-    );
-  }
+    // 🧹 Clean up CSS links
+    html = html.replace(/<link(.+?)\/>/gs, "");
 
-  if (adsNetwork == "mindwork") {
-    console.log(`--- Add mindwork ads script`);
-    let apiContent = await fs.promises.readFile(`${mindworkApiPath}`, "utf8");
-    htmlFileContent = await addScriptContentToHTML(htmlFileContent, apiContent);
-  }
+    // 🔤 Fix charset + viewport
+    html = html.replace(/<meta\s+charset=["'][^"']*["']\s*\/?>/gi, '<meta charset="UTF-8" />');
+    if (html.match(/<meta\s+name=["']viewport["'][^>]*>/i)) {
+      html = html.replace(
+        /<meta\s+name=["']viewport["'][^>]*>/i,
+        `<meta name="viewport" content="width=device-width,user-scalable=no,initial-scale=1.0,minimum-scale=1.0,maximum-scale=1.0"/>`
+      );
+    } else {
+      html = html.replace(
+        /(<meta\s+charset=["'][^"']*["']\s*\/?>)/i,
+        `$1\n<meta name="viewport" content="width=device-width,user-scalable=no,initial-scale=1.0,minimum-scale=1.0,maximum-scale=1.0"/>`
+      );
+    }
 
-  if (adsNetwork == "tiktok") {
-    console.log(`--- Add tiktok ads script`);
-    let apiContent = await fs.promises.readFile(`${tiktokApiPath}`, "utf8");
-    htmlFileContent = await addScriptContentToHTML(
-      htmlFileContent,
-      apiContent,
+    // 🧩 Thêm SDK tương ứng với mạng ads
+    if (adsNetwork === "google") {
+      console.log(`[${storyName}] + Google ExitAPI`);
+      html = await addScript(html, paths.exiapi);
+    }
+
+    if (adsNetwork === "ironsource") {
+      console.log(`[${storyName}] + IronSource DAPI & ironsource_api`);
+      html = await addScript(html, paths.dapi);
+      html = await addScript(html, paths.ironsource);
+    }
+
+    if (adsNetwork === "unity" || adsNetwork === "applovin") {
+      console.log(`[${storyName}] + Fix MRAID`);
+      html = await addScript(html, paths.fixmraid);
+    }
+
+    if (adsNetwork === "mindwork") {
+      console.log(`[${storyName}] + MindworkAPI`);
+      html = await addScript(html, paths.mindwork);
+    }
+
+    if (adsNetwork === "tiktok") {
+      console.log(`[${storyName}] + TikTok SDK`);
+      html = await addScript(html, paths.tiktok, "body");
+    }
+
+    // 🧠 Inject custom playable wrapper script
+    html = await addInlineScript(
+      html,
+      `${injectCustomScript.toString()};injectCustomScript();`,
       "body"
     );
+
+    html = html.replace(/<\/script><script>/g, ";");
+
+    await fs.promises.writeFile(outputPath, html, "utf8");
+    console.log(`✅ Created: ${outputPath}\n`);
   }
 
-  htmlFileContent = await addScriptContentToHTML(
-    htmlFileContent,
-    `${injectCustomScript.toString()};injectCustomScript();`,
-    "body"
-  );
-  htmlFileContent = htmlFileContent.replace(/<\/script><script>/g, ";");
+  console.log("🎉 All stories processed successfully!\n");
+})();
 
-  // add this to the end to increase confusion while reading html file
-  //htmlFileContent = await addScriptContentToHTML(htmlFileContent, await bundleAssetToScript(), 'body')
-
-  console.log("\n");
-
-  htmlFileContent = htmlFileContent.replace(/<\/script><script>/g, ";");
-  await fs.promises.writeFile(
-    `${buildPathTarget}index_${adsNetwork}.html`,
-    htmlFileContent,
-    "utf8"
-  );
-  console.log(`Output saved to: ${buildPathTarget}index_${adsNetwork}.html`);
-
-  // const minifyOptions = {
-  //     html: {
-  //         removeOptionalTags: false
-  //     },
-  // };
-  // const minifyFileContent = await minify(`${buildPathTarget}index-full.html`, minifyOptions)
-
-  // await fs.promises.writeFile(`${buildPathTarget}index.html`, minifyFileContent, 'utf8');
-  // console.log(`Minify File saved to: ${buildPathTarget}index.html (${await formatBytes(minifyFileContent.length)})`)
+// === HELPERS ===
+function findAllHtmlFiles(dir) {
+  const results = [];
+  const list = fs.readdirSync(dir);
+  for (const file of list) {
+    const filePath = path.join(dir, file);
+    const stat = fs.statSync(filePath);
+    if (stat && stat.isDirectory()) {
+      results.push(...findAllHtmlFiles(filePath)); // recursive
+    } else if (file.endsWith(".html")) {
+      results.push(filePath);
+    }
+  }
+  return results;
 }
 
+async function addScript(html, scriptPath, tag = "head") {
+  if (!fs.existsSync(scriptPath)) return html;
+  const content = await fs.promises.readFile(scriptPath, "utf8");
+  return addInlineScript(html, content, tag);
+}
+
+async function addInlineScript(html, scriptContent, tag = "head") {
+  const lastIndex = html.lastIndexOf(`</${tag}>`);
+  if (lastIndex === -1)
+    return html + `<script>${scriptContent}</script>`;
+  return (
+    html.substring(0, lastIndex) +
+    `<script>${scriptContent}</script>` +
+    html.substring(lastIndex)
+  );
+}
+
+// === CUSTOM SCRIPT INJECTION (unchanged) ===
 function injectCustomScript() {
   setTimeout(window.boot, 1);
-
   window.CustomCreateScript = function () {
-    var scriptElement = document.createElement("script");
-    scriptElement.removeEventListener = function () {};
-    scriptElement.addEventListener = function (eventName, cb) {
+    var s = document.createElement("script");
+    s.removeEventListener = function () {};
+    s.addEventListener = function (eventName, cb) {
       this.src = "";
-      if (eventName === "load")
-        setTimeout(() => {
-          cb && cb();
-        }, 10);
+      if (eventName === "load") setTimeout(() => cb && cb(), 10);
     };
-    return scriptElement;
+    return s;
   };
-
-  var xmlHttp = (window.CustomXMLHttpRequest = function () {});
-  xmlHttp.prototype.send = function () {};
-  xmlHttp.prototype.open = function (method, url) {
+  var x = (window.CustomXMLHttpRequest = function () {});
+  x.prototype.send = function () {};
+  x.prototype.open = function (method, url) {
     const self = this;
     this.status = 200;
     this.url = url;
     this.isloaded = true;
-
-    const jsonExtension = url.match(/\.(json)(\?[a-z0-9=&.]+)?$/);
-    const imageExtension = url.match(
-      /\.(jpe?g|png|svg|bmp|gif)(\?[a-z0-9=&.]+)?$/
-    );
-    const audioExtension = url.match(/\.(wav|mp3|ogg)(\?[a-z0-9=&.]+)?$/);
-
-    if (jsonExtension) {
-      this.response = atob(window.bundleAsset[url]);
-    } else if (imageExtension) {
+    const json = url.match(/\.(json)(\?.+)?$/);
+    const img = url.match(/\.(jpe?g|png|svg|bmp|gif)(\?.+)?$/);
+    const aud = url.match(/\.(wav|mp3|ogg)(\?.+)?$/);
+    if (json) this.response = atob(window.bundleAsset[url]);
+    else if (img) {
       this.isloaded = false;
       fetch(window.bundleAsset[url])
-        .then((res) => res.blob())
-        .then((res) => {
-          self.response = res;
+        .then((r) => r.blob())
+        .then((r) => {
+          self.response = r;
           self.onload && self.onload();
         });
-    } else if (audioExtension) {
+    } else if (aud)
       this.response = Uint8Array.from(atob(window.bundleAsset[url]), (c) =>
         c.charCodeAt(0)
       ).buffer;
-    }
   };
-  xmlHttp.prototype.setRequestHeader = function () {};
-  xmlHttp.prototype.send = function () {
+  x.prototype.setRequestHeader = function () {};
+  x.prototype.send = function () {
     this.isloaded && this.onload && this.onload();
   };
-}
-async function addScriptToHTML(htmlFileContent, scriptPath, htmlTag = "head") {
-  const scriptContent = await fs.promises.readFile(scriptPath, "utf8");
-  return addScriptContentToHTML(htmlFileContent, scriptContent, htmlTag);
-}
-async function addScriptContentToHTML(
-  htmlFileContent,
-  scriptContent,
-  htmlTag = "head",
-  scriptTag = "script"
-) {
-  // console.log(`Add ${scriptTag} to HTML <${htmlTag}>: ` + (scriptContent.substr(0, 50)))
-  const lastIndex = htmlFileContent.lastIndexOf(`</${htmlTag}>`);
-  return `${htmlFileContent.substr(
-    0,
-    lastIndex
-  )}<${scriptTag}>${scriptContent}</${scriptTag}>${htmlFileContent.substr(
-    lastIndex
-  )}`;
-}
-async function addScriptSourceToHTML(
-  htmlFileContent,
-  scriptSrc,
-  htmlTag = "head",
-  scriptTag = "script"
-) {
-  // console.log(`Add ${scriptTag} to HTML <${htmlTag}>: ` + scriptSrc)
-  const lastIndex = htmlFileContent.lastIndexOf(`</${htmlTag}>`);
-  return `${htmlFileContent.substr(
-    0,
-    lastIndex
-  )}<${scriptTag} type="text/javascript" src="${scriptSrc}"></${scriptTag}>${htmlFileContent.substr(
-    lastIndex
-  )}`;
 }
