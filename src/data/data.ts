@@ -36,7 +36,7 @@ export const ahihi: StoryPath = {
     name: "The Crimson Wolf Charm",
     image: CrimsonWolfTheRejectedMateImg,
     titleImage: CrimsonWolfTheRejectedMateTitleImg,
-    chapterText: `
+    chapterText: `fdfsdf
 ected Mate!"`,
     blurb: ``,
     ribbonImg: ribbonImg,
@@ -47,7 +47,7 @@ export const ahehe: StoryPath = {
     name: "The Crimson Wolf Charm",
     image: CrimsonWolfTheRejectedMateImg,
     titleImage: CrimsonWolfTheRejectedMateTitleImg,
-    chapterText: `
+    chapterText: `112242353245
 They approachaaaaaaaaaaaaaaaaaaa Rejected Mate!"`,
     blurb: ``,
     ribbonImg: ribbonImg,
