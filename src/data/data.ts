@@ -1,73 +1,208 @@
 
-import TheCrimsonWolfCharmImg from "../assets/v27_rc2/the-crimson-wolf-charm-cover.png";
-import TheCrimsonWolfCharmTitleImg from "../assets/v27_rc2/the-crimson-wolf-charm-remove-banner-v2.png";
+import EclisebornCrimsionAlphaSCursedMateImg from "../assets/v24_rc2/eclipseborn-crimson-alphas-cursed-mate-v3.png";
+import EclisebornCrimsionAlphaSCursedMateTitleImg from "../assets/v24_rc2/eclipseborn-crimson-alphas-cursed-mate-baner.png";
 
 import ribbonImg from "../assets/assest_v11/ribbon_1.png";
-import storyTitleImg from "../assets/v27_rc2/the-crimson-wolf-charm-remove-text-v2.png"
+import storyTitleImg from "../assets/v24_rc2/eclipseborn-crimson-alphas-cursed-text-playable.png"
 import type { StoryPath } from "./types";
 
-// export const TheCrimsonWolfCharm: StoryPath = {
-//     name: "The Crimson Wolf Charm",
-//     image: TheCrimsonWolfCharmImg,
-//     titleImage: TheCrimsonWolfCharmTitleImg,
-//     chapterText: `
-// They approached, their heavy footsteps splashing through the puddles on the floor, spraying mud onto me.
-// “No need to talk tough, girl,” the tall one said, his voice low but full of menace.
-// My hair fell to one side, my head thrown back, a pressure squeezing my chest. I gritted my teeth, trying not to groan, but tears streamed down my cheeks, hot and salty, mixing with the dried streaks of dirt on my face. The one holding the black rope yanked it tight with a sharp snap, then one, two, three times—the sound cutting through the air like a harsh wind. My muscles tensed, a wave of strain running through me, soaking my clothes with sweat and dripping onto the cold stone floor.
-// “Who do you think you are?” he growled, the rope snapping again, making my legs buckle, my knees hitting the floor with a dull ache. “A lone omega daring to stand up to us?”
-// He laughed coldly, his eyes gleaming with satisfaction as he watched me struggle to stay upright.
-// “Too stubborn, huh,” the one with the bucket sneered, his voice dripping with contempt. “Let me cool you down a bit.”
-// He dumped the entire bucket of icy water over me—freezing cold, mixed with mud and grime—drenching my clothes, seeping into my skin, making me stagger. The sharp chill filled my nose, making me cough; the water flooded my mouth, its bitter taste twisting my stomach.
-// “Just lie there and wait for your fate, you stray wolf,” the tall one laughed loudly, shoving me so I collapsed onto the floor, my breath catching in my chest.
-// “You’ll be begging for mercy soon enough,” he added, his voice full of glee.
-// They laughed triumphantly, their laughter echoing like thunder in the darkness. Then they turned away, walked out, and locked the iron door with a resounding clang, leaving me in the puddle of water and mud.
-// I lay there, gasping for breath, my whole body trembling from cold and exhaustion. The chill seeped into my very bones, as if trying to numb my spirit. The discomfort wasn’t just physical—the lingering strain, the bruises from the fall—but also the loneliness, the tearing away from my pack, from my family in Redwood.
-// “No,” I whispered to myself, my voice hoarse. “You won’t give them a reason to laugh.”
-// I tried to sit up, my hands pressing against the icy stone floor, every movement like a heavy weight on my limbs. In the process, I noticed a strange protrusion under my back—a brick sticking out, not flush with the smooth floor around it. Curious, mingled with a faint spark of hope, I used my numb fingers to pry at it, my nails scraping against the old, crumbling mortar. The brick shifted, looser than I expected. I froze, my heart pounding, because from the gap, a strange warmth spread out, accompanied by a tiny flickering red light, pulsing like a living heartbeat.
-// That light wasn’t from the oil lamp in the hallway outside, but from something hidden deep below—warm, mysterious, completely opposite to the icy chill of this place. I stared at the gap, forgetting the exhaustion gnawing at my body. My heart beat faster, a strange feeling surging up—as if something was calling to me, whispering in my ear amid the silent darkness.
-// “What is this?” I muttered, my voice trembling from fatigue and hope.
-// 🎉 Discover the full story in "The Crimson Wolf Charm!"`,
+// export const EclisebornCrimsionAlphaSCursedMate: StoryPath = {
+//     name: "Ecliseborn: Crimsion Alpha's cursed mate ",
+//     image: EclisebornCrimsionAlphaSCursedMateImg,
+//     titleImage: EclisebornCrimsionAlphaSCursedMateTitleImg,
+//     chapterText: `Chapter 1: Blood Eclipse
+// The sky above Silvercrest was torn open like a wound. Selene’s gentle moonlight was being swallowed in black bites, leaving a sickly, blood-red halo curving like a blade hung at the world’s throat. Beneath that light, Silvercrest Citadel — the city of silver moon-stone — trembled in silence, as if holding its breath for a verdict from the divine.
+// On the silver stone towers, hundreds of lunar torches burned, their blue smoke curling around statues of Selene — the Moonlight Goddess — carved with head held high and hands lifting a silver moon into the heavens. Every chiseled face, every streak of light seemed like an eye watching, judging. On the central stone floor, the people of Silvercrest knelt, hands pressed to their chests, lips murmuring ancient prayers: “The moon is blood, blood is the moon. We belong to Her, Selene eternal.”
+// No one slept that night. Every soul in the Citadel stayed awake — waiting for a child to be born beneath the eclipse, believing it would be Selene’s sign for Silvercrest, the beginning of a new age of light.
+// At the heart of the Citadel, the Sacred Birthing Chamber blazed with the glow of a thousand runes carved into stone. Blue light danced in time with the chants, reflecting on the strained faces of the dozen priestesses kneeling in a circle. Their voices rose together — low, even, sonorous — like the wind howling through Shadow Vale.
+// “Great Selene, touch the newborn’s soul. Let moon and blood become one.”
+// The moonstone incense stung the air, mingling with the cold breath of rune-stone and the metallic tang of blood. The scent was so strong it made hearts race — the smell of birth, of vow, of the ancient pact between goddess and wolf.
+// On the stone slab carved with a waning moon, Mira Nightbloom — Luna of Silvercrest — writhed through labor. Her silver hair fell like a river of moonlight, her skin drained pale, sweat and blood congealing as one. Each cry tore the air like a mother-wolf’s howl in a blizzard. But those blue eyes — eyes of the Silverblood line — still burned defiantly, defying even the gods.
+// An elderly priestess raised a moonstone to the sky, her hands trembling. “Great Selene, please bless this child; let Your light… grant it a soul.”
+// The other priestesses answered in unison, their chant swelling: “Let the moonlight fall upon its first breath. Let its cry be a hymn for Her!”
+// But the red moonlight streaming through the shattered dome did not touch the newborn.
+// Silence collapsed over the chamber. The chanting stopped. Only Mira’s ragged breaths and a faint, short cry remained — like a newborn howl strangled at birth. In the priestess’s arms, the tiny infant with hair as black as night lay still; no light reached her. On the child’s chest a deep-red mark bloomed, an inverted moon that burned as if carved by flame: the Bloodmoon.
+// “No… this can’t be…” Mira whispered, weak but filled with horror. She pushed herself up despite the ripping pain. “Selene, why? She is my blood!”
+// The old priestess’s face drained of color and she stepped back. “Luna, the moonlight does not touch the child. This is ill omen… the curse of Fenrir.”
+// Some priestesses collapsed to the floor, weeping as they intoned purification rites. “Goddess, forgive us, wash away the stain of blood touched by Fenrir!”
+// “Shut up, Lyssa!” Mira roared, her voice cracking like crystal. She snatched the baby from the priestess and held her close. “She is my daughter! Selene cannot turn her face from Silvercrest’s blood!”
+// Murmurs rose among the gathered. Some priestesses covered their mouths, eyes bright with fear. A warrior by the door, his silver armor catching the red sheen of the moon, spoke in a low, cold voice. “Luna, that mark… it is the Bloodmoon. Fenrir has left his trace upon the child.”
+// Mira spun, eyes sharp as a blade. “Caelum, you dare say my child is cursed? You, who have stood beside me in countless battles, now believe the superstitions of the Elders?”
+// Caelum, Mira’s husband and Alpha of Silvercrest, stepped forward; his golden eyes flashed with pain. “Mira, I do not wish to believe it. But the moonlight does not lie. If Selene does not bless her, then the child—”
+// “Do not say it!” Mira shouted, voice shattering. She bent and kissed the baby’s forehead, whispering, “Selena… you are my light. Even if the moon rejects you, I never will.”
+// Outside, the howling of the guardian wolves rose — but it was not the welcoming cry; it was a mournful strain, as if the very land lamented. The statue of Selene in the courtyard shivered; the silver moon in her hands cracked along a fine line. The priestesses lamented and quickly covered the statue with cloth, afraid the Goddess herself was angry.
+// The blood-moon above trembled; a faint fissure appeared, shallow but enough to unsettle the whole Citadel. “Luna, we must inform the Elder Council,” Lyssa said, voice trembling. “If this is Fenrir’s curse, the child… is a danger to all of Lycanthus.”
+// Mira lifted her head, eyes a blaze. “The Council? They are withered men clinging to power! If Selene will not choose my child, then I will. By blood and soul, I swear Selena will live.”
+// Caelum placed a steady hand on her shoulder, his voice low but firm. “Mira, you cannot defy Selene’s law. If you act, all of Silvercrest may pay the price.”
+// Mira brushed his hand away and hugged Selena tighter. “Then let me pay. But my child will not be judged for a mark!”
+// That night, in the cold hall beneath the shattered blood-moon, a vow was carved into fate. Mira, driven by a mother’s love, dared to defy the Goddess. Yet no one knew that the moment had stirred something deep in Lycanthus’s darkness — a distant howl echoed, not of Selene, but of Fenrir.
+// ---------\n\n
+// Chapter 2: Judgment of the Silverlight Council
+// The Great Hall of the Silverlight Council lay deep within Silvercrest Citadel, where towering moonstone pillars threw off a cold light and reflected the blood-red moon through a shattered dome high above. A silver bell tolled in low beats, like the heartbeat of the land itself, announcing an emergency session. The Elders, cloaked in long robes carved with runes, sat in a ring around the central stone dais where a large moonstone gave off a faint glow, as if Selene herself hesitated.
+// Elder Thalion, the Council’s head, stood upright; his hair was the white of fresh snow and his gray eyes swept the assembly with a chill. His robe glittered with ancient runes, but it could not hide the severity in his voice. Before him, Mira stood tall, cradling Selena to her chest. The child, bearing a blazing Bloodmoon mark on her breast, slept unaware that her fate was being judged.
+// “Elders of Silvercrest,” Thalion began, his voice rolling like a stormwind, “last night, beneath the blood moon, a child was born who did not receive Selene’s blessing. The moonlight did not touch her. On her chest is the sign of Fenrir — the Bloodmoon. This is an omen. The Curse of the Hybrid Wolf has returned!”
+// A murmur rippled through the Elders. Some bowed their heads and muttered prayers. Others, like Elder Liora — an older woman with her silver hair tied tight — frowned, unease plain in her gaze. “Thalion,” Liora spoke, her tone gentle but resolute, “a mark does not define a whole soul. The child is the offspring of Luna Mira and Alpha Caelum — blood of Silvercrest. We cannot rush to condemn.”
+// Thalion turned; his eyes flashed like blades. “Liora, have you forgotten our history? The Shattering Age, when the Crimsonblood rose, began with a mark like that. Fenrir did not die — he was only imprisoned. And this child…” He pointed toward Selena, his voice dropping to a threat, “is the gateway for his return.”
+// Mira tightened her hold on Selena, her eyes burning like blue fire. “Thalion, you dare call my child a gateway for monsters? You — who have never spilled blood on the field, who have never heard the sacred pack cry — stand here and judge my kin?”
+// Her voice rang out, as potent as a Luna’s cry, and a few Elders flinched. Thalion did not waver. He stepped forward; the moonstone’s glow washed his features, carving every harsh line into relief. “Mira, you are Luna, but you are not the law. When the moonlight refuses to reflect, it means the Goddess turns her face away. This child does not belong to Silvercrest.”
+// “Does not belong?” Mira bellowed, voice trembling with fury and pain. “Selena is my child! She is the blood of me, of Caelum, of this entire tribe! If Selene turns away, then I will stand between my daughter and any god who dares judge her!”
+// Silence fell across the hall, broken only by the silver bell’s tolls, as if counting down fate itself. From a shadowed corner of the dais, a small figure stepped forward — Edda, the young priestess whose eyes were veiled by a strip of white silk. Blind since a failed rite three years before, she nevertheless felt the ripples of spiritual power in the air, like waves across Selene’s lake. She spoke, soft but firm: “Thalion, the Council may judge, but only Selene knows the truth. I sense a light in this child… not the moon’s pure light, but neither is it Fenrir’s darkness. It is something… different.”
+// Thalion wheeled on her, his stare cutting. “Edda, you have lost your sight, and it seems your reason as well. A blind priestess dares speak of light? The child bears the Bloodmoon mark — a sign of chaos. We must act before the curse spreads!”
+// Liora rose and placed her hand on the moonstone; its glow flared in assent. “Thalion, you are too hasty. If the child were an ill omen, why did the sacred wolves howl at her birth? That was not the howl of destruction, but of welcome.”
+// “Welcome?” Thalion laughed, cold. “Liora, you are naive. The wolves howl because they smell Fenrir’s blood. We must cast this child out of Silvercrest — or execute her now.”
+// Mira took a step back, hugging Selena tighter, as if to shield her from the whole world. “Touch my child, Thalion, and I swear it — your blood will stain Lake Selene red before I fall.”
+// Caelum, who had stood silent in the hall’s corner until now, finally stepped forward. His silver armor caught the red moonlight, but his golden eyes revealed his torment. “Thalion, Mira is my Luna. Selena is my child. The Council has no right to strip the blood of Silvercrest.”
+// Thalion sneered, sarcasm in his tone. “Caelum, you are Alpha, but you let your heart cloud your judgment. If we do not act, all of Silvercrest will pay. Fenrir’s curse knows no mercy. Do you want to see the silverwood blaze, Lake Selene run dry?”
+// The air in the Great Hall grew leaden. The blood-red moon through the dome bathed everything in a sanguine hue. The silver bell fell silent, leaving a deadly hush. Edda, hands trembling, touched the moonstone and felt the spiritual vibration. “I see… a fissure,” she whispered, voice like a distant echo. “Not within the child, but within the moonlight itself. This judgment will break what Selene has built.”
+// Thalion ignored her and raised his hand. “Council, vote. The child must be exiled — or killed. Who agrees?”
+// Hands rose slowly, Elders bowing their heads before Thalion’s authority. Liora hesitated, but at last lifted her hand, regret in her eyes. Only Edda remained still; the white silk over her eyes was like a silent declaration.
+// Mira looked around; anger faded into despair. She bent, kissed Selena’s forehead, and whispered, “You will not be judged by those who do not understand you. I will find a way, Selena. I promise.”
+// The scene closed to the distant howling from Selene’s wood, as if the sacred wolves answered Mira’s vow. The blood-red moon trembled overhead; a small, sharp fissure appeared, like a crack on the face of the Goddess herself.
+// ---------\n\n
+// Chapter 3: The Luna’s Sacrifice
+// The Selene Forest stretched endlessly beneath the blood moon, silver pines gleaming like blades, reflecting the crimson light from the sky. The wind hissed through the branches, carrying the distant howls of the sacred wolves — a mournful hymn to destiny itself. Mira, Luna of Silvercrest, fled the Citadel barefoot, her feet pounding on frozen snow, the blood from her postpartum wounds staining her silver cloak red. In her arms, Selena — the child marked by the Bloodmoon — slept peacefully, unaware that her mother was racing against fate.
+// Mira’s breath came in ragged bursts, her blue eyes burning with fierce resolve. “No one will touch you, Selena,” she whispered, her voice trembling but resolute. “Not the Elders, not even the gods. I won’t let them take you.”
+// She stopped at the edge of Lake Selene. Its surface was still as glass, mirroring the fractured red moon above. The guardian wolves emerged from the shadows, their golden eyes blazing like fire as they surrounded her in silence. They did not attack nor howl — they stood as sentinels, witnesses to a ritual never before seen. A massive wolf with white-silver fur and a scar slashing across one eye stepped forward and bowed its head. Mira recognized him — Varg, alpha of the guardian wolves, who had once fought beside her and Caelum in the Three Moons War.
+// “Varg,” Mira said, her voice thick with grief. “You see the mark too, don’t you? But she’s not a curse. She’s my daughter.”
+// Varg lifted his head, his golden gaze locking with Mira’s before turning toward Selena. A low, mournful sound rumbled from his throat — not a growl of battle, but a prayer. Mira knelt, laying Selena gently upon the thin layer of snow beside the lake, her hands trembling as she touched the Bloodmoon sigil glowing faintly on her child’s chest. The mark pulsed, beating in rhythm with the heart of the moon itself.
+// “Selene, Goddess of Light,” Mira cried to the heavens, her voice echoing through the forest. “If You will not bless my child, then hear my plea! I am Luna of Silvercrest — Your blood runs through my veins. Do not let her suffer the fate these Elders decree!”
+// But the sky remained silent. Only the wind answered — and the faraway howls, as though Fenrir himself listened from the void. The blood moon quivered, a crack splitting across its face, rippling the surface of Lake Selene. The cold seeped into Mira’s bones — not from the snow, but from the certainty that Selene had turned away.
+// “No…” Mira shook her head, tears streaming down her cheeks. “If You will not save her, then I will. No matter the price.”
+// She drew a silver dagger from her belt, the blade etched with ancient runes that shimmered under the moonlight. The guardian wolves retreated, sensing what was to come. Mira slashed her palm; bright red blood fell into the lake, spreading ripples of luminous blue. She began chanting a forbidden incantation — one taught only to a Luna:
+//  “Lunar Binding — my blood, my soul, merge with the moonlight, seal away the darkness.”
+// The lake flared with blue light, as though Selene herself had answered. But the light was not gentle — it raged, swirling into a storm. The wolves howled in unison, their cries melding with the wind in a symphony of sorrow. Mira pressed her hand over Selena’s Bloodmoon mark, her voice trembling yet unyielding:
+//  “Fenrir — if you’ve marked her, then I will bind that mark. My soul shall be the chain, my blood the lock. Selena, you will live… and you will be your own moon.”
+// The moon above froze mid-sky. A surge of white radiance burst from the lake, engulfing both mother and child. The Bloodmoon mark on Selena’s chest flared, then dimmed — sealed deep within her spirit. Mira felt her strength leaving her body, her soul unraveling into threads of light. She sank to her knees, clutching Selena close, a faint smile on her lips.
+//  “You… will be the light I will never see.”
+// The guardian wolves raised their heads and howled — a long, mournful cry that echoed through the Selene woods. The blood moon cracked sharply, as though the Goddess herself wept. The lake grew calm again, its surface glimmering with soft blue light — a promise that Mira’s sacrifice was not in vain.
+// Varg approached her lifeless form, his silver fur gleaming under the shattered moon. He bowed low. Beneath Mira’s arms, the child still breathed — Selena, the faint mark of a moon glowing dimly on her chest. Varg lowered his snout and gently touched her forehead, a gesture both of blessing and farewell.
+// Above, the broken moon slowly began to heal, leaving a streak of red light across the heavens. And in that stillness, the Selene Forest fell silent — save for the whispering wind, carrying the echo of a curse newly awakened.
+// ---------\n\n
+// Chapter 4: The Prophecy of Edda
+// Lake Selene lay still beneath the red moon, its surface smooth as shattered glass, reflecting trembling shards of light. Snow blanketed the shore, glittering faintly blue, as if the forest’s spirit itself were breathing. The wind had ceased, yet the distant howls of the sacred wolves echoed on — a sorrowful dirge, mourning the mother who had given everything.
+// Edda, the young priestess whose eyes were veiled by a strip of white silk, stepped slowly across the thin crust of snow, her rune-carved staff guiding her path. Though blind since the failed ritual three years ago — when she tried to summon Selene’s light and was consumed by its backlash — Edda felt the world through its pulse of spiritual energy. The air around Lake Selene was heavy, carrying the lingering memory of tragedy. She stopped, her breath a plume of white mist, when her staff struck something motionless.
+// “Mira…” she whispered, voice trembling. She knelt, her delicate hand brushing the cold body of the Luna. Mira lay still, her silver cloak soaked in blood, blue eyes open yet empty of life. Beside her, the newborn — Selena, the child bearing the Bloodmoon mark — stirred faintly, her tiny breath fluttering like a candle in a storm. Edda sensed a flickering aura around the infant — not the pure moonlight of Selene, but something more intricate: a fusion of light and shadow, of blood and soul.
+// “Luna… what have you done?” Edda murmured, tears slipping beneath her silk band. She touched the Bloodmoon sigil on Selena’s chest; it burned hot against her fingers. “You sealed the curse… with your own soul.”
+// From the forest’s dark edge, the guardian wolves watched. Varg — the alpha with the scarred eye — stepped forward, his golden gaze burning like flame. He lowered his head, nudging Edda’s hand gently, urging her onward. Edda drew a deep breath, feeling the lake’s magic stir — a whisper that could have been from the Goddess herself. “Selene… or Fenrir?” she breathed into the wind. “Which one guides this child?”
+// She drew a small silver knife from her cloak, its blade etched with ancient runes. Without hesitation, she cut across her palm. Bright blood dripped onto the snow, merging with the lake’s soft blue glow. She placed Selena upon a stone slab near the shore, its runes faintly gleaming — remnants from the Age of Dawn. With blood and tears, Edda began to carve new symbols into the stone, each line flaring to life with blue fire. Her frail voice rose in solemn chant:
+// “Born without a moon, to become the moon.”
+// Each word was a blade, carving not only into stone but into destiny itself. The red moon above quivered; the fissure left by Mira’s ritual deepened, as though the very world of Lycanthus were cracking open. A chill wave surged through Edda’s body — she could feel Mira’s spirit whispering through her. “Selena,” she murmured, “you are not a curse. You are the answer… though to what question, I still cannot see.”
+// She wrapped Selena in Mira’s silver cloak, the fabric still warm with the mother’s fading touch. Holding the child close, Edda felt Selena’s heartbeat echo against the distant howls of wolves. “I’ll hide you,” she said, voice steady now. “The Council must never know the truth. Not until you are ready.”
+// From the shadows, another figure appeared — Caelum, Alpha of Silvercrest. His silver armor glimmered beneath the fractured moonlight, but his golden eyes burned with grief. He knelt beside Mira’s body, his trembling hand brushing her face. “Edda,” he said, voice heavy as breaking stone, “was it worth it? Her soul… for a child Selene has forsaken?”
+// Edda turned, her blindfold concealing her eyes but not the iron in her tone. “Caelum, you are Alpha, yet you do not see what Mira saw. Selena was not forsaken. She is something else. Neither moonlight… nor blood — but both.”
+// Caelum’s fists clenched, torn between sorrow and anger. “Both? Edda, you speak as though she were Eclipseblood. That lineage died out in the Shattering Age! If the Council finds out—”
+// “They won’t,” Edda cut him off, her voice like ice. “I’ll take her to the Silvercrest Monastery. I’ll raise her as an ordinary child, the Bloodmoon mark hidden. But you, Caelum — you must keep Mira’s promise. Protect her. No matter the cost.”
+// Caelum looked down at Selena. The Bloodmoon mark, faint under the cloak, still flickered like a sleeping flame. “If this is Mira’s will,” he whispered, “then I’ll obey. But Edda… if the blood of Fenrir truly runs in her veins, not just Silvercrest — all of Lycanthus will suffer.”
+// Edda said nothing. She only held Selena tighter, feeling the fragile light flicker from the child — a spark in the dark. The guardian wolves howled one last time, their song echoing through the Selene Forest — a prophecy still unfinished. Above, the red moon split once more, and the blue shimmer from the lake rose to meet it, as if the Goddess herself was watching — not to bless, but to bear witness.
+// ---------\n\n
+// Chapter 5: The Fractured Moon
+// Silvercrest Citadel lay under an unnatural darkness, though the blood-red moon still hung in the heavens. The moonstone pillars within the Grand Hall of the Silverlight Council no longer gleamed — they had dulled, as though shrouded by invisible mist. The silver bells, once rung to mark sacred rites, were silent now, as if even Selene herself had stopped breathing. The Elders gathered beneath the fractured dome, their rune-etched robes fluttering faintly, faces pale with fear. Above them, the red moon was split into two faint streaks of light — a bleeding wound across the sky.
+// Elder Thalion stood at the center of the hall, gripping his staff carved with the image of the divine wolf, his cold gray eyes sweeping the assembly. “The Moon has fractured!” he thundered, voice booming like stormfire. “Do you see it? The Goddess Selene warns us! The curse of Fenrir has awakened — all because of that child!”
+// Elder Liora, the only one who had once opposed the decree to execute Selena, stepped forward. Her silver cloak shimmered faintly, though her hands trembled. “Thalion, you are too hasty,” she said, her tone calm yet sharp. “A fractured moon is not necessarily an omen of doom. It could be a sign of change — a new prophecy.”
+// “Change?” Thalion’s laugh was bitter. His staff struck the stone floor, cracking the silence. “Liora, have you forgotten the Shattering Age? The last time the moon broke, the Crimsonbloods rose, and all of Lycanthus drowned in war. The child with the Bloodmoon mark is the key to our destruction!”
+// From the shadows of the hall came a soft but unyielding voice. “You see only darkness because you refuse the light.” Edda, the blind priestess, entered, her rune-carved staff tapping softly as she walked. The white silk over her eyes could not hide the resolve on her face. She had just returned from Lake Selene — where she had found Mira’s lifeless body, and the child alive in her arms.
+// Thalion turned sharply, his gaze cutting like steel. “Edda! You dare stand before the Council after letting the Luna and the child vanish? What do you know of this? Speak!”
+// Edda stopped, fingers brushing the small moonstone pendant at her throat. A pale blue light shimmered there. “I found Luna Mira by Lake Selene,” she said, voice calm but weighted like prophecy. “She is gone. But the child… Selena… lives. I’ve taken her somewhere safe.”
+// Murmurs rippled through the Elders. A few stepped back, as though afraid of the child’s very name. Thalion advanced on her, voice low and venomous. “Safe? You dare conceal a child bearing the Bloodmoon mark? That violates the Lunar Law! Tell me, Edda — where is she?”
+// Edda lifted her head, the white silk like a shield between them. “I conceal nothing, Thalion. I merely follow the path Selene has shown me. Mira gave her soul to protect Selena. If the Council must judge, judge the Luna’s blood first — not an innocent newborn.”
+// Liora placed a hand on Edda’s shoulder, eyes filled with compassion. “Edda speaks true. Mira chose her path. If the moon has fractured, it is not the child’s sin — it is the will of the Goddess. We must seek understanding, not punishment.”
+// Thalion slammed his staff again, the sound reverberating like thunder. “The will of the Goddess? You are all blind to the truth! That child is Fenrir’s gate! If we do nothing, Silvercrest will fall — and Lycanthus will drown in blood!”
+// At the back of the hall, Caelum — Alpha of Silvercrest — had stood silent since the beginning. His silver armor shimmered under the red glow, but his golden eyes were full of grief. He stepped forward, his voice steady and cold. “Enough, Thalion. Mira was my Luna. Selena is my daughter. If the Council wishes to hunt her… you’ll have to go through me first.”
+// The chamber froze. None of the Elders dared speak. Thalion’s grip on his staff tightened, but doubt flickered in his eyes — even he knew challenging an Alpha was perilous. “Caelum,” he hissed, “you may shield her for now, but the moon has cracked. Fate will come for her — and when it does, Silvercrest will not survive.”
+// Far from the Citadel, the Silvercrest Monastery stood hidden among the silver pines, its white stone walls veiled in the dim glow of the blood moon. Light filtered through the branches, scattering in faint crimson patterns across the floor. In a small chamber, the flicker of a single candle cast a trembling halo around the face of the infant Selena. She lay in a cradle of carved wood, runes faintly glowing. The Bloodmoon mark on her chest pulsed like a heartbeat in rhythm with the heavens.
+// Edda sat beside her, the white silk still covering her eyes, fingers gently brushing through the child’s black hair. “Mira,” she whispered into the soft wind seeping through the window, “your daughter will be the answer — to both Selene and Fenrir. I cannot see her path, but I feel her power… and her sorrow.”
+// Outside the monastery, the guardian wolves gathered in the shadows, golden eyes glinting like fallen stars. Varg, their alpha, lifted his head and released a long, mournful howl — powerful, echoing through the Selene woods and across the ash-gray hills of the Bloodmoon Empire to the north. It was the first cry marking the dawn of The Fracture Era — the age when light and blood would clash, and a White Wolf would rise.
+// The blood-red moon trembled, its fissure widening — a divine warning that destiny had been set in motion.
+// Inside the quiet room, Selena stirred. The Bloodmoon mark upon her chest shimmered once — as though answering the wolves’ call.
+// Fifteen years later, Selena would grow within the walls of the Silvercrest Monastery — disciplined, trained in the rites of the Moon Law, never knowing that both prophecy and curse waited for her beneath the fractured sky.
+
+// 🎉Discover the full story in "Ecliseborn: Crimsion Alpha's cursed mate!🎉`,
 // blurb: ``,
 //     ribbonImg: ribbonImg,
 //     storyTitleImg: storyTitleImg
 // }
 
 
-export const TheCrimsonWolfCharm: StoryPath = {
-    name: "The Crimson Wolf Charm",
-    image: TheCrimsonWolfCharmImg,
-    titleImage: TheCrimsonWolfCharmTitleImg,
-    chapterText: `“So that’s it!”  
-“I thought you were generous with your love, Stephen.”  
-Mona had waited for a title, a promise — something real.  
-He’d sworn it. Vowed it.  
-He’d peeled away every barrier between them…  
-Until the moment she let her guard down completely, lost in the heat of the night — he walked away.
-Mona said
-“When my hands held you tight, when our breaths synced in rhythm — what did you promise me? Do you even remember?”  
-“When you traced every inch of me with that wild hunger, that intoxicating scent — what did you swear then?”  
+// export const EclisebornCrimsionAlphaSCursedMate: StoryPath = {
+//     name: "Ecliseborn: Crimsion Alpha's cursed mate ",
+//     image: EclisebornCrimsionAlphaSCursedMateImg,
+//     titleImage: EclisebornCrimsionAlphaSCursedMateTitleImg,
+//     chapterText: `Blood Moon Awakens\n
+//     The Silvercrest Grand Hall drowned in crimson moonlight-fresh as spilled blood.
+// Shards of shattered glass hung suspended beneath the vaulted dome, scattering light like flames from the inferno. The air was suffocatingly heavy; hundreds of souls seemed to stop beating all at once.
 
-A cold smirk curled Stephen’s lips.  
-“We were just… mutually beneficial, Mona.”  
-“What more did you expect from me?”  
-“I came when you needed. I left when I wanted. Didn’t we both get what we came for?”  
+// Thalion stood at the center-his white hair whipping like storm-tossed snow, gray eyes cold and hollow.
+// His voice erupted, shattering the silence:
 
-Her chest tightened. Rage choked her.  
-Mona clenched the Crimson Wolf Charm in her fist.  
-A red glow pulsed from the charm — it knew everything that had happened to its owner.  
+// “THE CHILD IS NOT BLESSED BY SELENE. ON HER CHEST BURNS THE BLOODMOON. FENRIR HAS RETURNED!”
 
-Bare shoulders. A single tear. The air grew colder.  
-Mona walked alone… but a cryptic smile played on her lips.  
-“You can leave, Stephen.  
-But your heart? It’s already in the palm of my hand.”  
+// A collective shriek tore through the hall. The priestesses collapsed, foreheads slamming into the floor until blood spattered. The warriors of Silvercrest trembled, hands clenching their sword hilts as if gripping the last thread of sanity.
 
-She gently squeezed the Crimson Wolf.  
+// Liora surged forward, her silver cloak flaring like the wings of a wounded bird. She screamed, her voice cracking apart:
 
-From the opposite direction —  
-Stephen winced, clutching his chest.  
-“What’s happening… my heart…”  
-“Mona… what have you done to me…?”
-🎉 Discover the full story in "The Crimson Wolf Charm!"`,
+// “That child carries the blood of Luna Mira! The bloodline of Selene herself! A mark cannot condemn a soul!”
+
+// Thalion pointed at the infant in Mira’s arms, his finger shaking-not from rage, but from primal terror, the fear of a man glimpsing the gates of the abyss.
+
+// “THAT CHILD IS THE GATE FOR FENRIR’S RETURN. IT MUST BE DESTROYED!”
+
+// Mira rose. She was no longer the gentle Luna-she was a mother beast, cornered and furious.
+// She lifted Selena high.
+
+// The Bloodmoon mark ignited-red light devoured the hall. The incense flames burst into pillars of blood, runes along the walls cracked and shattered like glass beneath a hammer.
+
+// Thalion stumbled back-for the first time in his life, he felt death looking him in the eye.
+
+// Mira bent down, her lips pressing to her daughter’s forehead, whispering words carved into her very flesh:
+
+// “Selena… one day, all of Silvercrest Citadel will bow before the light you carry.”
+
+// Above, the crimson moon fractured-raining blood from the heavens.
+// The Grand Hall trembled.
+// A curse was born.
+// A goddess had just been defied.”
+// 🎉Discover the full story in "Ecliseborn: Crimsion Alpha's cursed mate!🎉`,
+// blurb: ``,
+//     ribbonImg: ribbonImg,
+//     storyTitleImg: storyTitleImg
+// }
+
+
+export const EclisebornCrimsionAlphaSCursedMate: StoryPath = {
+    name: "Ecliseborn: Crimsion Alpha's cursed mate ",
+    image: EclisebornCrimsionAlphaSCursedMateImg,
+    titleImage: EclisebornCrimsionAlphaSCursedMateTitleImg,
+    chapterText: `Blood Moon Awakens\n
+    
+Elder Thalion’s voice thundered through the great hall, heavy as a hammer striking stone.
+“Last night, beneath the blood moon, a child was born without Selene’s blessing. The light refused her. Upon her chest burns the mark of Fenrir. Can’t you see it? "The Blood Moon curse has returned!”
+
+Several nuns stumbled back, clutching their holy pendants, lips trembling in whispered prayers. Above them, the crimson moon shuddered-as if the heavens themselves had heard his judgment. Thalion raised the moonstone high, its red light swirling like a storm of blood.
+“The Blood Moon once drowned Silvercrest!" When Fenrir opened his eyes, the moon bled, the silver woods burned, and the Selene Lake turned black with corpses. Do you wish to see it rise again?”
+
+The air grew thick and stifling. Elder Liora rose, voice hoarse but unwavering.
+“Thalion, a mark does not define a soul. The child is the blood of Luna Mira and Alpha Caelum. We cannot condemn life itself.”
+Thalion snapped around, eyes flashing like a brewing storm.
+“You trust blood over gods? Fenrir is not dead-he waits for a door to open. And "this child is that door!”
+
+Moonlight spilled over Mira. The crimson mark on her daughter’s chest glowed faintly, like a fresh wound. Mira lifted her head, voice cutting through the hall like thunder.
+“Not belong? Selena is my child-my blood, Caelum’s blood, Silvercrest’s blood! If Selene turns her back, then I will stand between my daughter and any god who dares to judge her!”
+
+The silver bell tolled-a sound like time itself cracking. Edda, the blind priestess, stepped forward, her white veil trembling.
+“Thalion,” she said softly, “only Selene knows the truth. The light within this child… it is not darkness. It is something else.”
+
+The flames in the braziers flared scarlet; the moon quaked, dripping red light onto the floor. Thalion raised the moonstone high, voice cold as breaking ice:
+“Then let Selene decide.The child bearing the Blood Moon mark… is to be executed before dawn.”
+
+The hall fell into silence. Mira bent down, pressing her lips to her daughter’s forehead, whispering a trembling vow.
+“Selena… I will never let them take you.”
+
+The crimson moon above shattered-raining bloodlight over the hall.
+The earth trembled.
+A curse was born.
+And a god had been defied.
+
+🎉Discover the full story in "Ecliseborn: Crimsion Alpha's cursed mate!🎉`,
 blurb: ``,
     ribbonImg: ribbonImg,
     storyTitleImg: storyTitleImg
