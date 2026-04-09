@@ -340,7 +340,7 @@ export function DefaultView({
       >
         <motion.div
           onClick={onCallToAction}
-          className={clsx(styles.CTA_btns_inner, " px-8 sm:px-12 py-2 sm:py-4 text-xl sm:text-4xl font-semibold text-black bg-yellow-300 rounded-xl mx-6")}
+          className={clsx(styles.CTA_btns_inner, " px-8 sm:px-12 py-2 sm:py-4 text-xl sm:text-4xl font-semibold text-white bg-red rounded-xl mx-6")}
           whileHover={{ scale: 1.05 }}
           whileTap={{ scale: 0.95 }}
         >
