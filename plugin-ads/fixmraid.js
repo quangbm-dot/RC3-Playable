@@ -4,9 +4,10 @@ const storeUrl = {
     IOS: "https://apps.apple.com/us/app/id6746925273"
 }
 
-  if (sys.os == sys.OS.IOS || sys.os == sys.OS.OSX) {
+  let isIOS = /iPad|iPhone|iPod/.test(navigator.userAgent) && !(window).MSStream;
+
+  if(isIOS) {
     mraid.open(storeUrl.IOS);
-    return;
   }
 
   mraid.open(storeUrl.Android);
