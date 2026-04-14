@@ -35,7 +35,7 @@ export function StorySelection({
   };
 
   return (
-    <div className={clsx("relative h-full")}>
+    <div className={clsx(styles.container ,"relative h-full")}>
       <AnimatePresence mode="popLayout">
         {selectedStory ? (
           <StoryView

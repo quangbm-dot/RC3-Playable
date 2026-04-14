@@ -7,6 +7,8 @@ export interface Story {
   ribbon: string;
   storyTitle: string;
   blurb: string;
+    chapterHeaders: string[];
+  contentEachChapter: string[],
 }
 
 export interface AppData {

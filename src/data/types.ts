@@ -24,4 +24,6 @@ export type StoryPath = {
   ribbonImg: string,
   storyTitleImg: string,
   blurb: string,
+  ChapterHeader: string[],
+  ContentEachChapter: string[],
 };

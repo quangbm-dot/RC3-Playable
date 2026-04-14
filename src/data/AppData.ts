@@ -17,7 +17,9 @@ export const Data_Ver7_01: AppData = {
             titleImage: EclisebornCrimsionAlphaSCursedMate.titleImage,
             ribbon: EclisebornCrimsionAlphaSCursedMate.ribbonImg,
             blurb: EclisebornCrimsionAlphaSCursedMate.blurb,
-            storyTitle: EclisebornCrimsionAlphaSCursedMate.storyTitleImg
+            storyTitle: EclisebornCrimsionAlphaSCursedMate.storyTitleImg,
+            chapterHeaders: EclisebornCrimsionAlphaSCursedMate.ChapterHeader,
+            contentEachChapter: EclisebornCrimsionAlphaSCursedMate.ContentEachChapter,
         }
         
     ],

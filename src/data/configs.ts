@@ -21,7 +21,7 @@ export class CONFIGS {
 
         Options: {
             isUseBgGradient: true,
-            isUseDarkMode: false,
+            isUseDarkMode: true,
             isHasNav: false,
             isUseBannerMode: false,
             isUseBtnZoomInOutAnim: true,
@@ -62,7 +62,7 @@ export class CONFIGS {
      * @returns configs cho Story
      */
     static Story = {
-        isShowChapterText: false,
+        isShowChapterText: true,
         isChapterHasUnderLine: true,
     }
 }

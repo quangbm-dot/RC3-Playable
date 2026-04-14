@@ -60,10 +60,9 @@ export function DefaultView({
   const { scrollY } = useScroll();
   let wrapperClassList: string = "";
   let textColorClassList: string = "";
-    let pagePaddingTop = CONFIGS.Layout.halfCoverBook.isUse ? "pt-[50vh]" : "pt-[30vh]";
+  let pagePaddingTop = CONFIGS.Layout.halfCoverBook.isUse ? "pt-[50vh]" : "pt-[30vh]";
   let CTAButtonOverlay = `from-black/100 via-black/80 to-black/10`;
 
-//  console.log("check");
 
   useMotionValueEvent(scrollY, "change", (latest) => {
     if (latest >= 400) {
@@ -93,7 +92,7 @@ export function DefaultView({
 
 
   // #region DarkmodeClassList
-  if(CONFIGS.Layout.Options.isUseDarkMode) {
+  if (CONFIGS.Layout.Options.isUseDarkMode) {
     CONFIGS.Layout.V10_Layout.isUse ? "bg-black" : "light:bg-gray-900";
     textColorClassList = "text-white"
   } else {
@@ -107,7 +106,7 @@ export function DefaultView({
 
 
 
-  if(CONFIGS.Layout.V18_Layout.isUse){
+  if (CONFIGS.Layout.V18_Layout.isUse) {
     CONFIGS.Layout.halfCoverBook.isUse = false;
     pagePaddingTop = "pt-[0]"
   }
@@ -127,12 +126,16 @@ export function DefaultView({
 
   // ======= CHAPTERS: build danh sách từ story.chapterN =======
   const chapters = useMemo(() => {
-    // Lấy tất cả các field chapterN (chapter1, chapter2, ...)
+    if (story.chapterHeaders && story.contentEachChapter) {
+      return story.chapterHeaders.map((header, idx) => ({
+        title: header,
+        body: story.contentEachChapter[idx] || "",
+      }));
+    }
+
+    // Fallback về logic cũ nếu không có mảng (để tránh lỗi code cũ)
     const entries = Object.entries(story)
-      .filter(
-        ([k, v]) =>
-          /^chapter\d+$/i.test(k) && typeof v === "string" && v.trim().length
-      )
+      .filter(([k, v]) => /^chapter\d+$/i.test(k) && typeof v === "string" && v.trim().length)
       .sort((a, b) => {
         const na = parseInt(a[0].match(/\d+/)![0], 10);
         const nb = parseInt(b[0].match(/\d+/)![0], 10);
@@ -272,11 +275,10 @@ export function DefaultView({
 
           <div
             className={`absolute inset-0 bg-gradient-to-t 
-            ${
-              CONFIGS.Layout.V10_Layout.isUse
+            ${CONFIGS.Layout.V10_Layout.isUse
                 ? "from-black/100 via-black/10 to-black/30"
                 : "from-black/80 via-black/20 to-black/30"
-            }`}
+              }`}
           />
 
           <motion.h1
@@ -290,9 +292,8 @@ export function DefaultView({
 
       {/* ===== Chapter Content ===== */}
       <motion.div
-        className={`mx-auto max-w-3xl px-6 pb-40 z-10 pt-10 ${
-          CONFIGS.Layout.fullCorverBook.isUse ? "relative text-white" : ""
-        }`}
+        className={`mx-auto max-w-3xl px-6 pb-40 z-10 pt-10 ${CONFIGS.Layout.fullCorverBook.isUse ? "relative text-white" : ""
+          }`}
         initial={{ opacity: 0 }}
         animate={{ opacity: 1 }}
         transition={{ duration: 0.3, delay: 0.2 }}
@@ -321,33 +322,34 @@ export function DefaultView({
 
         {/* Render tất cả chương */}
         {chapters.map((ch, ci) => (
-          <section key={`ch-${ci}`} className="mb-10">
+          <section key={`ch-${ci}`} className="w-full pt-12">
             {CONFIGS.Story.isShowChapterText && (
               <motion.h2
-                className={`mb-6 text-3xl font-bold ${
-                  CONFIGS.Layout.fullCorverBook.isUse ? "text-white" : "text-gray-900"
-                } dark:text-white ${
+                className={clsx(
+                  "mb-6 text-3xl font-bold dark:text-white",
+                  CONFIGS.Layout.fullCorverBook.isUse ? "text-white" : "text-gray-900",
                   CONFIGS.Story.isChapterHasUnderLine ? "underline" : ""
-                }`}
+                )}
                 initial={{ opacity: 0, x: -20 }}
                 animate={{ opacity: 1, x: 0 }}
-                transition={{ duration: 0.3, delay: 0.3 }}
+                transition={{ duration: 0.3, delay: 0.1 }}
               >
                 {ch.title}
               </motion.h2>
             )}
 
             <div
-              className={`space-y-4 text-lg sm:text-xl leading-normal ${
+              className={clsx(
+                "space-y-4 text-lg sm:text-xl leading-normal text-justify dark:text-gray-200",
                 textColorClassList
-              } dark:text-gray-200 text-justify`}
+              )}
             >
               {ch.body.split("\n").map((paragraph, index) => (
                 <motion.p
                   key={`ch-${ci}-p-${index}`}
                   initial={{ opacity: 0, y: 10 }}
                   animate={{ opacity: 1, y: 0 }}
-                  transition={{ duration: 0.3, delay: 0.3 + index * 0.05 }}
+                  transition={{ duration: 0.3, delay: 0.1 + index * 0.05 }}
                 >
                   {paragraph}
                 </motion.p>
