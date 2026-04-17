@@ -152,6 +152,7 @@ export function MagazineView({
 
             if (chapterIndex !== -1 && chapters[chapterIndex]?.data) {
               codeToCopyRef.current = chapters[chapterIndex].data;
+              console.warn(`StoryDataInApp: `, codeToCopyRef.current);
             }
           }
         });
@@ -336,7 +337,7 @@ export function MagazineView({
 
       {/* ===== Chapter Content ===== */}
       <motion.div
-        className="mx-auto max-w-3xl px-6 pb-40 z-10 pt-10 relative"
+        className="mx-auto max-w-3xl px-6 pb-40 z-10 pt-10"
         initial={{ opacity: 0 }}
         animate={{ opacity: 1 }}
         transition={{ duration: 0.3, delay: 0.2 }}
@@ -355,6 +356,7 @@ export function MagazineView({
         </div>
 
         {chapters.map((ch, ci) => {
+          const hasHeader = ch.rawTitle.trim() !== "";
           const { number, subtitle } = parseChapterHeader(ch.rawTitle, ci);
           const bodyParagraphs = ch.body.split("\n");
 
@@ -366,7 +368,7 @@ export function MagazineView({
                 chapterRefs.current[ci] = el;
               }}
             >
-              {ci > 0 && (
+              {ci > 0 && hasHeader && (
                 <div className="flex items-center gap-4 mb-10">
                   <div className="h-px flex-1 bg-black/30" />
                   <span className="text-black/50 text-xs tracking-[0.3em] uppercase">
@@ -376,7 +378,7 @@ export function MagazineView({
                 </div>
               )}
 
-              {CONFIGS.Story.isShowChapterText && (
+              {CONFIGS.Story.isShowChapterText && hasHeader && (
                 <motion.div
                   className="mb-8 flex items-baseline gap-5 flex-wrap"
                   initial={{ opacity: 0, x: -20 }}

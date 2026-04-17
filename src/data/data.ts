@@ -1,151 +1,213 @@
-import Cover from "../assets/cover/the-cursed-blood-cover.png";
-import Banner from "../assets/cover/the-cursed-blood-baner.png";
-import Text from "../assets/cover/the-cursed-blood-text.png";
+import Cover from "../assets/cover/blood-deep-cover.png";
+import Banner from "../assets/cover/blood-deep-baner.png";
+import Text from "../assets/cover/blood-deep-text.png";
 
 import ribbonImg from "../assets/assest_v11/ribbon_1.png";
 import type { StoryPath } from "./types";
 
 export const CurrentStory: StoryPath = {
-    name: "The Cursed Blood",
+    name: "Blood Deep",
     image: Cover,
     titleImage: Banner,
     chapterText: ``,
     blurb: ``,
     ribbonImg: ribbonImg,
     storyTitleImg: Text,
-    ChapterHeader: ["Chapter 1: Midwinter", "Chapter 2: The Severing", "Chapter 3: The Weight of Staying", "Chapter 4: Gone by Morning", "Chapter 5: Iron Range"],
-    storyDataInApp: ["the-cursed-blood:1", "the-cursed-blood:2", "the-cursed-blood:3", "the-cursed-blood:4", "the-cursed-blood:5"],
+    ChapterHeader: ["Chapter 1: Sublevel Three", "Chapter 2: The Open Door", "Chapter 3: The Drive"],
+    storyDataInApp: ["blood-deep:1", "blood-deep:2", "blood-deep:3"],
     ContentEachChapter: [
-        `I ran the perimeter three times before the feast started, because the alternative was standing in the longhouse while sixty wolves pretended the air didn't taste different when I walked in.
-The snow was knee-deep in the upper meadow, shallower under the old-growth cedar where the canopy held. My wolf covered ground fast- too fast, probably, burning off anxiety I'd never admit to in human form. The North Cascades in December were a brutal, beautiful place to be alone: white peaks against black sky, the river frozen to a whisper, nothing moving in the forest except me and the occasional owl too cold to care about a wolf three times its size.
-I'd been doing this for three weeks. Ever since my eighteenth birthday, when my first shift cracked open whatever had been sleeping in my blood and released a scent the pack couldn't name but couldn't ignore.
-Three weeks of the dawn patrol- not assigned, just there, at the eastern boundary where the territory dropped into the gorge and the wind came up smelling of ice and stone.
-Nobody told me to stop. Nobody asked me to join the regular rotation either.
-The perimeter was mine the way corners of rooms were mine: by default, by the quiet arithmetic of a pack that didn't know where else to put me.
-I'd stood in the longhouse that night, freshly shifted and still trembling from the transformation, and watched the room thin around me like water pulling back from a stone.
-Ashvein.
-I didn't learn the word until later.`,
-        `The rune marks came on a Tuesday in February, six weeks after the Midwinter feast.
-Not at the creek or the longhouse or anywhere that might have made the moment feel deliberate. I was alone in the laundry room, folding towels that smelled like cedar soap, when heat bloomed across the inside of my left wrist -- not pain, but warmth, intimate and specific, like a mouth pressed to the thinnest skin on my body.
-I dropped the towel. Faint silver-blue lines were etching themselves along my inner wrist. Two crescent moons, waxing and waning, interlocking like clasped fingers. The mark pulsed with a rhythm that wasn't mine. Slower. Steadier. A heartbeat I recognized without ever having heard it at that distance before.
-Cole's heartbeat. Threading through my skin like a needle pulling silver wire.
-Which meant his mark was forming too. Wherever he was in the compound, whatever he was doing, the bond had decided that three weeks of avoidance didn't constitute a refusal. Acknowledgment, the old stories said, didn't require a declaration. Just two wolves, both knowing. Both failing to unknow it.
-I pulled my sleeve down and finished folding the towels.
-A year is a long time to carry someone's heartbeat in your wrist.
-Three hundred and sixty-five days. I learned the rhythms of Cole Varen's body the way you learn the sounds of a house you live in -- the slight acceleration when he trained in the yard below my window, the steady thrum when he slept, the hard stutter on the two occasions I turned a corner and found him already there, six feet away, before either of us could reroute. His pulse would spike and mine would answer and we'd stand in whatever hallway or doorway or stretch of frozen path we'd stumbled into, caught in the feedback loop of two heartbeats trying to synchronize through skin and air and the entire weight of a pack's expectations.
-He never spoke to me. Not once. Not about the mark, not about the resonance, not about the night on the ridge when his wolf had reached for mine with a force that had nothing to do with choice. He rerouted his patrol schedule so we wouldn't cross paths on the perimeter. He sat at the far end of the communal table. He trained with the senior wolves instead of Owen's cohort, where he used to be. A year of architecture -- careful, exhausting, total -- designed to make us into strangers who happened to share a pulse.
-I wore long sleeves. So did he.
-My mother noticed in April. She was helping me hang sheets on the line behind our cabin, and the wind caught my cuff and she saw the edge of the mark -- silver-blue and luminous against my wrist -- and went so still that the sheet she was holding snapped loose and sailed across the yard like a surrendered flag.
-She didn't ask whose mark it was. She didn't need to. She'd been watching Cole Varen avoid her daughter for four months with the focused attention of a woman who'd spent twenty years reading pack dynamics the way other people read weather.
-"How long?" was all she said.
-"February."
-She retrieved the sheet. Pinned it to the line with hands that were perfectly steady. "Does your father know?"
-"No."
-"Does Edmund?"
-"I don't know."
-She looked at me then, and what I saw in her face was not surprise or anger but a bone-deep tiredness, as though she'd been bracing for this specific catastrophe since the night my Ashvein scent had announced itself to the longhouse. She tucked a curl behind my ear. Her fingers were cold from the wind.
-"Keep it covered," she said.
-So I did. And the year passed, and the mark pulsed, and Cole's heartbeat lived in my wrist like a second clock I couldn't silence.
-I heard Edmund's voice through the wall of Cole's study once, about four months in. I hadn't meant to overhear -- I was bringing a supply inventory to the office next door. But the walls in the compound were old timber, and Edmund's voice was built for carrying.
-"No allied pack will respect a leader bonded to cursed blood. It's not personal, Cole. It's politics."
-Cole's reply was too low to catch. Edmund's follow-up wasn't: "You end this, or I end your succession. Your choice."
-I stood in the hallway with my hand pressed over the rune mark and felt Cole's heartbeat spike through my own skin -- hard, frightened, furious -- and knew that Edmund's voice would win. Not because Cole was cruel. Because he was Edmund's creature -- chosen at fifteen, groomed for Alpha, shaped by a decade of the older man's expectations -- and the distance between cowardice and loyalty is measured in spine, and Cole Varen had been trained to bend.
-Midwinter again. I was nineteen.
-The longhouse was dressed the same way it had been a year ago -- cedar garlands, beeswax candles, the bonfire throwing copper light against the smoke-darkened beams. The same faces, the same mead, the same roasted elk. The same careful distance people kept around me, though by now it had solidified into something institutional, like the roped-off space around an exhibit no one wants to touch.
-I worked the kitchen. Easier than sitting. Elaine had taught me that -- the utility of visible labor, hands too full for anyone to expect conversation. I carried platters, refilled pitchers, cleared plates. Owen tracked me from across the room, his green eyes checking my position every few minutes the way he'd been doing since my scent had changed, quiet and constant as a sentry.
-Cole was at the head table with Edmund. I could feel his heartbeat in my wrist -- elevated, irregular, the cardiac signature of a man winding himself toward something he'd rather die than do. He wasn't eating. Edmund's hand was on his shoulder, and I couldn't tell if he was steadying him or holding him in place.
-The feast wound down around eleven. Wolves drifted toward the bonfire circle for the solstice stories. I slipped out through the kitchen entrance, the same way I'd come in, and the cold hit my face like a slap. December air. Pine sap and frost and the distant mineral smell of the frozen river.
-I was halfway to our cabin when I heard him behind me.
-"Lena."
-The first time he'd said my name in a year. My body recognized his voice the way it recognized his heartbeat -- instantly, cellularly, without permission. I stopped on the path. Didn't turn around. The snow was blue-white under a half-moon, and his shadow stretched past mine on the ground, longer because he was taller.
-"Lena. Please."
-I turned.
-Cole Varen stood ten feet away in the dark. No coat. His breath clouded the air between us. He looked like he hadn't slept in days -- hollowed cheeks, bruised shadows under his eyes, his jaw set so tight I could see the muscle jumping even at this distance. His left sleeve was pushed up. The rune mark on his wrist was visible, silver-blue and pulsing, and the fact that he'd stopped hiding it told me everything about what was coming.
-You don't bare the wound unless you're about to make a bigger one.
-"I can't do this," he said.
-Four words. No preamble. No ceremony language, no formal audience, no political phrasing rehearsed in Edmund's study. Just Cole, on a frozen path between the longhouse and my cabin, with his mark showing and his voice cracking on the third word.
-"I know," I said.
-And I did...`,
-        `I don't know how long I stood by the fence. Long enough for the cold to stop being about the Solvar and start being about December. Long enough for the feast noise inside the longhouse to thin as wolves headed home. Long enough for my hands to go numb, which was useful because it meant I couldn't feel the scar pulsing against my wrist, only the absence of what had pulsed there before.
-Owen found me. Of course Owen found me.
-He came down the path with his coat unzipped, moving fast, and the look on his face told me he'd seen Cole come back inside alone. He didn't ask what happened. He looked at my hand gripping the fence post, at the rigid line of my shoulders, at the sleeve that had ridden up to show the silver scar on my wrist.
-"Okay," he said quietly. "Okay. Come on."
-He put his coat around my shoulders. Steered me home. Sat me on my bed, wrapped a blanket around me, pressed a mug of something warm into my hands. I held it without drinking. The ceramic was hot against my palms and the Solvar was cold against my wrist and my body couldn't reconcile the two temperatures, couldn't decide whether to shiver or be still.
-Owen sat on the floor beside my bed, his back against the frame, his shoulder touching my knee. He didn't speak. He didn't need to. He stayed, and that was the thing -- Owen always stayed.
-The front door opened downstairs. My father's voice, low and controlled in the way that meant he was furious. Then Edmund's, carrying even through two floors of old timber: "The boy made his choice, Ward. It's done."
-"It's done?" My father's control slipped. Something hit the table -- his fist, or his open palm. "You spent a year in his ear, Edmund, and you want to stand in my house and tell me the boy made a choice?"
-"Careful." Alpha authority. The weight of rank pressing down on the word. "You're speaking to your Alpha."
-"I'm speaking to the man who looked at my daughter's bloodline and decided she wasn't fit to stand beside his successor. Don't dress it up."
-Silence. Then Edmund's voice, quieter but no softer: "The Circle would never have sanctioned it. You know that. An Ashvein bonded to a future Alpha? Every pack in the territory would have challenged us."
-"So you taught your protege to be a coward. Congratulations."
-The front door opened and closed. Edmund leaving. My father's breathing was audible even from upstairs -- ragged, heavy, the sound of a man swallowing fury because there was nowhere safe to put it.
-Owen's hand found mine in the dark. He squeezed hard enough to hurt. His way of saying: I heard it too. I'm still here.
-The next three days passed in the particular silence of a house holding its breath.
-My father didn't rage. That was the thing. Ward Ashwood was a man built for fury -- two hundred and twenty pounds of it, hands that could crack a log splitting maul in half, a voice that carried through three floors of old timber when he let it. The night of the rejection, when Edmund had stood in our kitchen and said the boy made his choice, my father had hit the table hard enough to leave a dent in the pine. That was rage. That was impulse. That was a father's body doing what his rank wouldn't let him do to the Alpha standing in his house.
-This was different. This was quiet.
-I noticed it on the second day. The Solvar ached against my wrist -- cold, steady, a low-grade throb that spiked when I moved too fast or breathed too deep, the scar settling into its permanent temperature the way a burn settles into a scar. My left hand tingled sometimes. The bond's residue, maybe -- the ghost-frequency of a connection that had been cut but hadn't finished bleeding. I pressed my thumb into the silver crescent moons and felt the absence of Cole's heartbeat like a missing tooth, the tongue returning to the gap again and again, probing the emptiness because the emptiness was more real than anything around it.
-But I wasn't dying. I wasn't planning to run. I was lying on my bed with the glow-in-the-dark stars that had stopped glowing years ago -- Orion with his crooked belt, the lopsided Dipper -- and I was shattered, but I was here, and the here-ness felt like something I could hold onto, however loosely, however much the holding hurt.
-Then I heard my father's voice downstairs.
-Not arguing. Not the controlled roar he'd used on Edmund. Something worse. Low, measured, deliberate -- the voice Ward Ashwood used when he'd already made a decision and was working out the logistics. The voice he used for patrol schedules and supply requisitions and the careful, methodical planning that made him the best Beta Granholt had ever had. I'd grown up hearing that voice through floorboards and closed doors. I knew its weight. I knew what it meant when it dropped to that register: not anger anymore, but architecture.
-I sat up in bed. The hallway was dark. The sound carried through the old timber of the house the way it always had -- muffled but legible, the consonants softened by wood and distance but the cadence unmistakable. He was in the kitchen. Talking to someone. Rowan, maybe -- I caught the faint second voice, quieter, the measured tone of my uncle the way he sounded when he was being consulted on something he didn't want to advise on.
-I moved to the top of the stairs. Not sneaking. Just listening. The way I'd listened a thousand times as a child, sitting on the landing in my pajamas while the adults talked about things they thought the floorboards would keep from me.
-"...formal challenge." My father's voice. Flat, certain.
-A pause. Then Rowan: "Ward. Think about what you're --"
-"I've been thinking about it for three days. I've done nothing but think about it."
-"Alpha challenge rites aren't --"
-"I know what they are."
-"Then you know the odds. Edmund is forty years your senior. He's held that position for --"
-"I don't care about the odds." A creak. "He destroyed my daughter. He spent a year in that boy's ear, and he sat in my house and told me it was done, and now my girl can't sleep and her wrist is ice and she flinches when she hears boots on the porch because she thinks it's him. He did that. I don't care about the odds."
-Silence.
-Then my father, quieter: "He destroyed my daughter. I'll take his title or I'll die trying."
-The floor was cold under my bare feet. The Solvar pulsed against my wrist. I gripped the banister and understood.
-My father was planning to challenge Edmund Hale for Alpha.
-He would lose.
-The certainty settled in my chest like a stone.
-Because of me.
-If I stayed, my father would challenge Edmund. If my father challenged Edmund, my father would die.
-The logic was simple. The math was brutal.
-If I was gone, there was nothing to fight for.
-My father loved me enough to die for me.
-I loved him enough to disappear so he didn't have to.
-The Solvar pulsed.
-And I made my decision.`,
-        `The house was quiet in the way that only houses with sleeping people are quiet -- not silent, but layered, the breathing and settling and small unconscious sounds that mean everyone has stopped performing for the day. My parents' light had gone out at eleven. My father's breathing shifted to the deep, rhythmic pattern of sleep within twenty minutes -- Ward Ashwood slept the way he did everything else, thoroughly and without apology. My mother took longer. I heard her get up once for water, the soft pad of her feet in the kitchen, the tap running and stopping. Then nothing.
-Owen wasn't home. He'd left that morning for a border patrol with the eastern sentries -- three days, maybe four, checking the boundary markers along the ridge where Granholt territory met unclaimed forest. Keira had gone to her mother's cabin for the duration. The house was emptier than it had been in weeks, and I'd noticed this the way you notice a door left unlocked -- not with relief, exactly, but with the particular awareness of someone who has been waiting for an opening. I hadn't planned it this way. Owen's patrol schedule was posted on the longhouse board; I'd seen it two days ago and felt something shift in my chest -- not decision, not yet, but the removal of an obstacle. The removal of the one person who would have seen through any lie I told, who would have read the set of my shoulders or the scent of my intent and known, with the infuriating accuracy of a brother who had been studying me since birth, that I was about to do something irreversible.
-Owen was forty miles east, sleeping in a patrol tent with three other wolves. He wouldn't know until the postcard arrived. Months from now. Maybe longer. I sat on the floor of my bedroom and pressed my thumb into the Solvar. The cold was deep tonight -- not the surface chill of the first weeks, but something structural, settled into the bone like frost in old timber. Beneath it, a faint ghost-rhythm I couldn't quite name -- something residual, the last static of a dead channel. My left hand tingled. The scar ached. But I wasn't leaving because of the scar.
-Two hours ago, my father had been in the kitchen with Rowan. I'll take his title or I'll die trying. The words lived in my chest like a splinter -- small, sharp, impossible to extract without tearing something. Ward Ashwood, who had never in his life made a decision he couldn't defend with logic and precedent and the careful, methodical planning that had made him Beta, was planning to walk into a challenge circle against an Alpha who would break him. Because of me. Because his daughter was upstairs with a silver scar on her wrist and a flinch she couldn't control, and Ward could not look at that every day and do nothing. If I was here in the morning, the planning would continue. If the planning continued, the challenge would be filed. If the challenge was filed, my father would fight. If my father fought Edmund Hale, my father would die. The logic was a straight line. The only bend I could put in it was at the beginning.
-I stood up.
-No bag. That was the first decision, and it changed everything after it. A bag meant a plan, and a plan meant I could be talked out of it, and the distance between this moment and the moment I lost my nerve was exactly the length of time it would take to fold a shirt. I shoved my wallet in my back pocket. Phone in the front. I pulled on boots, laced them tight, zipped my jacket to the throat. The emergency cash in the mudroom lockbox -- I took three hundred of the five hundred, because taking all of it was theft and taking none of it was performance. I left my keys on the hook. Left my truck in the drive. Left everything that could be traced or tracked or used to narrow a search radius.
-I stopped at my desk. The letter sat in my mind like a stone I couldn't swallow. Three drafts over the past two days, written and destroyed. The first too long. The second too honest. I couldn't sit at this desk again and compose my own disappearance in neat handwriting while the ink blurred because I was crying. Instead, I opened the shallow drawer where my mother kept a paring knife for cutting twine around bundles of dried herbs. The blade was small and sharp and familiar. I pressed the point into the doorframe of my bedroom. Soft pine. The knife bit in easily. I carved five words, small and deep: Not your fault. I'm sorry. Five words. Not enough. Not the right ones. But they were true.
-I left the knife on my desk. Turned off the light.
-The hallway was dark. I moved through it by memory. The night was clear and brutal. My breath turned white. I walked past the truck without looking. At the treeline I stopped, stripped, packed my clothes, sealed them tight, and bit down on the bundle. Then I shifted. The cold vanished. My wolf took over. The world sharpened. The Solvar dulled in this form -- not gone, never gone, but quieter.
-I ran south.
-Through forest, through frozen creeks, through moonlit clearings. I did not look back. The forest didn't care who I was. At thirty miles, the ghost-rhythm weakened. At fifty miles, it disappeared. I stood in the clearing and felt it gone. The Solvar remained -- cold, permanent -- but quieter. I kept running.
-Dawn found me near a highway. I shifted back, got dressed, and walked to a gas station. "Next bus south?" "Six-forty. Wenatchee." I paid, waited, then got on the bus when it came. I sat in the back and watched the mountains fade through the window. I wasn't brave. I was just leaving to keep my father alive.
-The bus moved south. The Solvar pulsed.
-Five words carved into wood. That was all I left.`,
-        `The wolves came into The Pickaxe on a Thursday in November, and I almost shattered a pint glass with my bare hand. Not literally. But the moment the door swung open and the cold air carried their scent across the bar -- pine-sap and granite and the unmistakable musk of shifted wolves, layered and organized, a pack scent that clung to their jackets like cigarette smoke clings to a smoker's -- my hand locked around the glass I was drying and squeezed until the tendons in my forearm stood out like cables. Five years of hiding. Five years of no wolves in Breck. And now three strangers walked in trailing pack scent like a neon sign, and every cell in my body went to a place I hadn't been since January in the North Cascades.
-Three of them. That was worse than one. One wolf might be passing through -- a loner, a drifter, someone between territories with no agenda. Three wolves moving together meant purpose. Organization. A pack that had sent them here. The first was a woman -- late twenties, lean and watchful, dark hair pulled back tight, the kind of compact build that said tracker before it said anything else. She came through the door first and her eyes swept the room in a single fluid pass, cataloguing exits, reading threat levels, doing the thing we all do in unfamiliar territory, the scan that looks casual to humans and screams wolf to anyone who knows what they're seeing. Behind her, a broad-shouldered man in a Carhartt jacket and Sorel boots, dark beard, wind-chapped face. The third was younger, quieter, hanging back near the door with his hands in his pockets and his chin up -- a rear guard, watching the lot while the other two cleared the room.
-The woman's gaze passed over me. Paused -- half a second, maybe less. Then kept going. She hadn't caught my scent. Not fully.
-The Pickaxe was saving me. Five years of fryer oil and Pine-Sol and the mineral tang of iron dust that lived in the walls, the ceiling tiles, the grout between the floor tiles -- it was layered so thick over everything that my own scent was buried. To wolves scanning casually, I was just a bartender in a flannel shirt, standing behind a bar that smelled like every dive in the Iron Range. Human. Unremarkable. Nobody. But the woman's pause had been half a second too long. She'd caught something. A trace, maybe -- the faintest thread of Ashvein scent beneath the fryer oil, not enough to confirm, just enough to make her nostrils flare and her head tilt a degree to the left before she overrode the instinct and moved on.
-I set the glass down carefully. My hand was shaking. I pressed it flat against the bar top and held it there until the tremor stopped. "What can I get you?" My voice was even. I'd had five years of practice making my voice even.
-The man in the Carhartt ordered three Grain Belts. The woman said nothing -- she'd taken the stool with the best sightline to the door and was scanning the room again, slower this time, her nose working beneath the casual facade. The third wolf stayed near the pool table, not playing, just present, and I could feel the triangle of their positioning like a net being cast across the room.
-Their pack scent was unfamiliar. Not from any territory I'd known in the Cascades -- something western, coastal, carrying the faint notes of old-growth forest and river stone. An organized scent. A deliberate scent. The scent of wolves who'd been sent somewhere specific to look for something specific. I poured three Grain Belts, set them on the bar, and retreated to the far end where I kept the inventory clipboard, because distance mattered and every foot between us was a foot their noses would have to work harder to cross.
-Hank was at his usual stool, telling his walleye story to no one in particular. Two of the taconite guys were playing pool in the back. The jukebox was running -- Springsteen, "State Trooper," the live version that sounded like a man screaming into a void. A normal Thursday. Nine P.M. Three hours until close.
-The wolves drank slowly. The woman -- the tracker, I was sure of it now -- kept her nose working. I could see it in the slight flare of her nostrils every time I moved behind the bar, the way she'd pause mid-sip when a draft from the kitchen shifted the air. She was trying to get a clean read through five years of accumulated grease and iron dust and Pine-Sol, and the fryer was winning, but barely.
-The man in the Carhartt watched the pool game, checked his phone, said something low to the woman that I couldn't catch over the jukebox. She shook her head -- a small, frustrated gesture. Can't confirm.
-Liv was off tonight. I was alone behind the bar, which meant no one to notice that my hands hadn't stopped shaking, or that I'd pulled my sleeves down three times in twenty minutes, or that I was standing at the far end of the bar with my back against the bottle shelf like a woman with an exit strategy she hoped she wouldn't need.
-The wolves finished their beers. The man left a twenty on the bar. The woman slid off her stool and paused -- one last sweep of the room, her gaze lingering on me for a beat that lasted exactly long enough to make my pulse spike before she turned for the door. The third wolf was already outside. They moved the way they'd entered: organized, deliberate, a unit.
-The door closed behind them. Cold air gusted in and guttered out. Springsteen wailed on.
-I stood very still for a long time. The Solvar pulsed against my wrist, and for the first time in months it felt like what it was: a mark. A brand. A thing that identified me to anyone who knew what to look for. If the fryer hadn't been running, if my sleeve had slipped, if that tracker had stood closer -- everything could have ended tonight.
-Three wolves. Not passing through. Sent. The difference between a stray spark and a lit fuse.
-I locked the door at closing time and climbed the back stairs to my apartment and sat on the mattress on the floor and stared at the north-facing window and breathed. Five years. And still, three wolves in a bar could unravel me to the studs.
-The town was called Breck. Population nine hundred and shrinking, built on a mine that had been tapping out since the Reagan administration. I'd arrived five years ago on a Greyhound bus that stopped in Virginia, Minnesota, then a county transit van to Eveleth, then on foot. Breck wasn't a destination. It was where the inertia gave out.
-Greta Lindahl owned The Pickaxe and the studio above it. She'd hired me the day I walked in. Three years later, she retired and left me the keys. Now I opened six nights a week, closed alone, and climbed the stairs to a studio with sloped ceilings and a radiator that clanked like a prisoner tapping code through the walls. I slept on a mattress on the floor because buying a bed frame would mean I was staying, and I couldn't afford to name what I was doing here.
-The Solvar lived on the inside of my left wrist. Silver crescent moons, raised and permanent, cold the way a river stone is cold after frost. I wore leather cuffs to hide it. Liv called it my style. I let her believe that.
-There were no wolves in Breck.
-That was the plan.
-Five years.
-Until tonight.`
+        `Sublevel three was empty except for me and the man in Cell 7.
+I logged in at 22:00. The terminal pinged once and Subject 7's vitals came up on the screen - cortisol, temperature, pulse, all climbing in the pattern that meant rut onset.
+Standard window. Three-day projection. Hourly visual checks per protocol, senior-staff handover at 04:00. The same notification I had clocked in to four times in the last two years, on four other captives, in four other cell blocks. The same procedure I had been trained for during my first month at Carrow.
+I signed the log and rolled my shoulders against the chair.
+There was a small ache behind my right eye. I told myself it was the long drive in from the staff barracks. Nineteen weeks past my last day off, forty hours past my last full sleep - any one of those was enough to give a person a headache.
+I stood up to walk the corridor for the first round, and that was when my low back went hot.
+Not warm. Hot. A deep slow heat that bloomed under my belt and settled into the small of my spine like a hand had been laid there.
+I stopped halfway between the desk and the corridor mouth and pressed my palm against my back through the fabric of my shirt. The heat was real. It was inside me. It had not been there ten seconds ago.
+I made myself walk.
+Eight cells, seven empty. The fluorescents hummed in their old dead pitch and my boots on the concrete were the only other sound in the world.
+I did not look into Cell 7 when I passed it. I had never looked. I listened instead - because that was what the field handbook had taught me to do during a rut window - listen for distress vocalizations, breathing irregularities, the telltale grind of restraints against concrete.
+On the other side of the steel he was awake - the way he was always awake during my rounds. The way he had been awake for ninety-one nights without me ever quite catching him at it.
+Tonight my body wanted to look. Tonight my body wanted to put my hand against the steel and feel the temperature of the metal where his shoulder might be touching it on the other side. Tonight the wanting was happening in a place under my ribs I did not have a name for - and the wanting was getting worse with every step.
+I forced my feet down the rest of the corridor. By the time I made it back to the desk my hands were trembling and the heat in my low back had spread up my spine and down my thighs.
+I tried to sit and the chair was wrong against my body in a way I could not fix. The seam of my pants between my legs was the only thing in the room I could think about. My thighs were slick under the fabric.
+Slick was the word the field handbook used. I had been reading the field handbook every night of my training and every night of my last two years on this job - because it was my job to know what was happening to a captive on the other side of a steel door so I could log it correctly.
+Slick was the word the field handbook used for a symptom that should not have been possible in my body.
+The wolf-physiology manual was still open on my second monitor. I had pulled it up an hour ago for Subject 7 - the way I pulled it up at the start of every rut watch, second tab, receptive-party symptom section, pre-loaded for the duty checklist.
+My eye landed on the bullet points without my permission.
+Vasodilation. Slick production. Hypersensitivity to scent stimulus.
+The manual was for him. Line by line, it was describing me.
+I made a sound at the back of my throat I had not given permission for - and I forced my hands flat against the desk and bit down on the inside of my cheek until I tasted copper.
+I was human. Every test the company had ever run on me had said I was human.
+Every immunization, every clearance physical, every blood panel they pulled at the start of each contract year had come back with my name on it and the word HUMAN in the species column and a green check mark beside it.
+I pressed my face into the cold metal of the desk and tried to make my body remember how to be a body.
+It did not.
+23:00. Second check.
+I made it ten meters down the corridor and had to stop with my hand against the wall.
+I was not walking right. My thighs were sliding against each other inside my pants and the friction was unbearable in both directions.
+Somewhere in the last ten meters I had reached up to undo the top button of my tactical shirt without knowing I was doing it. My collar was open at my throat. The cotton was sticking to the small of my back where the heat was.
+I undid the second button on purpose - because if I did not get air against my skin I was going to make a sound I could not take back. The sound was already gathering at the base of my throat like something that had been waiting to leave my body for a long time.
+By the time I reached Cell 7, my jacket was open. My belt was loose. My breath was coming in a register I had never heard from my own body, and my hand on the observation port latch did not feel like mine.
+I slid the port open.
+He was on his feet. He was at the door. He was six inches from my face through the slot, breathing through his mouth like a man who had just caught a scent he had not been expecting.
+His eyes were on mine the way nothing had ever been on mine in my life.
+For three months he had been on the bunk with his eyes down and his back to the corridor. I had walked past this door more than two hundred times and I had never once seen the front of him when he was awake.
+Tonight he was awake. Tonight the chains at the wall behind him were already taut, his hands were open at his sides - and he was standing as far forward as the steel would let him be.
+I should have closed the port. I went to my knees instead.
+I did not decide to go to my knees. My legs decided.
+I was on the cold concrete of the corridor with my back against the steel of his cell door and the port still open above my head. His presence on the other side of six inches of metal was the gravity I was orbiting now.
+I could feel the direction of him the way I could feel the direction of the floor. There was no ambiguity about which way was down and there was no ambiguity about which way was him.
+A sound came out of me I had not given permission for. Then another.
+My hand went to the front of my pants. I dragged it away. My hand went back. I held my own wrist down against the concrete with the other hand and that was the only thing that worked.
+My hips were moving against nothing. My uniform shirt was completely undone now, falling open at my collarbones, and my undershirt was sticking to my breastbone with sweat I did not know I had been making.
+I tried to think about the senior-staff handover at 04:00. I tried to think about quarantine protocols. I tried to think about the green check mark on my last blood panel.
+I could not think about anything except him. I could feel him through the steel.
+His voice came through the open port above my head. Low and dark and careful, the first sentence he had spoken in three months.
+"You shouldn't be here."
+I made a sound at the sound of him that I did not have a word for.
+"Marrow." He had read my name tag every shift for three months and had never said it. He said it now like he had been saving it for a moment that was finally allowed to happen.
+"Whatever is happening to you is going to keep happening. Do you understand that?" His chains shifted against the wall. "Walk away from this door. Now. While there is anything left of either of us that can choose."
+"I can't," I said. My voice came out of me in pieces I did not recognize. "I can't move. I tried."
+"Tess." He had been listening to senior staff use my first name through the door for ninety-one days - and he had been saving that too. "Look at me."
+I dragged myself up the steel just enough to put my eyes at the level of the open port. He was right there. I was on my knees on the corridor side of his door and he was straining against the chains on the other side - and we were six inches and a piece of metal apart.
+His eyes had a darker ring around the iris than the dossier photo had ever shown.
+"You're not supposed to be reacting to this." He was in rut and in chains and he was the calmer of the two of us. The difference in our composures was the thing I would think about for a long time afterward.
+"I don't know why you are. But you have to walk away. While there is still a door between us." His jaw worked behind the slot. "Tess. While there is still a door."
+"I can't move my foot."
+His face did something behind the slot. "Tess. No."
+My free hand was on the biometric pad with no memory of moving.
+The pad was for senior staff during a rut window. The pad was a felony for a junior guard at this hour - the kind of felony that ended a career and put a person in a quarantine cell for a debrief that lasted weeks.
+The pad was the line between everything I had been for three years and whatever I was becoming in the next ten seconds. My palm was on it. The LED above the scanner was already turning green.
+The pad accepted my print.
+The cell door slid open with the same hydraulic sigh it made for senior-staff entry. I crawled across the threshold on my hands and knees because my legs would not lift me. The door closed behind me with the same sigh, and the lock engaged with a soft mechanical click that landed in my teeth.
+I was inside the cell.
+He was three meters away from me, chained to the wall opposite the door, and he was pulling against the steel with everything he had. The chains held. The wall held. He could not reach me.
+I could reach him.
+I started to.
+I was on my hands and knees on the cell floor in a half-open jacket and an undone belt and a uniform shirt that was hanging from my shoulders like a skin I had been trying to shed for an hour. I was crawling toward an alpha in rut who was telling me to stop and could not make me stop.
+He was a meter away. Then less. The chains were creaking against the wall behind him and his bare feet were against the concrete, and I could smell him directly now, without a steel door between us. The smell was everything I had ever needed and would ever need.
+He said my name once more, ragged, the way you say a name when there is no other word.
+
+The fluorescent overhead cut out and the cell went red.
+Distant: gunfire. Then closer. Then closer.
+We both turned our heads toward the door. He looked back at me first.
+"Stay behind me," he said, in a voice I had never heard a captive use to a guard. "Whatever comes through that door - stay behind me."
+His chains creaked as he tried, again, to step in front of me.
+The chains held.`,
+        `I had been counting the silver wires in my wrists for forty-seven days when her smell changed.
+The wires were a Carrow specialty. A thin strand of silver was threaded under the skin at the base of each thumb, looped through the radial vein, exited above the wrist, and was anchored at the inside of the elbow with a small mechanical clip. There were six per arm. I had counted them every day for forty-seven days because counting was the only thing my body could do that did not lose me ground.
+Wolves cannot shift through silver. Wolves cannot heal through silver. A wolf bound in twelve wires is a wolf in a cage made out of his own blood, and the cage is the part of him that used to be the cage's enemy.
+I had been in Cell 7 for ninety-one days. I had stopped speaking on day twelve. I had stopped eating most of what they brought me on day forty.
+The interrogator was a woman named Vetra. She asked me very polite questions about a logging camp called Hatchet, and a woman named Linnea Doran, and the names of every wolf I had ever loved. She did not raise her voice. She did not need to. Silence was the one form of resistance I had left, and she was patient enough to wait me out - and I was stubborn enough to make her wait.
+On day eighty-nine, the woman who walked the corridor outside my cell at 22:00 every shift smelled different.
+I had not been listening for her smell. I had been listening for her boots.
+Her boots had a particular cadence on the concrete - five footfalls between cell doors, a pause at Cell 5 where she always shifted her weight from one foot to the other, a quicker step past Cell 6 because Cell 6 was where the lights flickered and she did not like the flicker. I had memorized her boots without choosing to. It was the kind of memorization a man does when he is bound in silver and there is nothing else moving in the world. I knew her name from her tag, the way the senior staff said it on the radio.
+Tess Marrow.
+I had said her name in my head every shift for ninety days and never said it aloud - because saying her name aloud would have made her real, and a wolf in silver could not afford to make a Carrow guard real.
+Her smell hit me through the steel two hours before her shift started.
+It was a small change. The kind of change you would not notice on a stranger you had never smelled before. A half-degree shift in the chemistry of her skin, an undertone of something that had not been there yesterday. My wolf - my wolf, who had been a coal going dark behind silver for ninety days - lifted his head and made a sound I had not heard from him since they took me down at Hatchet Camp.
+I lay on the bunk in Cell 7 with my eyes closed and my wolf saying something I had not let myself hear in three months - and I tried to figure out what was happening to a woman I had never spoken to.
+I could not figure it out. There was no language for what was happening to her. There was no language for what was happening to me. There was only my wolf, awake for the first time in ninety days behind a wall of silver wire, saying that's her, that's her, that is her, in a register that meant the same thing it had meant when my father's wolf said it about my mother.
+I made myself stop thinking about it. There was no version of what I was doing in my own head that did not get her killed in the morning by Carrow's medical wing, so I made myself stop.
+I waited for her shift.
+Her shift came. Her boots stuttered in the corridor. I will not put on this page what I heard happen to her in the four hours between the start of her shift and the moment she put her hand on my biometric pad. She lived through it. I listened through it. The space between us was six inches and a piece of steel and a hundred years of bad blood she did not yet know she had been born into - and the steel held until it did not.
+When she opened the observation port for the third time and went down on her knees on the corridor side of my door, I broke a silence I had been carrying for ninety-one days - and I said her name out loud for the first time in my life.
+I told her to walk away. I told her three times. I was the calmer of the two of us in that corridor, in rut and in chains and bleeding into my own elbows from the silver wires - and I do not know how I was the calmer of the two of us, and I will not lie about it on this page. I was not calm. I was a man in chains watching a woman his wolf had decided about reach for the line that ends a career, and I was the calmer of the two of us only because I was the one with the steel still between him and the thing he wanted.
+The pad accepted her print.
+The cell door slid open with the same hydraulic sigh it made for senior staff, and Tess Marrow crawled across the threshold of my cell on her hands and knees because her legs would not lift her, and the door closed behind her, and the lock engaged - and we were three meters apart in a room that had been a steel barrier ten seconds ago.
+I pulled against the chains. The wires bit. The clips at my elbows tore. My jaw set against the pain. I did not care.
+She started to crawl toward me.
+I said her name once more, ragged - the way you say a name when there is no other word, and I wanted her on her knees in front of me more than I had ever wanted anything in my life, and I wanted her to walk back out of this cell more than I had ever wanted anything in my life, and the two wantings were tearing me in half down the line of my own ribs.
+She was a meter away when the fluorescent overhead cut out and the cell went red.
+I knew the sound of pack ordnance.
+I had been hearing it in my head for ninety-one days. The first gunfire was sub-sonic - Cole's preferred weapon. The second was the heavier signature of the rifles Wyatt liked. The third was a breach charge against a steel door three corridors away.
+My pack was here.
+Tess froze in the middle of the cell floor on her hands and knees, and she turned her face toward the cell door - and I turned my face toward the cell door, and for a half-second I was the only thing in the universe that knew what was about to happen to a woman who had crawled across the floor of an enemy cell because her body had decided about a man she had not been allowed to want.
+"Stay behind me."
+I said it in the voice of an Alpha to anyone in the world who needed an Alpha. The chains creaked behind me as I tried to step in front of her. The chains held.
+The cell door blew open.
+Wyatt came through the smoke first - the way he always came through the smoke first, with Cole on his flank and three other Ravnskar wolves at his back.
+Wyatt's eyes found me. His eyes found my chains. His eyes found Tess on the cell floor on her hands and knees in a half-undone uniform, with the amber starting to ring her irises in a pattern Wyatt had been seeing on Ravnskar females his whole life.
+Wyatt stopped walking.
+Cole did not stop walking. Cole crossed the cell to me in three strides and put his hands on the silver wires at my wrists and started cutting them with a tool he had been carrying for ninety-one days, because he had been planning this moment for ninety-one days. The wires came out of my arms one at a time. With every wire, my wolf was a degree closer to the surface and a degree more able to stand up.
+Wyatt was still looking at Tess.
+"Kieran." His voice was the voice it had been at the council the morning after Linnea died. Steady. Quiet. Not warm. "Who is the woman?"
+I looked at Tess on the cell floor.
+She looked back at me. The amber ring around her irises had not been there when her shift started and was there now, and she did not know it was there, and I did know, and there was no version of the next ten seconds that ended with me leaving her on the floor of a Carrow black site for the medical wing to find in the morning.
+"She comes with us," I said.
+Cole did not look up from the wires. Cole said, "Copy."
+Wyatt said nothing.
+I crossed the cell to Tess on legs that were almost mine again. I knelt down on the concrete in front of her, and I put one hand under her shoulder, and I gathered her against my chest the way you gather something you have just been given that you are not allowed to drop. Her uniform shirt slid further off her shoulder. Her undershirt was wet. Her amber eyes closed against my throat the moment her cheek touched my collarbone, and the bond that was not yet a bond hummed once, low, in a register I felt in my teeth.
+I lifted her.
+I carried her out of the cell I had lived in for ninety-one days, past Cole's cutting tool and Wyatt's silence and the bodies in the corridor that someone in my pack had put there. Up the stairs of Sublevel Three. Through the gunfire on Sublevel Two. Into the cold dark of the Idaho-Montana border at 04:00 in mid-November.
+I put her in the back of the lead vehicle of the convoy myself.
+She did not wake when I lifted her into the cab. She did not wake when I climbed in beside her and pulled the door shut. She did wake, briefly, when the vehicle started moving, long enough to find my collarbone with her face and let out a sound that was not quite a word, and then she was under again, and her breathing settled into the rhythm I had been breathing in for ninety-one days without knowing I was waiting for it.
+Wyatt was driving the lead vehicle.
+The convoy crested the gravel access road and turned onto the state highway, and the burning compound was a small orange smudge in the rearview mirror behind us, and Wyatt's eyes met mine in the mirror once.
+The question was still in his face. What have you done?
+He did not ask it again. He did not need to.
+I am sorry about Linnea, I said to him through the mirror, in a voice he could not hear because I had not made it a voice yet.
+It was the sentence I had been holding for ninety-one days in a cell where there had been no one to say it to, and it was the sentence I should have said the moment Wyatt's smoke-blackened face had appeared in the door of Cell 7, and it was the sentence I would say properly before the sun came up. Tonight there was a woman against my chest with the amber starting to ring her irises and I did not have language left for both of them at once, so I held the sentence, and I held Tess, and I let Wyatt's silence in the front seat be the only answer my pack could give me until we were home.
+The convoy drove east.
+Tess slept against my collarbone. Her hand had found a fistful of my shirt at some point and had not let it go. The dark closed over the road behind us, and the wires at my wrists were gone for the first time in ninety-one days, and my wolf was awake at the back of my chest and saying her name in the rhythm of her breathing.
+I had not spoken in three months. I had spoken five sentences in the last hour. I would have to learn how to talk again before I got home.
+I had three hours of road to figure it out.`,
+        `I came back to the world in a moving vehicle.
+The first thing I knew was the dark. The second thing was the engine, low and disciplined under me. The third thing was that I was not alone - that there was a body against my body on the bench seat of whatever truck this was, and the body was warm and bigger than mine and breathing in a slow careful rhythm I could feel through both our shirts.
+The fourth thing I knew was that my hands were not bound.
+I should have been bound. I was a Carrow guard who had walked into a captive's cell during a rut window. I was a defector. The first thing my company did to defectors was bind their hands. My hands were free against the door of the truck and against the warmth of the man I was leaning into, and I did not understand that, and I did not understand any of it, and the world was a blur of dark trees through the windshield in front of me.
+I tried to lift my head.
+A hand at the back of my neck - broad, steady, undemanding - kept it where it was. The hand was not holding me down. The hand was just there, the way you put a hand on a child you do not want to wake.
+"Stay where you are," a voice said. "We're an hour out from the border."
+It was a voice I had heard before. It was a voice I had heard for the first time tonight, through six inches of steel, with three months of saved silence behind it. It was the voice of the man who had told me to stay behind him.
+I closed my eyes.
+I drifted.
+There were headlights coming the other way occasionally on what must have been a state highway. Each pair of headlights moved across the inside of the truck and then went away. There was a heater going somewhere down by the floorboards. The body I was leaning into smelled like woodsmoke and leather and something dark and mineral I did not have a word for, and the smell was the only thing in the truck that was holding me to the present.
+Every time a pair of headlights crossed the cab, I caught a half-second of the man's profile. Dark hair grown long, going to silver at the temples earlier than his age would suggest. A scar high on his left cheekbone that was still pink at the edges. A jaw that had been clenched for a long time and was finally relaxing.
+He was looking down at me. Not all the time. But every time the headlights came he was looking down at me, and his eyes had a darker ring around the iris than I had seen through the slot in his cell door, and that ring was the calmest thing in the world.
+I tried to remember his name.
+I did not know his name. I had only known his cell number for ninety-one days.
+"Subject Seven," I said into his collarbone. My voice was wrecked. It did not come out the way I meant it to come out.
+The hand at the back of my neck moved. Not away. Down. He drew his thumb along the line of my hair against my nape, once, slow.
+"My name is Kieran," he said.
+"Kieran." I had never said the word in my life. It came out in pieces. "Where are we going?"
+"Home," he said.
+I drifted again.
+I kept coming back in slices.
+Once, I came back and the truck was on a gravel road, and the gravel was loud under the tires, and a man's voice in the front seat - older, dryer, the voice of a man who had been driving for hours and was tired in his shoulders - said, "Twenty minutes."
+Once, I came back and someone in the seat behind me said something low to Kieran in a language that was not English. Kieran said two words back in the same language. The someone behind me was quiet after that.
+Once, I came back and Kieran was looking down at me, and his face had the careful patience of a man holding something he had not yet been given permission to hold, and I tried to lift my hand to his face and could not. My fingers twitched against the front of his shirt. He covered my hand with his.
+"Sleep if you can," he said.
+I tried.
+I could not sleep, exactly. My body was not sleeping. My body was doing something else, something underneath sleep - re-tuning, the way an instrument re-tunes when you change the strings. Every cell of me was going through its symptoms one by one and reassigning them to a different system than the one I had been using my whole life. My hands felt different. My hair felt different against the back of my neck. The skin at the inside of my wrists was tingling.
+I was not Tess Marrow the Carrow guard anymore. I did not know what I was. I knew that the man I was leaning into was the only thing in the world that had a name for it, and that he had not yet decided to give the name to me, and that I was going to wait until he did.
+The truck slowed.
+I came back to the world more fully than I had been back to it since the cell. We were on the gravel still, but the gravel was different - softer, narrower, the grade steeper. The trees outside were closer to the road. The headlights of the second vehicle in the convoy were behind us in the rearview mirror, the way headlights look when you are climbing.
+The man in the front seat - the older one, the one with the tired shoulders - said, "Gates."
+A radio chirped.
+A voice on the radio I had never heard said, "Inbound, two vehicles, package recovered, plus one civilian." There was a pause. "The civilian - who is she?"
+The man in the front seat said, "Open the gates."
+The gates opened. I heard them, even from inside the cab - heavy on hinges that had been recently oiled.
+We rolled through.
+Kieran's hand at the back of my neck did not move. He said, very quietly, against the top of my head, "We're home."
+I lifted my head this time.
+He did not stop me
+I saw the Ravnskar compound for the first time through the windshield of the lead vehicle of a two-truck convoy at four in the morning in the middle of a Rocky Mountain valley I had never been told existed.
+The first thing I saw was the lodge - an old timber-baron's hunting lodge from the 1890s, three stories of dark wood and stone, lit at the porch by a single yellow lantern that had been left burning for the convoy. There were smaller cabins around it, a dozen of them, in a loose ring against the trees. There was a stable to the left and a workshop to the right and a separate building further back that I would later learn was the archive.
+The second thing I saw was the wolves.
+They were in human form. They were standing on the lodge porch and on the steps of the cabins and at the edge of the yard, and there were more of them than I had been expecting - twenty, maybe thirty - and they were all looking at the lead vehicle of the convoy as it pulled into the yard.
+Some of them were old enough to be grandparents. Some of them were children. Some of them were leaning on the porch railing the way you lean when you have been waiting for hours and your body is going to make you sit down soon. None of them were smiling.
+A woman with a long gray-white braid was the first to step down from the porch.
+She crossed the yard with the unhurried pace of someone who had decided every step she was going to take before she took it. She came around to the passenger side of the lead vehicle and she stopped a respectful arm's length from the door, and she waited for the engine to cut off, and then she opened the door.
+The cold mountain air hit me in the face and my stomach dropped. The open door framed her against the porch lantern behind her, and she looked at me for the count of three seconds, and her face did something I did not yet have a category for.
+Then she said, very quietly: "Welcome home."
+She did not say it to Kieran.
+She said it to me.
+I tried to say something back. My voice did not work. The blue-white shape of the lodge swam in front of my eyes and Kieran's hand at the back of my neck was the only solid thing in the world, and I was looking at a woman who had said the wrong sentence to the wrong person and I did not yet know that I was the right person and she was not wrong.
+Behind her, on the porch, a sandy-haired man with a face I would learn meant Beta was standing very still in the dark with his hands at his sides, and his eyes on Kieran, and his eyes were full of a question that had been waiting at this gate for ninety-one days.
+The convoy was home.
+I was somewhere I had never been.
+The woman with the braid extended her hand into the cab of the truck, palm up, the way you offer a hand to something you do not want to startle.
+"Come inside," she said. "There is a room for you."`
     ]
 }

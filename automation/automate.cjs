@@ -17,7 +17,8 @@ const PROJECT_ROOT = path.resolve(__dirname, '..');
 
 function selectRows(rows, { type, slug }) {
     return rows.filter((r) => {
-        if (r.type !== type) return false;
+        if (!['A', 'B', 'C'].includes(r.type)) return false;
+        if (type && r.type !== type) return false;
         if (slug && r.slug !== slug) return false;
         return true;
     });
@@ -29,6 +30,7 @@ async function processRow({ row, onLog }) {
         throw new Error('Both chapter columns are empty');
     }
     await validateAssets({ projectRoot: PROJECT_ROOT, slug: row.slug });
+    await setPlayableType({ projectRoot: PROJECT_ROOT, type: row.type });
     const content = generateDataTs({
         slug: row.slug,
         blurb: row.blurb || '',
@@ -41,11 +43,10 @@ async function processRow({ row, onLog }) {
     return outputPath;
 }
 
-async function runAutomation({ type = 'A', slug = null, csvPath, onProgress = () => {} }) {
-    if (!['A', 'B', 'C'].includes(type)) {
-        throw new Error(`Invalid type: ${type} (expected A, B, or C)`);
+async function runAutomation({ type = null, slug = null, csvPath, onProgress = () => {} }) {
+    if (type !== null && !['A', 'B', 'C'].includes(type)) {
+        throw new Error(`Invalid type: ${type} (expected A, B, C, or null for all)`);
     }
-    await setPlayableType({ projectRoot: PROJECT_ROOT, type });
     const rows = await readCsvRows(csvPath);
     const selected = selectRows(rows, { type, slug });
     const built = [];
@@ -93,13 +94,15 @@ async function main() {
         process.exit(1);
     }
 
+    const normalizedType = type && type.toLowerCase() !== 'all' ? type.toUpperCase() : null;
+
     const result = await runAutomation({
-        type: type || 'A',
+        type: normalizedType,
         slug: slug || null,
         csvPath,
         onProgress: (evt) => {
             if (evt.type === 'start') console.log(`Starting: ${evt.total} rows`);
-            else if (evt.type === 'row-start') console.log(`[${evt.index + 1}/${evt.total}] ${evt.row.slug} (${evt.row.name})`);
+            else if (evt.type === 'row-start') console.log(`[${evt.index + 1}/${evt.total}] type=${evt.row.type} ${evt.row.slug} (${evt.row.name})`);
             else if (evt.type === 'row-success') console.log(`  -> OK ${evt.outputPath}`);
             else if (evt.type === 'row-error') console.log(`  -> SKIP ${evt.error}`);
             else if (evt.type === 'log') process.stdout.write(evt.chunk);

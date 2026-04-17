@@ -102,23 +102,27 @@ const children = [
     P('Nhanh nhất, không cần Discord. Phù hợp khi chạy 1 lần.'),
 
     H('2.1. QUAN TRỌNG — phải "cd" vào đúng folder automation trước', HeadingLevel.HEADING_2),
-    P('Nếu chạy sai folder sẽ báo lỗi "Cannot find module ...automate.cjs". Luôn chạy 2 dòng dưới đây, copy cả 2 dòng cùng lúc rồi paste vào PowerShell hoặc Git Bash:'),
-    Code('cd "D:\\Quang\\Works\\12. RC_2\\Creative\\Playable_Project\\red-chapters-playable\\automation"\nnode automate.cjs --type A --csv "D:\\Quang\\Works\\12. RC_2\\Creative\\Playable_Project\\rc2_creative_v32.csv"'),
-    P('Dòng 1: chuyển vào thư mục automation. Dòng 2: chạy công cụ với type A (dark mode). Bắt buộc phải có dấu ngoặc kép "..." vì path chứa khoảng trắng.'),
-    P('Kết quả: các file .html được tạo trong thư mục red-chapters-playable/build/ với tên lấy từ cột name trong CSV. Ngoài ra CONFIGS.Layout.playableType trong configs.ts sẽ được cập nhật tự động thành "A".'),
+    P('Nếu chạy sai folder sẽ báo lỗi "Cannot find module ...automate.cjs". Luôn chạy 2 dòng dưới đây, copy cả 2 dòng cùng lúc rồi paste vào PowerShell hoặc Git Bash. Bắt buộc phải có dấu ngoặc kép "..." vì path chứa khoảng trắng.'),
 
-    H('2.2. Build type B (white) hoặc type C (magazine)', HeadingLevel.HEADING_2),
-    P('Chỉ cần đổi --type thành B hoặc C:'),
+    H('2.2. Build TẤT CẢ type A/B/C trong 1 lần (khuyên dùng)', HeadingLevel.HEADING_2),
+    P('Bỏ --type là tool sẽ duyệt mọi row trong CSV. Với mỗi row, tool tự set CONFIGS.Layout.playableType theo cột type của row đó trước khi build. Không cần chạy 3 lần cho 3 type nữa.'),
+    Code('cd "D:\\Quang\\Works\\12. RC_2\\Creative\\Playable_Project\\red-chapters-playable\\automation"\nnode automate.cjs --csv "D:\\Quang\\Works\\12. RC_2\\Creative\\Playable_Project\\rc2_creative_v32.csv"'),
+    P('Kết quả: các file .html được tạo trong thư mục red-chapters-playable/build/ với tên lấy từ cột name trong CSV. Mỗi file có layout đúng với type (A/B/C) ghi trong CSV.'),
+
+    H('2.3. Chỉ build 1 type (A hoặc B hoặc C)', HeadingLevel.HEADING_2),
+    P('Thêm --type để filter. Dùng khi chỉ muốn test riêng 1 type:'),
+    Code('cd "D:\\Quang\\Works\\12. RC_2\\Creative\\Playable_Project\\red-chapters-playable\\automation"\nnode automate.cjs --type A --csv "D:\\Quang\\Works\\12. RC_2\\Creative\\Playable_Project\\rc2_creative_v32.csv"'),
     Code('cd "D:\\Quang\\Works\\12. RC_2\\Creative\\Playable_Project\\red-chapters-playable\\automation"\nnode automate.cjs --type B --csv "D:\\Quang\\Works\\12. RC_2\\Creative\\Playable_Project\\rc2_creative_v32.csv"'),
     Code('cd "D:\\Quang\\Works\\12. RC_2\\Creative\\Playable_Project\\red-chapters-playable\\automation"\nnode automate.cjs --type C --csv "D:\\Quang\\Works\\12. RC_2\\Creative\\Playable_Project\\rc2_creative_v32.csv"'),
-    P('Lưu ý: CSV phải có các row với type đúng (B hoặc C) thì mới có gì để build.'),
 
-    H('2.3. Chỉ chạy 1 slug cụ thể', HeadingLevel.HEADING_2),
-    P('Thêm --slug để filter (vẫn nhớ cd vào automation trước):'),
+    H('2.4. Chỉ chạy 1 slug cụ thể', HeadingLevel.HEADING_2),
+    P('Thêm --slug để filter. Có thể kết hợp với --type, hoặc bỏ --type để chạy mọi type của slug đó:'),
+    Code('cd "D:\\Quang\\Works\\12. RC_2\\Creative\\Playable_Project\\red-chapters-playable\\automation"\nnode automate.cjs --csv "D:\\Quang\\Works\\12. RC_2\\Creative\\Playable_Project\\rc2_creative_v32.csv" --slug the-cursed-blood'),
+    P('Lệnh trên: build mọi type A/B/C cho slug the-cursed-blood (6 file với CSV hiện tại).'),
     Code('cd "D:\\Quang\\Works\\12. RC_2\\Creative\\Playable_Project\\red-chapters-playable\\automation"\nnode automate.cjs --type A --csv "D:\\Quang\\Works\\12. RC_2\\Creative\\Playable_Project\\rc2_creative_v32.csv" --slug the-cursed-blood'),
     P('Lệnh này chỉ build row có type=A VÀ slug=the-cursed-blood.'),
 
-    H('2.4. Nếu PowerShell bị cắt dòng dài', HeadingLevel.HEADING_2),
+    H('2.5. Nếu PowerShell bị cắt dòng dài', HeadingLevel.HEADING_2),
     P('PowerShell thỉnh thoảng cắt path dài do khoảng trắng trong "12. RC_2". Cách giải quyết: copy nguyên cả 2 dòng cùng 1 lúc (đừng paste từng dòng), hoặc dùng Git Bash. Không được thêm dấu xuống dòng trong path.'),
 
     H('3. Preview trước khi build (dev:preview)', HeadingLevel.HEADING_1),
@@ -214,7 +218,7 @@ const children = [
 
     H('7. Các lệnh nhanh (cheat sheet)', HeadingLevel.HEADING_1),
     P('Copy cả 2 dòng cùng lúc rồi paste vào PowerShell hoặc Git Bash:'),
-    Code('# Cài deps (1 lần)\ncd "D:\\Quang\\Works\\12. RC_2\\Creative\\Playable_Project\\red-chapters-playable\\automation"\nnpm install\n\n# Preview trên browser (xem từng row trước khi build)\ncd "D:\\Quang\\Works\\12. RC_2\\Creative\\Playable_Project\\red-chapters-playable"\nnpm run dev:preview\n\n# Chạy CLI — type A (dark)\ncd "D:\\Quang\\Works\\12. RC_2\\Creative\\Playable_Project\\red-chapters-playable\\automation"\nnode automate.cjs --type A --csv "D:\\Quang\\Works\\12. RC_2\\Creative\\Playable_Project\\rc2_creative_v32.csv"\n\n# Chạy CLI — type B (light cream)\ncd "D:\\Quang\\Works\\12. RC_2\\Creative\\Playable_Project\\red-chapters-playable\\automation"\nnode automate.cjs --type B --csv "D:\\Quang\\Works\\12. RC_2\\Creative\\Playable_Project\\rc2_creative_v32.csv"\n\n# Chạy CLI — type C (magazine)\ncd "D:\\Quang\\Works\\12. RC_2\\Creative\\Playable_Project\\red-chapters-playable\\automation"\nnode automate.cjs --type C --csv "D:\\Quang\\Works\\12. RC_2\\Creative\\Playable_Project\\rc2_creative_v32.csv"\n\n# Chạy CLI — 1 slug cụ thể (kết hợp với type)\ncd "D:\\Quang\\Works\\12. RC_2\\Creative\\Playable_Project\\red-chapters-playable\\automation"\nnode automate.cjs --type A --csv "D:\\Quang\\Works\\12. RC_2\\Creative\\Playable_Project\\rc2_creative_v32.csv" --slug the-cursed-blood\n\n# Đăng ký Discord command (1 lần, đăng ký cả 3 lệnh a/b/c)\ncd "D:\\Quang\\Works\\12. RC_2\\Creative\\Playable_Project\\red-chapters-playable\\automation"\nnode register-commands.cjs\n\n# Khởi động bot (giữ terminal open)\ncd "D:\\Quang\\Works\\12. RC_2\\Creative\\Playable_Project\\red-chapters-playable\\automation"\nnode discord-bot.cjs\n\n# Trong Discord\n/rc2-automate-playable-a\n/rc2-automate-playable-b\n/rc2-automate-playable-c\n/rc2-automate-playable-a slug:the-cursed-blood'),
+    Code('# Cài deps (1 lần)\ncd "D:\\Quang\\Works\\12. RC_2\\Creative\\Playable_Project\\red-chapters-playable\\automation"\nnpm install\n\n# Preview trên browser (xem từng row trước khi build)\ncd "D:\\Quang\\Works\\12. RC_2\\Creative\\Playable_Project\\red-chapters-playable"\nnpm run dev:preview\n\n# Chạy CLI — TẤT CẢ A/B/C trong 1 lần (khuyên dùng)\ncd "D:\\Quang\\Works\\12. RC_2\\Creative\\Playable_Project\\red-chapters-playable\\automation"\nnode automate.cjs --csv "D:\\Quang\\Works\\12. RC_2\\Creative\\Playable_Project\\rc2_creative_v32.csv"\n\n# Chạy CLI — chỉ 1 type (A / B / C)\ncd "D:\\Quang\\Works\\12. RC_2\\Creative\\Playable_Project\\red-chapters-playable\\automation"\nnode automate.cjs --type A --csv "D:\\Quang\\Works\\12. RC_2\\Creative\\Playable_Project\\rc2_creative_v32.csv"\n\n# Chạy CLI — 1 slug (mọi type) hoặc kết hợp --type với --slug\ncd "D:\\Quang\\Works\\12. RC_2\\Creative\\Playable_Project\\red-chapters-playable\\automation"\nnode automate.cjs --csv "D:\\Quang\\Works\\12. RC_2\\Creative\\Playable_Project\\rc2_creative_v32.csv" --slug the-cursed-blood\n\n# Đăng ký Discord command (1 lần, đăng ký cả 3 lệnh a/b/c)\ncd "D:\\Quang\\Works\\12. RC_2\\Creative\\Playable_Project\\red-chapters-playable\\automation"\nnode register-commands.cjs\n\n# Khởi động bot (giữ terminal open)\ncd "D:\\Quang\\Works\\12. RC_2\\Creative\\Playable_Project\\red-chapters-playable\\automation"\nnode discord-bot.cjs\n\n# Trong Discord (mỗi lệnh chỉ filter 1 type)\n/rc2-automate-playable-a\n/rc2-automate-playable-b\n/rc2-automate-playable-c\n/rc2-automate-playable-a slug:the-cursed-blood'),
 
     P('Output file .html sẽ nằm trong red-chapters-playable/build/ với đúng tên từ cột "name" trong CSV.'),
 ];
@@ -238,7 +242,7 @@ const doc = new Document({
 
 (async () => {
     const buffer = await Packer.toBuffer(doc);
-    const outPath = path.join(__dirname, '..', 'docs', 'RC2_Playable_Automation_Huong_Dan_v5.docx');
+    const outPath = path.join(__dirname, '..', 'docs', 'RC2_Playable_Automation_Huong_Dan_v6.docx');
     fs.mkdirSync(path.dirname(outPath), { recursive: true });
     fs.writeFileSync(outPath, buffer);
     console.log('Wrote', outPath);

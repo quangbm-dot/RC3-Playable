@@ -153,6 +153,7 @@ export function LightView({
 
             if (chapterIndex !== -1 && chapters[chapterIndex]?.data) {
               codeToCopyRef.current = chapters[chapterIndex].data;
+              console.warn(`StoryDataInApp: `, codeToCopyRef.current);
             }
           }
         });
@@ -345,7 +346,7 @@ export function LightView({
 
       {/* ===== Chapter Content ===== */}
       <motion.div
-        className="mx-auto max-w-3xl px-6 pb-40 z-10 pt-10 relative"
+        className="mx-auto max-w-3xl px-6 pb-40 z-10 pt-10"
         initial={{ opacity: 0 }}
         animate={{ opacity: 1 }}
         transition={{ duration: 0.3, delay: 0.2 }}
@@ -371,7 +372,7 @@ export function LightView({
               chapterRefs.current[ci] = el;
             }}
           >
-            {CONFIGS.Story.isShowChapterText && (
+            {CONFIGS.Story.isShowChapterText && ch.title.trim() !== "" && (
               <motion.h2
                 className={clsx(
                   "mb-6 text-3xl font-bold text-black",

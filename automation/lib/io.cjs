@@ -41,16 +41,16 @@ async function setPlayableType({ projectRoot, type }) {
     }
     const file = path.join(projectRoot, 'src', 'data', 'configs.ts');
     const src = await fs.readFile(file, 'utf8');
-    const replaced = src.replace(
-        /playableType:\s*'[ABC]'\s+as\s+'A'\s*\|\s*'B'\s*\|\s*'C'/,
-        `playableType: '${type}' as 'A' | 'B' | 'C'`,
-    );
-    if (replaced === src) {
+    const re = /playableType:\s*'[ABC]'\s+as\s+'A'\s*\|\s*'B'\s*\|\s*'C'/;
+    if (!re.test(src)) {
         throw new Error(
             `Could not find playableType line in configs.ts. Make sure the file still contains a line matching /playableType: 'X' as 'A' | 'B' | 'C'/.`,
         );
     }
-    await fs.writeFile(file, replaced, 'utf8');
+    const replaced = src.replace(re, `playableType: '${type}' as 'A' | 'B' | 'C'`);
+    if (replaced !== src) {
+        await fs.writeFile(file, replaced, 'utf8');
+    }
 }
 
 module.exports = { validateAssets, writeDataTs, renameBuildOutput, setPlayableType };

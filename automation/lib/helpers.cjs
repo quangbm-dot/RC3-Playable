@@ -12,6 +12,12 @@ function parseChapters(chapterX, chapterY) {
         headers.push(parts[i].trim());
         bodies.push((parts[i + 1] || '').replace(/^\s+|\s+$/g, ''));
     }
+
+    if (headers.length === 0) {
+        headers.push('');
+        bodies.push(trimmed);
+    }
+
     return { headers, bodies };
 }
 

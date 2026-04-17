@@ -33,9 +33,11 @@ test('parseChapters returns empty arrays when both inputs empty', () => {
     assert.deepEqual(bodies, []);
 });
 
-test('parseChapters ignores stray preamble before first header', () => {
-    const { headers } = parseChapters('stray preamble', '');
-    assert.deepEqual(headers, []);
+test('parseChapters falls back to single empty-header chapter when no marker present', () => {
+    const { headers, bodies } = parseChapters('stray preamble without chapter marker', '');
+    assert.deepEqual(headers, ['']);
+    assert.equal(bodies.length, 1);
+    assert.equal(bodies[0], 'stray preamble without chapter marker');
 });
 
 test('slugToVariableName converts kebab-case to PascalCase', () => {

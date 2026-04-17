@@ -17,7 +17,7 @@ export class CONFIGS {
         /**
          * @param playableType 'A' = dark mode (DefaultView), 'B' = white mode (LightView), 'C' = editorial magazine cream #F2EADD (MagazineView)
          */
-        playableType: 'A' as 'A' | 'B' | 'C',
+        playableType: 'C' as 'A' | 'B' | 'C',
 
         Font: {
             default: true,

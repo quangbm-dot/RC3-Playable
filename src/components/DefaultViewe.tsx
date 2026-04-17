@@ -458,7 +458,7 @@ export function DefaultView({
               chapterRefs.current[ci] = el;
             }}
           >
-            {CONFIGS.Story.isShowChapterText && (
+            {CONFIGS.Story.isShowChapterText && ch.title.trim() !== "" && (
               <motion.h2
                 className={clsx(
                   "mb-6 text-3xl font-bold dark:text-white",
