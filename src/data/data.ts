@@ -5,7 +5,6 @@ import Text from "../assets/V29_30/made-to-match-text.png";
 import ribbonImg from "../assets/assest_v11/ribbon_1.png";
 import type { StoryPath } from "./types";
 
-
 export const EclisebornCrimsionAlphaSCursedMate: StoryPath = {
     name: "Ecliseborn: Crimsion Alpha's cursed mate ",
     image: Cover,
@@ -26,6 +25,7 @@ And a man who had been waiting his entire life… finally looked up.
     ribbonImg: ribbonImg,
     storyTitleImg: Text,
     ChapterHeader: ["Chapter 1 - The Stage", "Chapter 2 - The Alert", "Chapter 3 - The Kitchen"],
+    storyDataInApp: ["made-to-match:1", "made-to-match:2", "made-to-match:3"],
     ContentEachChapter: [
         `POV: Marlow
 Twenty-three. I counted because counting kept the scream in my teeth. “Twenty-three,” the herald called out, echoing into the loudspeaker above the square. His voice had the official flatness of a man reading from a card. “For the civic infraction of striking a Pack officer, sentenced to thirty.” Thirty. Jace had been sentenced to thirty. A six-year-old. Thirty. I bit down harder on the leather strap between my teeth.

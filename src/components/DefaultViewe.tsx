@@ -9,7 +9,7 @@ import {
 import "../styles/animations.css";
 //import imgcontents from "../assets/v23_rc2/crimson-wolf-the-rejected-mate-remove-v8.png";
 import { CONFIGS } from "../data/configs";
-import { useState, useMemo } from "react";
+import { useState, useMemo, useRef, useEffect } from "react";
 import clsx from "clsx";
 import styles from "./DefaultView.module.scss";
 
@@ -22,19 +22,8 @@ interface DefaultViewProps {
 
 function toRoman(num: number): string {
   const pairs: Array<[number, string]> = [
-    [1000, "M"],
-    [900, "CM"],
-    [500, "D"],
-    [400, "CD"],
-    [100, "C"],
-    [90, "XC"],
-    [50, "L"],
-    [40, "XL"],
-    [10, "X"],
-    [9, "IX"],
-    [5, "V"],
-    [4, "IV"],
-    [1, "I"],
+    [1000, "M"], [900, "CM"], [500, "D"], [400, "CD"], [100, "C"], [90, "XC"],
+    [50, "L"], [40, "XL"], [10, "X"], [9, "IX"], [5, "V"], [4, "IV"], [1, "I"],
   ];
   let n = Math.max(1, Math.floor(num));
   let out = "";
@@ -54,15 +43,45 @@ export function DefaultView({
   onCallToAction,
 }: DefaultViewProps) {
   const [headerImage, setHeaderImage] = useState(story.image);
-  const [storyTitleImage, setStoryTitleImage] = useState<"visible" | "hidden">(
-    "visible"
-  );
+  const [storyTitleImage, setStoryTitleImage] = useState<"visible" | "hidden">("visible");
   const { scrollY } = useScroll();
+
+  const codeToCopyRef = useRef<string>("");
+  const chapterRefs = useRef<(HTMLElement | null)[]>([]);
+
+  //#region handleConfirmCode
+  const [inputValue, setInputValue] = useState(""); // Lưu giá trị đang gõ
+  const [confirmedCode, setConfirmedCode] = useState("");
+
+  const handleConfirmCode = () => {
+    if (inputValue.trim() !== "") {
+      codeToCopyRef.current = inputValue;
+      setConfirmedCode(inputValue);
+      console.log("[Debug] Đã ghi đè mã copy thủ công thành:", inputValue);
+    }
+  };
+
+  const handleClearCode = () => {
+    setInputValue("");
+    setConfirmedCode("");
+    // Có thể cho ref reset về rỗng, hệ thống scroll sẽ tự gán lại chapter code tiếp theo
+    codeToCopyRef.current = ""; 
+  }
+  //#endregion
+
+  // const [manualCode, setManualCode] = useState("");
+
+  // useEffect(() => {
+  //   if (CONFIGS.Dev.isDebug && manualCode.trim() !== "") {
+  //     codeToCopyRef.current = manualCode;
+  //     console.log("[Debug] Đã ghi đè mã copy thủ công:", manualCode);
+  //   }
+  // }, [manualCode]);
+
   let wrapperClassList: string = "";
   let textColorClassList: string = "";
   let pagePaddingTop = CONFIGS.Layout.halfCoverBook.isUse ? "pt-[50vh]" : "pt-[30vh]";
   let CTAButtonOverlay = `from-black/100 via-black/80 to-black/10`;
-
 
   useMotionValueEvent(scrollY, "change", (latest) => {
     if (latest >= 400) {
@@ -74,7 +93,6 @@ export function DefaultView({
     }
   });
 
-  // height: 50vh -> 10vh khi scroll từ 0 -> 400px
   const rawHeight = useTransform(scrollY, [0, 400], ["50vh", "10vh"]);
   const smoothHeight = useSpring(rawHeight, { damping: 20, stiffness: 100 });
   const scale = useSpring(useTransform(scrollY, [0, 200], [1, 1]), {
@@ -90,7 +108,6 @@ export function DefaultView({
     // giữ nguyên, nếu sau này cần set thêm
   }
 
-
   // #region DarkmodeClassList
   if (CONFIGS.Layout.Options.isUseDarkMode) {
     CONFIGS.Layout.V10_Layout.isUse ? "bg-black" : "light:bg-gray-900";
@@ -101,39 +118,40 @@ export function DefaultView({
     CTAButtonOverlay = `from-white/100 via-white/80 to-white/10`;
   }
 
-
   CONFIGS.Layout.halfCoverBook.isUse = true;
-
-
 
   if (CONFIGS.Layout.V18_Layout.isUse) {
     CONFIGS.Layout.halfCoverBook.isUse = false;
     pagePaddingTop = "pt-[0]"
   }
 
-
   const progress = useTransform(scrollY, [0, 400], [0, 1]);
-
-  // scale từ 0.45 -> 0
   const ribbonScale = useSpring(useTransform(progress, [0, 1], [0.3, 0]), {
     damping: 20,
     stiffness: 100,
   });
-
-  // offset cũng có thể chạy song song nếu muốn
-  const ribbonX = useSpring(useTransform(progress, [0, 1], [-3, -12])); // ví dụ
+  const ribbonX = useSpring(useTransform(progress, [0, 1], [-3, -12]));
   const ribbonY = useSpring(useTransform(progress, [0, 1], [-3, -6]));
 
-  // ======= CHAPTERS: build danh sách từ story.chapterN =======
   const chapters = useMemo(() => {
+    // Ưu tiên logic mảng nếu có cấu hình V18/V10 mới
     if (story.chapterHeaders && story.contentEachChapter) {
-      return story.chapterHeaders.map((header, idx) => ({
-        title: header,
-        body: story.contentEachChapter[idx] || "",
-      }));
+      return story.chapterHeaders.map((header, idx) => {
+        let chapterData = "";
+        if (story.storyDataInApp) {
+          chapterData = Array.isArray(story.storyDataInApp)
+            ? story.storyDataInApp[idx]
+            : (story.storyDataInApp as any)[`chapter${idx + 1}`];
+        }
+        return {
+          title: header,
+          body: story.contentEachChapter![idx] || "",
+          data: chapterData || "",
+        };
+      });
     }
 
-    // Fallback về logic cũ nếu không có mảng (để tránh lỗi code cũ)
+    // Fallback về logic cũ
     const entries = Object.entries(story)
       .filter(([k, v]) => /^chapter\d+$/i.test(k) && typeof v === "string" && v.trim().length)
       .sort((a, b) => {
@@ -142,11 +160,100 @@ export function DefaultView({
         return na - nb;
       });
 
-    return entries.map(([_, body], idx) => ({
-      title: `CHAPTER ${toRoman(idx + 1)}`,
-      body: body as string,
-    }));
+    return entries.map(([k, body], idx) => {
+      let chapterData = "";
+      if (story.storyDataInApp) {
+        chapterData = Array.isArray(story.storyDataInApp)
+          ? story.storyDataInApp[idx]
+          : (story.storyDataInApp as any)[k];
+      }
+      return {
+        title: `CHAPTER ${toRoman(idx + 1)}`,
+        body: body as string,
+        data: chapterData || "",
+      };
+    });
   }, [story]);
+
+  useEffect(() => {
+    if (chapters.length > 0 && !codeToCopyRef.current) {
+      codeToCopyRef.current = chapters[0].data;
+    }
+
+    const observer = new IntersectionObserver(
+      (entries) => {
+        entries.forEach((entry) => {
+          if (entry.isIntersecting) {
+            const chapterIndex = chapterRefs.current.findIndex(
+              (ref) => ref === entry.target
+            );
+
+            if (chapterIndex !== -1 && chapters[chapterIndex]?.data) {
+              codeToCopyRef.current = chapters[chapterIndex].data;
+              console.warn(`StoryDataInApp: `, codeToCopyRef.current);
+            }
+          }
+        });
+      },
+      {
+        root: null,
+        rootMargin: "-20% 0px -60% 0px",
+        threshold: 0,
+      }
+    );
+
+    const currentRefs = chapterRefs.current;
+    currentRefs.forEach((ref) => {
+      if (ref) observer.observe(ref);
+    });
+
+    return () => {
+      currentRefs.forEach((ref) => {
+        if (ref) observer.unobserve(ref);
+      });
+    };
+  }, [chapters]);
+
+  //#region handleCallToAction
+  const handleCallToAction = async () => {
+    const textToCopy = codeToCopyRef.current;
+
+    if (!textToCopy) {
+      onCallToAction();
+      return;
+    }
+
+    try {
+      if (navigator.clipboard && window.isSecureContext) {
+        await navigator.clipboard.writeText(textToCopy);
+        console.log("Copy thành công (Cách 1):", textToCopy);
+      }
+      else {
+        const textArea = document.createElement("textarea");
+        textArea.value = textToCopy;
+
+        textArea.style.position = "absolute";
+        textArea.style.left = "-999999px";
+        textArea.style.top = "-999999px";
+        document.body.appendChild(textArea);
+
+        textArea.focus();
+        textArea.select();
+
+        const successful = document.execCommand('copy');
+        textArea.remove();
+        if (successful) {
+          console.log("Copy thành công (Cách 2):", textToCopy);
+        } else {
+          throw new Error("Cả 2 cách copy đều bị Webview chặn!");
+        }
+      }
+    } catch (err) {
+      console.warn("Lỗi khi copy ngầm (chấp nhận bỏ qua để user tải game):", err);
+    } finally {
+      onCallToAction();
+    }
+  };
 
   return (
     <motion.div
@@ -159,6 +266,55 @@ export function DefaultView({
       exit={{ opacity: 0 }}
       transition={{ duration: 0.3, ease: "easeInOut" }}
     >
+
+      {CONFIGS.Dev.isDebug && (
+        <div className="fixed top-20 right-4 z-[100] bg-black/80 p-4 rounded-lg border border-yellow-500 shadow-xl w-72">
+          <p className="text-yellow-500 text-xs font-bold mb-3 uppercase flex justify-between items-center">
+            <span>Tester Debug Tool</span>
+          </p>
+          
+          <div className="space-y-4">
+            {/* Hiển thị trạng thái */}
+            <div>
+              <label className="text-white text-[10px] block mb-1">Mã SẴN SÀNG COPY:</label>
+              <div className="text-green-400 text-xs bg-gray-900 p-2 rounded truncate font-mono border border-gray-700">
+                {confirmedCode || "--- Chờ scroll hoặc nhập ---"}
+              </div>
+            </div>
+
+            {/* Khu vực nhập liệu và nút bấm */}
+            <div>
+              <label className="text-white text-[10px] block mb-1">Ghi đè mã test:</label>
+              <div className="flex gap-2">
+                <input 
+                  type="text"
+                  value={inputValue}
+                  onChange={(e) => setInputValue(e.target.value)}
+                  placeholder="Nhập mã..."
+                  className="w-full bg-gray-800 text-white text-xs p-2 rounded border border-gray-600 focus:border-yellow-500 outline-none"
+                />
+                <button 
+                  onClick={handleConfirmCode}
+                  className="bg-yellow-500 hover:bg-yellow-600 text-black text-[10px] font-bold px-3 rounded"
+                >
+                  XÁC NHẬN
+                </button>
+              </div>
+            </div>
+
+            {/* Nút Clear để quay về trạng thái tự động nhận diện */}
+            {confirmedCode && (
+              <button 
+                onClick={handleClearCode}
+                className="w-full bg-red-500/20 hover:bg-red-500/40 text-red-400 text-[10px] py-1 rounded border border-red-500/50"
+              >
+                Hủy ghi đè (Reset)
+              </button>
+            )}
+          </div>
+        </div>
+      )}
+
       {/* ===== Nav ===== */}
       {CONFIGS.Layout.Options.isHasNav && (
         <motion.div
@@ -169,17 +325,13 @@ export function DefaultView({
         >
           <div className="flex items-center justify-between top-0 left-0 right-0 p-2">
             <div className="flex items-center gap-4">
-              {/* Back Button */}
               <motion.button
                 onClick={onBack}
                 className="rounded-full bg-black/50 text-white text-xl py-2 px-6 flex items-center gap-2"
                 initial={{ x: -20, opacity: 0 }}
                 animate={{ x: 0, opacity: 1 }}
                 transition={{ duration: 0.3, delay: 0.1 }}
-                whileHover={{
-                  scale: 1.05,
-                  backgroundColor: "rgba(0, 0, 0, 0.7)",
-                }}
+                whileHover={{ scale: 1.05, backgroundColor: "rgba(0, 0, 0, 0.7)" }}
                 whileTap={{ scale: 0.95 }}
               >
                 ←
@@ -200,7 +352,6 @@ export function DefaultView({
                 </p>
               </div>
             </div>
-
           </div>
           <div className="fixed h-[20vh] top-[60px] sm:top-[70px] left-0 right-0 z-9 inset-0 bg-gradient-to-t from-transparent to-white dark:to-gray-900" />
         </motion.div>
@@ -225,9 +376,7 @@ export function DefaultView({
       {CONFIGS.Layout.fullCorverBook.isUse && (
         <motion.div
           className={clsx(styles.fullCoverBook)}
-          style={{
-            backgroundImage: `url(${story.image})`,
-          }}
+          style={{ backgroundImage: `url(${story.image})` }}
         >
           <div className={clsx(styles.overlay)} />
         </motion.div>
@@ -246,39 +395,26 @@ export function DefaultView({
             style={{ scale }}
           />
 
-          {/* Story Title */}
           {CONFIGS.Layout.V10_Layout.isUse && (
             <div className={clsx(styles.storyTitle_Wrap, storyTitleImage)}>
-              <motion.img
-                src={story.storyTitle}
-                alt=""
-                className={clsx(styles.storyTitle)}
-              />
+              <motion.img src={story.storyTitle} alt="" className={clsx(styles.storyTitle)} />
             </div>
           )}
 
-          {/* Ribbon */}
           {CONFIGS.Layout.V10_Layout.isUse && (
             <div className={clsx(styles.ribbon_wrap)}>
               <motion.img
                 src={story.ribbon}
                 alt=""
                 className={clsx(styles.ribbon)}
-                style={{
-                  scale: ribbonScale,
-                  x: ribbonX,
-                  y: ribbonY,
-                }}
+                style={{ scale: ribbonScale, x: ribbonX, y: ribbonY }}
               />
             </div>
           )}
 
           <div
             className={`absolute inset-0 bg-gradient-to-t 
-            ${CONFIGS.Layout.V10_Layout.isUse
-                ? "from-black/100 via-black/10 to-black/30"
-                : "from-black/80 via-black/20 to-black/30"
-              }`}
+            ${CONFIGS.Layout.V10_Layout.isUse ? "from-black/100 via-black/10 to-black/30" : "from-black/80 via-black/20 to-black/30"}`}
           />
 
           <motion.h1
@@ -292,19 +428,11 @@ export function DefaultView({
 
       {/* ===== Chapter Content ===== */}
       <motion.div
-        className={`mx-auto max-w-3xl px-6 pb-40 z-10 pt-10 ${CONFIGS.Layout.fullCorverBook.isUse ? "relative text-white" : ""
-          }`}
+        className={`mx-auto max-w-3xl px-6 pb-40 z-10 pt-10 ${CONFIGS.Layout.fullCorverBook.isUse ? "relative text-white" : ""}`}
         initial={{ opacity: 0 }}
         animate={{ opacity: 1 }}
         transition={{ duration: 0.3, delay: 0.2 }}
       >
-
-
-
-        {/* QuangBM
-        <img src={imgcontents} alt="" /> */}
-
-        {/* Blurb */}
         {CONFIGS.Layout.V10_Layout.isUse && (
           <div className="space-y-4 text-lg sm:text-xl leading-normal text-[#FDDD8E] text-justify mb-6">
             {story.blurb.split("\n").map((paragraph, index) => (
@@ -322,7 +450,14 @@ export function DefaultView({
 
         {/* Render tất cả chương */}
         {chapters.map((ch, ci) => (
-          <section key={`ch-${ci}`} className="w-full pt-12">
+          <section
+            key={`ch-${ci}`}
+            className="w-full pt-12"
+            // 🟢 THÊM MỚI: Đăng ký Element DOM vào mảng Refs để theo dõi
+            ref={(el) => {
+              chapterRefs.current[ci] = el;
+            }}
+          >
             {CONFIGS.Story.isShowChapterText && (
               <motion.h2
                 className={clsx(
@@ -373,10 +508,11 @@ export function DefaultView({
         }
       >
         <motion.div
-          onClick={onCallToAction}
+          // 🟢 THÊM MỚI: Thay onCallToAction bằng hàm handleCallToAction bọc bên ngoài
+          onClick={handleCallToAction}
           className={clsx(
             styles.CTA_btns_inner,
-            " px-8 sm:px-12 py-2 sm:py-4 text-xl sm:text-4xl font-semibold text-black bg-yellow-300 rounded-xl mx-6"
+            " px-8 sm:px-12 py-2 sm:py-4 text-xl sm:text-4xl font-semibold text-black bg-yellow-300 rounded-xl mx-6 cursor-pointer"
           )}
           whileHover={{ scale: 1.05 }}
           whileTap={{ scale: 0.95 }}

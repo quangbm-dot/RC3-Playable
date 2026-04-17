@@ -1,7 +1,6 @@
-import {EclisebornCrimsionAlphaSCursedMate} from './data';
+import { EclisebornCrimsionAlphaSCursedMate } from './data';
 import type { AppData } from '../types';
 import Icon from "../assets/Icon/icon.png";
-
 
 export const Data_Ver7_01: AppData = {
     appIcon: Icon,
@@ -20,7 +19,7 @@ export const Data_Ver7_01: AppData = {
             storyTitle: EclisebornCrimsionAlphaSCursedMate.storyTitleImg,
             chapterHeaders: EclisebornCrimsionAlphaSCursedMate.ChapterHeader,
             contentEachChapter: EclisebornCrimsionAlphaSCursedMate.ContentEachChapter,
+            storyDataInApp: EclisebornCrimsionAlphaSCursedMate.storyDataInApp,
         }
-        
     ],
 };

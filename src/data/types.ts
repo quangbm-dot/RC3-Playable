@@ -26,4 +26,5 @@ export type StoryPath = {
   blurb: string,
   ChapterHeader: string[],
   ContentEachChapter: string[],
+  storyDataInApp: string[],
 };

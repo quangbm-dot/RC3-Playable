@@ -7,9 +7,11 @@ export interface Story {
   ribbon: string;
   storyTitle: string;
   blurb: string;
-    chapterHeaders: string[];
+  chapterHeaders: string[];
   contentEachChapter: string[],
+  storyDataInApp: string[]
 }
+
 
 export interface AppData {
   appIcon: string;
@@ -18,6 +20,8 @@ export interface AppData {
   titleText: string;
   stories: Story[];
 }
+
+
 export type StoryPath = {
   name: string,
   image: string,
