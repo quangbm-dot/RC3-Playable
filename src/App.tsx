@@ -1,38 +1,15 @@
+import { useState, useMemo } from 'react';
 import { StorySelection } from './components/StorySelection';
+import { DevPreviewPanel } from './components/DevPreviewPanel';
 import { CONFIGS } from './data/configs';
 import openLinkApp from './data/openLinkApp';
 import { MockData } from './mockData';
-// import { useState, useEffect } from 'react';
-// import { context } from './provider/Provider';
+import { devStories, devStoriesMeta } from './data/devStories';
+import type { AppData } from './types';
+
+type PlayableType = 'A' | 'B' | 'C';
 
 function App() {
-  // const { getMetadata } = useContext(context);
-
-  // const [darkMode, setDarkMode] = useState(() => {
-  //   // Check if user has a dark mode preference
-  //   if (typeof window !== 'undefined') {
-  //     return window.matchMedia('(prefers-color-scheme: dark)').matches;
-  //   }
-  //   return false;
-  // });
-
-  // useEffect(() => {
-  //   // Update the document class when dark mode changes
-  //   document.documentElement.classList.toggle('dark', darkMode);
-  // }, [darkMode]);
-
-  // useEffect(() => {
-  //   async function fetchData() {
-  //     const metadata = await getMetadata();
-  //     console.log("Metadata:", metadata);
-
-  //     // const chapter = await getChapter("wolf-mate", 1);
-  //     // console.log("Chapter:", chapter);
-  //   }
-
-  //   fetchData();
-  // }, []);
-
   const handleCallToAction = () => {
     openLinkApp();
   };
@@ -46,12 +23,43 @@ function App() {
     root.setAttribute('data-font', 'default');
   }
 
+  const devEnabled = import.meta.env.DEV && devStories.length > 0;
+
+  const [devIndex, setDevIndex] = useState(0);
+  const [devType, setDevType] = useState<PlayableType>(() => CONFIGS.Layout.playableType);
+
+  const devAppData: AppData = useMemo(
+    () => ({ ...MockData, stories: devStories }),
+    [],
+  );
+
+  if (devEnabled) {
+    const total = devStories.length;
+    return (
+      <>
+        <DevPreviewPanel
+          total={total}
+          index={devIndex}
+          type={devType}
+          meta={devStoriesMeta[devIndex]}
+          onPrev={() => setDevIndex((i) => (i - 1 + total) % total)}
+          onNext={() => setDevIndex((i) => (i + 1) % total)}
+          onTypeChange={(t) => setDevType(t)}
+        />
+        <StorySelection
+          data={devAppData}
+          onCallToAction={handleCallToAction}
+          typeOverride={devType}
+          selectedStoryIndex={devIndex}
+        />
+      </>
+    );
+  }
+
   return (
     <StorySelection
       data={MockData}
       onCallToAction={handleCallToAction}
-    // darkMode={darkMode}
-    // onDarkModeToggle={() => setDarkMode(!darkMode)}
     />
   );
 }

@@ -1,4 +1,4 @@
-import { useState, useContext } from "react";
+import { useState, useContext, useEffect } from "react";
 import type { AppData, Story } from "../types";
 import { StoryCard } from "./StoryCard";
 import { StoryView } from "./StoryView";
@@ -11,6 +11,8 @@ import { CONFIGS } from "../data/configs";
 interface StorySelectionProps {
   data: AppData;
   onCallToAction: () => void;
+  typeOverride?: 'A' | 'B' | 'C';
+  selectedStoryIndex?: number;
   // darkMode: boolean;
   // onDarkModeToggle: () => void;
 }
@@ -18,11 +20,17 @@ interface StorySelectionProps {
 export function StorySelection({
   data,
   onCallToAction,
+  typeOverride,
+  selectedStoryIndex = 0,
   // darkMode,
   // onDarkModeToggle,
 }: StorySelectionProps) {
-  const [selectedStory, setSelectedStory] = useState<Story | null>(data.stories[0]);
+  const [selectedStory, setSelectedStory] = useState<Story | null>(data.stories[selectedStoryIndex] ?? data.stories[0]);
   const { webResponsiveStyle } = useContext(context);
+
+  useEffect(() => {
+    setSelectedStory(data.stories[selectedStoryIndex] ?? data.stories[0]);
+  }, [selectedStoryIndex, data.stories]);
 
   CONFIGS.Dev.isDebug && console.log(webResponsiveStyle);
 
@@ -39,11 +47,12 @@ export function StorySelection({
       <AnimatePresence mode="popLayout">
         {selectedStory ? (
           <StoryView
-            key="story-view"
+            key={`story-view-${selectedStory.id}-${typeOverride ?? ''}`}
             data={data}
             story={selectedStory}
             onBack={handleBack}
             onCallToAction={onCallToAction}
+            typeOverride={typeOverride}
             // darkMode={darkMode}
             // onDarkModeToggle={onDarkModeToggle}
           />

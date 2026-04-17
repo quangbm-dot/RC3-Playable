@@ -1,4 +1,4 @@
-import { EclisebornCrimsionAlphaSCursedMate } from './data';
+import { CurrentStory } from './data';
 import type { AppData } from '../types';
 import Icon from "../assets/Icon/icon.png";
 
@@ -11,15 +11,15 @@ export const Data_Ver7_01: AppData = {
         {
             id: '1',
             name: '',
-            image: EclisebornCrimsionAlphaSCursedMate.image,
-            chapter1: EclisebornCrimsionAlphaSCursedMate.chapterText,
-            titleImage: EclisebornCrimsionAlphaSCursedMate.titleImage,
-            ribbon: EclisebornCrimsionAlphaSCursedMate.ribbonImg,
-            blurb: EclisebornCrimsionAlphaSCursedMate.blurb,
-            storyTitle: EclisebornCrimsionAlphaSCursedMate.storyTitleImg,
-            chapterHeaders: EclisebornCrimsionAlphaSCursedMate.ChapterHeader,
-            contentEachChapter: EclisebornCrimsionAlphaSCursedMate.ContentEachChapter,
-            storyDataInApp: EclisebornCrimsionAlphaSCursedMate.storyDataInApp,
+            image: CurrentStory.image,
+            chapter1: CurrentStory.chapterText,
+            titleImage: CurrentStory.titleImage,
+            ribbon: CurrentStory.ribbonImg,
+            blurb: CurrentStory.blurb,
+            storyTitle: CurrentStory.storyTitleImg,
+            chapterHeaders: CurrentStory.ChapterHeader,
+            contentEachChapter: CurrentStory.ContentEachChapter,
+            storyDataInApp: CurrentStory.storyDataInApp,
         }
     ],
 };

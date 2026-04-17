@@ -14,6 +14,11 @@ export class CONFIGS {
      * @returns dùng layout nào thì set thành layout đó
      */
     static Layout = {
+        /**
+         * @param playableType 'A' = dark mode (DefaultView), 'B' = white mode (LightView), 'C' = editorial magazine cream #F2EADD (MagazineView)
+         */
+        playableType: 'A' as 'A' | 'B' | 'C',
+
         Font: {
             default: true,
             Merriweather: true,
@@ -63,6 +68,6 @@ export class CONFIGS {
      */
     static Story = {
         isShowChapterText: true,
-        isChapterHasUnderLine: true,
+        isChapterHasUnderLine: false,
     }
 }

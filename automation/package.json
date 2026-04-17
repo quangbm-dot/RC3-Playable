@@ -1,0 +1,17 @@
+{
+  "name": "rc2-playable-automation",
+  "version": "1.0.0",
+  "private": true,
+  "description": "Automates RC2 playable builds from a CSV spec, triggerable over Discord.",
+  "scripts": {
+    "test": "node --test --test-reporter=spec test/*.test.cjs",
+    "register": "node register-commands.cjs",
+    "bot": "node discord-bot.cjs",
+    "cli": "node automate.cjs"
+  },
+  "dependencies": {
+    "csv-parse": "^5.5.6",
+    "discord.js": "^14.16.3",
+    "dotenv": "^16.4.5"
+  }
+}
