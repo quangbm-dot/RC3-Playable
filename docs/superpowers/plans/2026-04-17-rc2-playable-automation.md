@@ -73,7 +73,7 @@ red-chapters-playable/
 DISCORD_TOKEN=
 CLIENT_ID=
 GUILD_ID=
-CSV_PATH=D:\\Quang\\Works\\12. RC_2\\Creative\\Playable_Project\\rc2_creative_v32.csv
+CSV_PATH=D:\\Quang\\Works\\12. RC_2\\Creative\\Playable_Project\\rc2_creative_playable.csv
 ```
 
 - [ ] **Step 3: Create `automation/.gitignore`**
@@ -737,7 +737,7 @@ if (require.main === module) {
 Prepare: ensure `src/assets/<version>/<slug>-cover.png`, `-baner.png`, `-text.png` exist. Then from `automation/`:
 
 ```bash
-node automate.cjs --slug the-cursed-blood --csv "D:\Quang\Works\12. RC_2\Creative\Playable_Project\rc2_creative_v32.csv"
+node automate.cjs --slug the-cursed-blood --csv "D:\Quang\Works\12. RC_2\Creative\Playable_Project\rc2_creative_playable.csv"
 ```
 
 Expected: progress output ending with `Done. built=1 skipped=0 ...` and `build/<name>.html` appearing.

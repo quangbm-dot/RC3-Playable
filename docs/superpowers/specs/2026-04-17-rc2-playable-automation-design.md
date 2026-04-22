@@ -19,7 +19,7 @@ Today this is done by hand for every row of every CSV. Target: trigger one Disco
 
 ### 2.1 CSV (hardcoded path)
 
-Path: `D:\Quang\Works\12. RC_2\Creative\Playable_Project\rc2_creative_v32.csv`
+Path: `D:\Quang\Works\12. RC_2\Creative\Playable_Project\rc2_creative_playable.csv`
 
 Columns:
 
