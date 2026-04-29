@@ -1,6 +1,6 @@
 import type { DevStoryMeta } from "../data/devStories";
 
-type PlayableType = 'A' | 'B' | 'C';
+type PlayableType = 'A' | 'B' | 'C' | 'D';
 
 interface DevPreviewPanelProps {
   total: number;
@@ -12,11 +12,12 @@ interface DevPreviewPanelProps {
   onTypeChange: (t: PlayableType) => void;
 }
 
-const TYPES: PlayableType[] = ['A', 'B', 'C'];
+const TYPES: PlayableType[] = ['A', 'B', 'C', 'D'];
 const TYPE_LABELS: Record<PlayableType, string> = {
   A: 'A · Dark',
   B: 'B · White',
   C: 'C · Magazine',
+  D: 'D · Reader',
 };
 
 export function DevPreviewPanel({

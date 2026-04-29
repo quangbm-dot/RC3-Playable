@@ -1,6 +1,7 @@
 import Cover from "../assets/cover/the-seventh-time-cover.png";
 import Banner from "../assets/cover/the-seventh-time-baner.png";
 import Text from "../assets/cover/the-seventh-time-text.png";
+import Custom from "../assets/cover/the-seventh-time-custom.png";
 
 import ribbonImg from "../assets/assest_v11/ribbon_1.png";
 import type { StoryPath } from "./types";
@@ -8,36 +9,94 @@ import type { StoryPath } from "./types";
 export const CurrentStory: StoryPath = {
     name: "The Seventh Time",
     image: Cover,
+    customImg: Custom,
     titleImage: Banner,
     chapterText: ``,
-    blurb: `The seventh time he broke my heart, I finally heard it clearly.`,
+    title: `The Seventh Time`,
+    blurb: ``,
     ribbonImg: ribbonImg,
     storyTitleImg: Text,
     ChapterHeader: [""],
     storyDataInApp: ["the-seventh-time:1"],
     ContentEachChapter: [
-        `I called Jack at 11 PM.
-I was sitting on the couch in his apartment, watching the news with the sound off. I had rehearsed what to say all evening — calm, reasonable, the kind of measured conversation Paul would approve of. Let’s talk about the timeline. Let’s find a compromise. Let’s figure this out.
-He picked up on the third ring.
-“Hey.” His voice was strange — thick, slightly out of breath. Like he’d been exercising.
-“Jack, I want to talk about the wedding. I think if we just—”
-“Yeah. Hang on.” A rustling sound. Fabric. Then a muffled noise I couldn’t place — rhythmic, faint, like someone shifting weight on something soft.
-“Are you at the gym?”
-He laughed. Not his public laugh — the other one, low and private, the one I used to hear against my neck when we were alone.
-“Jack? I can barely hear you. What’s going on?”
-“Nothing. Keep talking.”
-So I did. I talked about the venue deposit, the orchestra cancellation fee, the flowers that had already been ordered. I talked about how we could scale it down — smaller guest list, simpler ceremony, something intimate instead of the production Frank wanted. I was two sentences into the catering options when I heard it.
-A woman’s voice. Close. Not in another room — right there, inches from the phone.
-A gasp. Short, sharp, bitten off.
-And then Jack’s breathing changed, and the rhythmic sound made sense, and everything I’d been saying about centerpieces and guest lists dissolved in my mouth like ash.
-He’d picked up the phone while he was with her. He’d let me talk — about our wedding, about our future — while his body was moving inside someone else. And the worst part, the part that would stay with me for years, was that he wasn’t even trying to hide it. He just didn’t think it mattered enough to hang up.
-“Jack.”
-“Mm.” Not a response. A sound. The kind he used to make for me.
-I ended the call.
-I sat on the couch with the phone going dark in my hand and the apartment silent around me — his apartment, his furniture, his view of a city that ran on his family’s money — and I waited for the feeling.
-It didn’t come. Not the rage, not the tears, not the lurching sick betrayal that had accompanied each of the previous discoveries. Instead: a flatness. A grey, level stillness, like a lake after the wind dies.
-My body had run out of ways to be hurt by the same wound.
-The phone lit up.
-His name. Calling back.`
+        `The Dark Room
+
+My fiancé canceled our wedding seven times.
+
+By the seventh time, he didn’t even try to hide it anymore. He told me, calmly, that he was seeing someone else — younger, simpler, someone who didn’t complicate his life. And if the wedding went ahead, she would find out.
+
+I didn’t leave.
+
+So he brought her to meet me.
+
+She arrived the next morning wearing my blouse, her hand resting lightly on his arm as if she had always belonged there. Around her neck was the pearl choker his mother had given me — something I once believed meant acceptance.
+
+“Don’t make this a problem,” he said, not even looking at me.
+
+And when I didn’t step aside, when I refused to quietly accept being replaced, he decided to teach me how to behave.
+
+“Three days.”
+
+He said it that night, his voice calm, almost reasonable.
+
+I didn’t understand until he led me downstairs, past the warm, perfectly lit rooms he had built for me because he knew I was afraid of the dark.
+
+Until he opened the door.
+
+Heavy. Steel. No windows.
+
+“Jack… don’t.”
+
+“Three days,” he repeated.
+
+Then he pushed me inside.
+
+The darkness was absolute.
+
+I couldn’t see my hands. I couldn’t hear anything but my own breathing.
+
+“Jack!” I pounded on the door. “Please—open it—!”
+
+Nothing answered.
+
+“I’m sorry,” I whispered. “I’ll do anything—”
+
+Silence.
+
+And slowly, the realization came.
+
+He had built this.
+
+Not in anger. Not by accident. He had planned it.
+
+The same way he planned everything.
+
+The same way he once filled every room with light because he knew I was afraid of the dark.
+
+He hadn’t removed the darkness.
+
+He had saved it.
+
+For me.
+
+When the door finally opened, the light hurt.
+
+I flinched back, shaking, and then I felt his hand on my face — gentle, familiar, as if nothing had happened.
+
+“Anna,” he said softly. “Have you learned to be a good girl?”
+
+I looked at him.
+
+And I said, “Yes.”
+
+He smiled, pulling me into his arms.
+
+“That’s my girl.”
+
+But what he didn’t know—was that in the darkness,
+
+I didn’t learn how to obey him.
+
+I learned how to leave him.`
     ]
 }

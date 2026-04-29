@@ -30,6 +30,7 @@ function buildCommand(suffix, typeLabel) {
             buildCommand('a', 'A'),
             buildCommand('b', 'B'),
             buildCommand('c', 'C'),
+            buildCommand('d', 'D'),
         ],
     });
     console.log('Slash commands registered on guild', GUILD_ID);

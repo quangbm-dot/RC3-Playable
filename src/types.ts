@@ -2,6 +2,9 @@ export interface Story {
   id: string;
   name: string;
   image: string;
+  customImage?: string;
+  thumbImage?: string;
+  title?: string;
   chapter1: string;
   titleImage: string;
   ribbon: string;

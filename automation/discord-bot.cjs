@@ -39,6 +39,7 @@ const COMMAND_TO_TYPE = {
     'rc2-automate-playable-a': 'A',
     'rc2-automate-playable-b': 'B',
     'rc2-automate-playable-c': 'C',
+    'rc2-automate-playable-d': 'D',
 };
 
 client.on(Events.InteractionCreate, async (interaction) => {

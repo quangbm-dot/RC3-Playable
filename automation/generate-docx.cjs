@@ -85,18 +85,19 @@ const children = [
     Code('D:/Quang/Works/12. RC_2/Creative/Playable_Project/rc2_creative_playable.csv'),
     P('CSV phải có đủ các cột:'),
     Bullet('slug — tên kebab-case (ví dụ the-cursed-blood)'),
-    Bullet('type — A / B / C (mỗi lần chạy sẽ filter theo 1 type)'),
+    Bullet('type — A / B / C / D (mỗi lần chạy sẽ filter theo 1 type)'),
     Bullet('blurb — đoạn mô tả ngắn (có thể trống)'),
     Bullet('contenteachchapterx — nội dung chapter 1 đến 3 (bắt đầu bằng "Chapter N: Title")'),
     Bullet('contenteachchaptery — nội dung các chapter tiếp theo (có thể trống)'),
     Bullet('name — tên file output, ví dụ: RC2_V32_01_Hook3Chapters_the-cursed-blood (QuangBM)(QuangBM)'),
 
-    H('1.4. Ba loại playable', HeadingLevel.HEADING_2),
+    H('1.4. Bốn loại playable', HeadingLevel.HEADING_2),
     Bullet('Type A — Dark mode (nền đen, chữ trắng, blurb vàng). View: DefaultView.tsx'),
     Bullet('Type B — White (nền trắng #FFFFFF, chữ đen, CTA gradient vàng). View: LightView.tsx'),
     Bullet('Type C — Editorial magazine (nền kem #F2EADD, số chapter to 01/02, drop cap, divider). View: MagazineView.tsx'),
-    P('Cả 3 type đều đã tắt gạch chân ở chữ "Chapter 1/2/3..." để clean hơn (setting trong CONFIGS.Story.isChapterHasUnderLine = false).'),
-    P('Khi chạy lệnh automation tương ứng (-a / -b / -c), công cụ sẽ tự động sửa CONFIGS.Layout.playableType trong src/data/configs.ts rồi build. Không cần sửa tay.'),
+    Bullet('Type D — Reader app mock (search bar + tab pills + cover hero + chapter cards + inline "Click here to read more" + sticky CTA "Continue Reading for Free"). View: ReaderAppView.tsx. Tone: mô phỏng app đọc truyện (Webnovel/Wattpad), modern mobile-first, primary color #FF3B5C.'),
+    P('Cả 4 type đều đã tắt gạch chân ở chữ "Chapter 1/2/3..." để clean hơn (setting trong CONFIGS.Story.isChapterHasUnderLine = false).'),
+    P('Khi chạy lệnh automation tương ứng (-a / -b / -c / -d), công cụ sẽ tự động sửa CONFIGS.Layout.playableType trong src/data/configs.ts rồi build. Không cần sửa tay.'),
 
     H('2. Cách 1 — Chạy trực tiếp bằng CLI', HeadingLevel.HEADING_1),
     P('Nhanh nhất, không cần Discord. Phù hợp khi chạy 1 lần.'),
@@ -104,23 +105,27 @@ const children = [
     H('2.1. QUAN TRỌNG — phải "cd" vào đúng folder automation trước', HeadingLevel.HEADING_2),
     P('Nếu chạy sai folder sẽ báo lỗi "Cannot find module ...automate.cjs". Luôn chạy 2 dòng dưới đây, copy cả 2 dòng cùng lúc rồi paste vào PowerShell hoặc Git Bash. Bắt buộc phải có dấu ngoặc kép "..." vì path chứa khoảng trắng.'),
 
-    H('2.2. Build TẤT CẢ type A/B/C trong 1 lần (khuyên dùng)', HeadingLevel.HEADING_2),
-    P('Bỏ --type là tool sẽ duyệt mọi row trong CSV. Với mỗi row, tool tự set CONFIGS.Layout.playableType theo cột type của row đó trước khi build. Không cần chạy 3 lần cho 3 type nữa.'),
+    H('2.2. Build TẤT CẢ type A/B/C/D trong 1 lần (khuyên dùng)', HeadingLevel.HEADING_2),
+    P('Bỏ --type là tool sẽ duyệt mọi row trong CSV. Với mỗi row, tool tự set CONFIGS.Layout.playableType theo cột type của row đó trước khi build. Không cần chạy 4 lần cho 4 type nữa.'),
     Code('cd "D:\\Quang\\Works\\12. RC_2\\Creative\\Playable_Project\\red-chapters-playable\\automation"\nnode automate.cjs --csv "D:\\Quang\\Works\\12. RC_2\\Creative\\Playable_Project\\rc2_creative_playable.csv"'),
-    P('Kết quả: các file .html được tạo trong thư mục red-chapters-playable/build/ với tên lấy từ cột name trong CSV. Mỗi file có layout đúng với type (A/B/C) ghi trong CSV.'),
+    P('Kết quả: các file .html được tạo trong thư mục red-chapters-playable/build/ với tên lấy từ cột name trong CSV. Mỗi file có layout đúng với type (A/B/C/D) ghi trong CSV.'),
 
-    H('2.3. Chỉ build 1 type (A hoặc B hoặc C)', HeadingLevel.HEADING_2),
+    H('2.3. Chỉ build 1 type (A hoặc B hoặc C hoặc D)', HeadingLevel.HEADING_2),
     P('Thêm --type để filter. Dùng khi chỉ muốn test riêng 1 type:'),
     Code('cd "D:\\Quang\\Works\\12. RC_2\\Creative\\Playable_Project\\red-chapters-playable\\automation"\nnode automate.cjs --type A --csv "D:\\Quang\\Works\\12. RC_2\\Creative\\Playable_Project\\rc2_creative_playable.csv"'),
     Code('cd "D:\\Quang\\Works\\12. RC_2\\Creative\\Playable_Project\\red-chapters-playable\\automation"\nnode automate.cjs --type B --csv "D:\\Quang\\Works\\12. RC_2\\Creative\\Playable_Project\\rc2_creative_playable.csv"'),
     Code('cd "D:\\Quang\\Works\\12. RC_2\\Creative\\Playable_Project\\red-chapters-playable\\automation"\nnode automate.cjs --type C --csv "D:\\Quang\\Works\\12. RC_2\\Creative\\Playable_Project\\rc2_creative_playable.csv"'),
+    Code('cd "D:\\Quang\\Works\\12. RC_2\\Creative\\Playable_Project\\red-chapters-playable\\automation"\nnode automate.cjs --type D --csv "D:\\Quang\\Works\\12. RC_2\\Creative\\Playable_Project\\rc2_creative_playable.csv"'),
 
-    H('2.4. Chỉ chạy 1 slug cụ thể', HeadingLevel.HEADING_2),
+    H('2.4. Chỉ chạy 1 slug cụ thể (hoặc 1 list slug)', HeadingLevel.HEADING_2),
     P('Thêm --slug để filter. Có thể kết hợp với --type, hoặc bỏ --type để chạy mọi type của slug đó:'),
     Code('cd "D:\\Quang\\Works\\12. RC_2\\Creative\\Playable_Project\\red-chapters-playable\\automation"\nnode automate.cjs --csv "D:\\Quang\\Works\\12. RC_2\\Creative\\Playable_Project\\rc2_creative_playable.csv" --slug the-cursed-blood'),
-    P('Lệnh trên: build mọi type A/B/C cho slug the-cursed-blood (6 file với CSV hiện tại).'),
-    Code('cd "D:\\Quang\\Works\\12. RC_2\\Creative\\Playable_Project\\red-chapters-playable\\automation"\nnode automate.cjs --type A --csv "D:\\Quang\\Works\\12. RC_2\\Creative\\Playable_Project\\rc2_creative_playable.csv" --slug the-cursed-blood'),
-    P('Lệnh này chỉ build row có type=A VÀ slug=the-cursed-blood.'),
+    P('Lệnh trên: build mọi type A/B/C/D cho slug the-cursed-blood (8 file nếu CSV có cả 4 type cho slug này).'),
+    Code('cd "D:\\Quang\\Works\\12. RC_2\\Creative\\Playable_Project\\red-chapters-playable\\automation"\nnode automate.cjs --type D --csv "D:\\Quang\\Works\\12. RC_2\\Creative\\Playable_Project\\rc2_creative_playable.csv" --slug the-cursed-blood'),
+    P('Lệnh này chỉ build row có type=D VÀ slug=the-cursed-blood.'),
+    P('Để build cho NHIỀU slug cụ thể (ví dụ 3 slug), chạy lần lượt:'),
+    Code('node automate.cjs --type D --csv "...\\rc2_creative_playable.csv" --slug the-cursed-blood\nnode automate.cjs --type D --csv "...\\rc2_creative_playable.csv" --slug the-seventh-time\nnode automate.cjs --type D --csv "...\\rc2_creative_playable.csv" --slug another-slug-here'),
+    P('Mỗi lệnh là 1 lần build độc lập, output sẽ tích lũy trong build/.'),
 
     H('2.5. Nếu PowerShell bị cắt dòng dài', HeadingLevel.HEADING_2),
     P('PowerShell thỉnh thoảng cắt path dài do khoảng trắng trong "12. RC_2". Cách giải quyết: copy nguyên cả 2 dòng cùng 1 lúc (đừng paste từng dòng), hoặc dùng Git Bash. Không được thêm dấu xuống dòng trong path.'),
@@ -139,12 +144,12 @@ const children = [
     Bullet('slug + csv type — để bạn biết row này thuộc về truyện nào và type gì'),
     Bullet('Counter "1 / N" — bạn đang xem row thứ mấy trên tổng số'),
     Bullet('Nút ← Prev / Next → — chuyển qua row kế trước / kế sau (cycle, quay vòng về đầu khi hết)'),
-    Bullet('3 nút A·Dark, B·White, C·Magazine — switch view ngay lập tức không cần reload'),
+    Bullet('4 nút A·Dark, B·White, C·Magazine, D·Reader — switch view ngay lập tức không cần reload'),
 
     H('3.3. Tính độc lập của 2 control', HeadingLevel.HEADING_2),
     P('Row navigator và type switcher hoạt động độc lập. Ví dụ:'),
-    Bullet('Cố định row 1, bấm A → B → C để so sánh cùng 1 nội dung với 3 view khác nhau'),
-    Bullet('Cố định view A, bấm Next liên tục để duyệt 6 rows nội dung khác nhau'),
+    Bullet('Cố định row 1, bấm A → B → C → D để so sánh cùng 1 nội dung với 4 view khác nhau'),
+    Bullet('Cố định view D, bấm Next liên tục để duyệt mọi rows nội dung khác nhau'),
 
     H('3.4. Khi CSV thay đổi', HeadingLevel.HEADING_2),
     P('Nếu bạn sửa CSV trong lúc dev server đang chạy, dev panel chưa tự cập nhật. Dừng dev server (Ctrl+C) rồi chạy lại npm run dev:preview, hoặc chạy riêng:'),
@@ -169,7 +174,7 @@ const children = [
 
     H('4.3. Đăng ký slash command (làm 1 lần)', HeadingLevel.HEADING_2),
     Code('cd "D:\\Quang\\Works\\12. RC_2\\Creative\\Playable_Project\\red-chapters-playable\\automation"\nnode register-commands.cjs'),
-    P('Kết quả: in ra "Slash commands registered on guild ...". Sau này bạn vào Discord, gõ dấu / sẽ thấy 3 lệnh: rc2-automate-playable-a, -b, -c hiện ra. Nếu chưa thấy, thoát server rồi join lại hoặc chạy lại lệnh này.'),
+    P('Kết quả: in ra "Slash commands registered on guild ...". Sau này bạn vào Discord, gõ dấu / sẽ thấy 4 lệnh: rc2-automate-playable-a, -b, -c, -d hiện ra. Nếu chưa thấy, thoát server rồi join lại hoặc chạy lại lệnh này.'),
 
     H('4.4. Khởi động bot', HeadingLevel.HEADING_2),
     Code('cd "D:/Quang/Works/12. RC_2/Creative/Playable_Project/red-chapters-playable/automation"\nnode discord-bot.cjs'),
@@ -177,10 +182,10 @@ const children = [
 
     H('4.5. Gọi lệnh trong Discord', HeadingLevel.HEADING_2),
     P('Trong channel của server — mỗi lệnh ứng với 1 type playable:'),
-    Code('/rc2-automate-playable-a     # build Type A (dark mode)\n/rc2-automate-playable-b     # build Type B (light cream)\n/rc2-automate-playable-c     # build Type C (magazine)'),
+    Code('/rc2-automate-playable-a     # build Type A (dark mode)\n/rc2-automate-playable-b     # build Type B (light)\n/rc2-automate-playable-c     # build Type C (magazine)\n/rc2-automate-playable-d     # build Type D (reader app mock)'),
     P('Bot sẽ filter rows trong CSV theo type tương ứng, sửa configs.ts, build, rồi upload các file .html vào channel.'),
     P('Hoặc filter thêm theo slug:'),
-    Code('/rc2-automate-playable-a slug:the-cursed-blood\n/rc2-automate-playable-b slug:the-cursed-blood\n/rc2-automate-playable-c slug:the-cursed-blood'),
+    Code('/rc2-automate-playable-a slug:the-cursed-blood\n/rc2-automate-playable-b slug:the-cursed-blood\n/rc2-automate-playable-c slug:the-cursed-blood\n/rc2-automate-playable-d slug:the-cursed-blood'),
 
     H('5. Khi nào cần đổi gì?', HeadingLevel.HEADING_1),
 
@@ -218,7 +223,7 @@ const children = [
 
     H('7. Các lệnh nhanh (cheat sheet)', HeadingLevel.HEADING_1),
     P('Copy cả 2 dòng cùng lúc rồi paste vào PowerShell hoặc Git Bash:'),
-    Code('# Cài deps (1 lần)\ncd "D:\\Quang\\Works\\12. RC_2\\Creative\\Playable_Project\\red-chapters-playable\\automation"\nnpm install\n\n# Preview trên browser (xem từng row trước khi build)\ncd "D:\\Quang\\Works\\12. RC_2\\Creative\\Playable_Project\\red-chapters-playable"\nnpm run dev:preview\n\n# Chạy CLI — TẤT CẢ A/B/C trong 1 lần (khuyên dùng)\ncd "D:\\Quang\\Works\\12. RC_2\\Creative\\Playable_Project\\red-chapters-playable\\automation"\nnode automate.cjs --csv "D:\\Quang\\Works\\12. RC_2\\Creative\\Playable_Project\\rc2_creative_playable.csv"\n\n# Chạy CLI — chỉ 1 type (A / B / C)\ncd "D:\\Quang\\Works\\12. RC_2\\Creative\\Playable_Project\\red-chapters-playable\\automation"\nnode automate.cjs --type A --csv "D:\\Quang\\Works\\12. RC_2\\Creative\\Playable_Project\\rc2_creative_playable.csv"\n\n# Chạy CLI — 1 slug (mọi type) hoặc kết hợp --type với --slug\ncd "D:\\Quang\\Works\\12. RC_2\\Creative\\Playable_Project\\red-chapters-playable\\automation"\nnode automate.cjs --csv "D:\\Quang\\Works\\12. RC_2\\Creative\\Playable_Project\\rc2_creative_playable.csv" --slug the-cursed-blood\n\n# Đăng ký Discord command (1 lần, đăng ký cả 3 lệnh a/b/c)\ncd "D:\\Quang\\Works\\12. RC_2\\Creative\\Playable_Project\\red-chapters-playable\\automation"\nnode register-commands.cjs\n\n# Khởi động bot (giữ terminal open)\ncd "D:\\Quang\\Works\\12. RC_2\\Creative\\Playable_Project\\red-chapters-playable\\automation"\nnode discord-bot.cjs\n\n# Trong Discord (mỗi lệnh chỉ filter 1 type)\n/rc2-automate-playable-a\n/rc2-automate-playable-b\n/rc2-automate-playable-c\n/rc2-automate-playable-a slug:the-cursed-blood'),
+    Code('# Cài deps (1 lần)\ncd "D:\\Quang\\Works\\12. RC_2\\Creative\\Playable_Project\\red-chapters-playable\\automation"\nnpm install\n\n# 1) DEV REVIEW — Preview trên browser (xem từng row trước khi build)\ncd "D:\\Quang\\Works\\12. RC_2\\Creative\\Playable_Project\\red-chapters-playable"\nnpm run dev:preview\n\n# 2) BUILD TOÀN BỘ — TẤT CẢ A/B/C/D trong 1 lần (khuyên dùng)\ncd "D:\\Quang\\Works\\12. RC_2\\Creative\\Playable_Project\\red-chapters-playable\\automation"\nnode automate.cjs --csv "D:\\Quang\\Works\\12. RC_2\\Creative\\Playable_Project\\rc2_creative_playable.csv"\n\n# 3a) BUILD CHỌN 1 TYPE (A / B / C / D) — toàn bộ rows của type đó\ncd "D:\\Quang\\Works\\12. RC_2\\Creative\\Playable_Project\\red-chapters-playable\\automation"\nnode automate.cjs --type A --csv "D:\\Quang\\Works\\12. RC_2\\Creative\\Playable_Project\\rc2_creative_playable.csv"\nnode automate.cjs --type B --csv "D:\\Quang\\Works\\12. RC_2\\Creative\\Playable_Project\\rc2_creative_playable.csv"\nnode automate.cjs --type C --csv "D:\\Quang\\Works\\12. RC_2\\Creative\\Playable_Project\\rc2_creative_playable.csv"\nnode automate.cjs --type D --csv "D:\\Quang\\Works\\12. RC_2\\Creative\\Playable_Project\\rc2_creative_playable.csv"\n\n# 3b) BUILD CHỌN 1 TYPE cho 1 SLUG cụ thể\nnode automate.cjs --type D --slug the-cursed-blood --csv "D:\\Quang\\Works\\12. RC_2\\Creative\\Playable_Project\\rc2_creative_playable.csv"\n\n# 3c) BUILD CHỌN 1 TYPE cho NHIỀU slug — chạy lần lượt\nnode automate.cjs --type D --slug the-cursed-blood --csv "D:\\Quang\\Works\\12. RC_2\\Creative\\Playable_Project\\rc2_creative_playable.csv"\nnode automate.cjs --type D --slug the-seventh-time --csv "D:\\Quang\\Works\\12. RC_2\\Creative\\Playable_Project\\rc2_creative_playable.csv"\n\n# 3d) BUILD MỌI type của 1 slug (bỏ --type, chỉ --slug)\nnode automate.cjs --csv "D:\\Quang\\Works\\12. RC_2\\Creative\\Playable_Project\\rc2_creative_playable.csv" --slug the-cursed-blood\n\n# Đăng ký Discord command (1 lần, đăng ký cả 4 lệnh a/b/c/d)\ncd "D:\\Quang\\Works\\12. RC_2\\Creative\\Playable_Project\\red-chapters-playable\\automation"\nnode register-commands.cjs\n\n# Khởi động bot (giữ terminal open)\ncd "D:\\Quang\\Works\\12. RC_2\\Creative\\Playable_Project\\red-chapters-playable\\automation"\nnode discord-bot.cjs\n\n# Trong Discord (mỗi lệnh chỉ filter 1 type)\n/rc2-automate-playable-a\n/rc2-automate-playable-b\n/rc2-automate-playable-c\n/rc2-automate-playable-d\n/rc2-automate-playable-d slug:the-cursed-blood'),
 
     P('Output file .html sẽ nằm trong red-chapters-playable/build/ với đúng tên từ cột "name" trong CSV.'),
 ];
@@ -242,7 +247,7 @@ const doc = new Document({
 
 (async () => {
     const buffer = await Packer.toBuffer(doc);
-    const outPath = path.join(__dirname, '..', 'docs', 'RC2_Playable_Automation_Huong_Dan_v6.docx');
+    const outPath = path.join(__dirname, '..', 'docs', 'RC2_Playable_Automation_Huong_Dan_v7.docx');
     fs.mkdirSync(path.dirname(outPath), { recursive: true });
     fs.writeFileSync(outPath, buffer);
     console.log('Wrote', outPath);

@@ -32,6 +32,10 @@ function haveAllAssets(slug) {
     );
 }
 
+function hasCustomAsset(slug) {
+    return fs.existsSync(path.join(ASSET_DIR, `${slug}-custom.png`));
+}
+
 function importAlias(prefix, index) {
     return `${prefix}_${index}`;
 }
@@ -58,7 +62,7 @@ async function main() {
     let idx = 0;
     for (const row of rows) {
         if (!row.slug) continue;
-        if (!['A', 'B', 'C'].includes(row.type)) {
+        if (!['A', 'B', 'C', 'D'].includes(row.type)) {
             skipped.push({ row, reason: `unknown type ${row.type}` });
             continue;
         }
@@ -75,12 +79,19 @@ async function main() {
         const coverAlias = importAlias('cover', idx);
         const bannerAlias = importAlias('banner', idx);
         const textAlias = importAlias('text', idx);
+        const customAlias = importAlias('custom', idx);
 
         imports.push(`import ${coverAlias} from '../assets/cover/${row.slug}-cover.png';`);
         imports.push(`import ${bannerAlias} from '../assets/cover/${row.slug}-baner.png';`);
         imports.push(`import ${textAlias} from '../assets/cover/${row.slug}-text.png';`);
 
+        const hasCustom = hasCustomAsset(row.slug);
+        if (hasCustom) {
+            imports.push(`import ${customAlias} from '../assets/cover/${row.slug}-custom.png';`);
+        }
+
         const safeBlurb = escapeTemplateLiteral(row.blurb || '');
+        const safeTitle = escapeTemplateLiteral(row.title || '');
         const chapterLiterals = bodies
             .map((b) => '            `' + escapeTemplateLiteral(b) + '`')
             .join(',\n');
@@ -93,11 +104,12 @@ async function main() {
         storyLiterals.push(`    {
         id: '${idx}',
         name: ${JSON.stringify(displayName)},
-        image: ${coverAlias},
+        image: ${coverAlias},${hasCustom ? `\n        customImage: ${customAlias},` : ''}
         titleImage: ${bannerAlias},
         storyTitle: ${textAlias},
         ribbon: ribbonImg,
         chapter1: '',
+        title: \`${safeTitle}\`,
         blurb: \`${safeBlurb}\`,
         chapterHeaders: [${headerLiteral}],
         contentEachChapter: [
@@ -116,7 +128,7 @@ ${chapterLiterals}
 // Re-run \`npm run dev:preview\` or \`node automation/prepare-dev.cjs\` to regenerate.
 ${imports.join('\n')}
 
-export interface DevStoryMeta { type: 'A' | 'B' | 'C'; slug: string; rowName: string; }
+export interface DevStoryMeta { type: 'A' | 'B' | 'C' | 'D'; slug: string; rowName: string; }
 
 export const devStories: Story[] = [
 ${storyLiterals.join(',\n')}

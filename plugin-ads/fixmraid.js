@@ -1,7 +1,7 @@
 function mraidFixInstall() {
 const storeUrl = {
-    Android: "https://play.google.com/store/apps/details?id=com.next.fantales",
-    IOS: "https://apps.apple.com/us/app/id6746925273"
+    Android: "https://play.google.com/store/apps/details?id=com.next.red.chapters",
+    IOS: "https://apps.apple.com/us/app/id6763258930"
 }
 
   if (sys.os == sys.OS.IOS || sys.os == sys.OS.OSX) {

@@ -15,9 +15,9 @@ export class CONFIGS {
      */
     static Layout = {
         /**
-         * @param playableType 'A' = dark mode (DefaultView), 'B' = white mode (LightView), 'C' = editorial magazine cream #F2EADD (MagazineView)
+         * @param playableType 'A' = dark mode (DefaultView), 'B' = white mode (LightView), 'C' = editorial magazine cream #F2EADD (MagazineView), 'D' = reader app mock (ReaderAppView)
          */
-        playableType: 'C' as 'A' | 'B' | 'C',
+        playableType: 'D' as 'A' | 'B' | 'C' | 'D',
 
         Font: {
             default: true,

@@ -7,6 +7,7 @@ const { parseChapters } = require('./lib/helpers.cjs');
 const { generateDataTs } = require('./lib/generate-data-ts.cjs');
 const {
     validateAssets,
+    hasCustomAsset,
     writeDataTs,
     renameBuildOutput,
     setPlayableType,
@@ -17,7 +18,7 @@ const PROJECT_ROOT = path.resolve(__dirname, '..');
 
 function selectRows(rows, { type, slug }) {
     return rows.filter((r) => {
-        if (!['A', 'B', 'C'].includes(r.type)) return false;
+        if (!['A', 'B', 'C', 'D'].includes(r.type)) return false;
         if (type && r.type !== type) return false;
         if (slug && r.slug !== slug) return false;
         return true;
@@ -29,13 +30,16 @@ async function processRow({ row, onLog }) {
     if (headers.length === 0) {
         throw new Error('Both chapter columns are empty');
     }
-    await validateAssets({ projectRoot: PROJECT_ROOT, slug: row.slug });
+    await validateAssets({ projectRoot: PROJECT_ROOT, slug: row.slug, type: row.type });
     await setPlayableType({ projectRoot: PROJECT_ROOT, type: row.type });
+    const hasCustomImage = await hasCustomAsset({ projectRoot: PROJECT_ROOT, slug: row.slug });
     const content = generateDataTs({
         slug: row.slug,
         blurb: row.blurb || '',
         headers,
         bodies,
+        hasCustomImage,
+        title: row.title || '',
     });
     await writeDataTs({ projectRoot: PROJECT_ROOT, content });
     await runBuild({ projectRoot: PROJECT_ROOT, onLog });
@@ -44,8 +48,8 @@ async function processRow({ row, onLog }) {
 }
 
 async function runAutomation({ type = null, slug = null, csvPath, onProgress = () => {} }) {
-    if (type !== null && !['A', 'B', 'C'].includes(type)) {
-        throw new Error(`Invalid type: ${type} (expected A, B, C, or null for all)`);
+    if (type !== null && !['A', 'B', 'C', 'D'].includes(type)) {
+        throw new Error(`Invalid type: ${type} (expected A, B, C, D, or null for all)`);
     }
     const rows = await readCsvRows(csvPath);
     const selected = selectRows(rows, { type, slug });

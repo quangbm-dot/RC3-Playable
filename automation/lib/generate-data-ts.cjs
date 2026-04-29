@@ -7,7 +7,7 @@ const {
 
 const VARIABLE_NAME = 'CurrentStory';
 
-function generateDataTs({ slug, blurb, headers, bodies }) {
+function generateDataTs({ slug, blurb, headers, bodies, hasCustomImage = false, title = '' }) {
     if (headers.length !== bodies.length) {
         throw new Error(`Header/body count mismatch: ${headers.length} vs ${bodies.length}`);
     }
@@ -20,19 +20,26 @@ function generateDataTs({ slug, blurb, headers, bodies }) {
         .map((body) => '        `' + escapeTemplateLiteral(body) + '`')
         .join(',\n');
     const escapedBlurb = escapeTemplateLiteral(blurb || '');
+    const escapedTitle = escapeTemplateLiteral(title || '');
+
+    const customImport = hasCustomImage
+        ? `import Custom from "../assets/cover/${slug}-custom.png";\n`
+        : '';
+    const customField = hasCustomImage ? `    customImg: Custom,\n` : '';
 
     return `import Cover from "../assets/cover/${slug}-cover.png";
 import Banner from "../assets/cover/${slug}-baner.png";
 import Text from "../assets/cover/${slug}-text.png";
-
+${customImport}
 import ribbonImg from "../assets/assest_v11/ribbon_1.png";
 import type { StoryPath } from "./types";
 
 export const ${VARIABLE_NAME}: StoryPath = {
     name: "${displayName}",
     image: Cover,
-    titleImage: Banner,
+${customField}    titleImage: Banner,
     chapterText: \`\`,
+    title: \`${escapedTitle}\`,
     blurb: \`${escapedBlurb}\`,
     ribbonImg: ribbonImg,
     storyTitleImg: Text,

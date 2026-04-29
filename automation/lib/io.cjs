@@ -5,10 +5,12 @@ const path = require('node:path');
 
 const IMAGE_SUFFIXES = ['-cover.png', '-baner.png', '-text.png'];
 
-async function validateAssets({ projectRoot, slug }) {
+async function validateAssets({ projectRoot, slug, type }) {
     const dir = path.join(projectRoot, 'src', 'assets', 'cover');
+    const required = [...IMAGE_SUFFIXES];
+    if (type === 'D') required.push('-custom.png');
     const missing = [];
-    for (const suffix of IMAGE_SUFFIXES) {
+    for (const suffix of required) {
         const file = path.join(dir, `${slug}${suffix}`);
         try {
             await fs.access(file);
@@ -19,6 +21,11 @@ async function validateAssets({ projectRoot, slug }) {
     if (missing.length) {
         throw new Error(`Missing asset(s): ${missing.join(', ')}`);
     }
+}
+
+async function hasCustomAsset({ projectRoot, slug }) {
+    const file = path.join(projectRoot, 'src', 'assets', 'cover', `${slug}-custom.png`);
+    try { await fs.access(file); return true; } catch { return false; }
 }
 
 async function writeDataTs({ projectRoot, content }) {
@@ -36,21 +43,21 @@ async function renameBuildOutput({ projectRoot, name }) {
 }
 
 async function setPlayableType({ projectRoot, type }) {
-    if (!['A', 'B', 'C'].includes(type)) {
+    if (!['A', 'B', 'C', 'D'].includes(type)) {
         throw new Error(`Invalid playable type: ${type}`);
     }
     const file = path.join(projectRoot, 'src', 'data', 'configs.ts');
     const src = await fs.readFile(file, 'utf8');
-    const re = /playableType:\s*'[ABC]'\s+as\s+'A'\s*\|\s*'B'\s*\|\s*'C'/;
+    const re = /playableType:\s*'[ABCD]'\s+as\s+'A'\s*\|\s*'B'\s*\|\s*'C'\s*\|\s*'D'/;
     if (!re.test(src)) {
         throw new Error(
-            `Could not find playableType line in configs.ts. Make sure the file still contains a line matching /playableType: 'X' as 'A' | 'B' | 'C'/.`,
+            `Could not find playableType line in configs.ts. Make sure the file still contains a line matching /playableType: 'X' as 'A' | 'B' | 'C' | 'D'/.`,
         );
     }
-    const replaced = src.replace(re, `playableType: '${type}' as 'A' | 'B' | 'C'`);
+    const replaced = src.replace(re, `playableType: '${type}' as 'A' | 'B' | 'C' | 'D'`);
     if (replaced !== src) {
         await fs.writeFile(file, replaced, 'utf8');
     }
 }
 
-module.exports = { validateAssets, writeDataTs, renameBuildOutput, setPlayableType };
+module.exports = { validateAssets, hasCustomAsset, writeDataTs, renameBuildOutput, setPlayableType };

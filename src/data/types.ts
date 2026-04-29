@@ -19,6 +19,9 @@ export interface AppData {
 export type StoryPath = {
   name: string,
   image: string,
+  customImg?: string,
+  thumbImg?: string,
+  title?: string,
   titleImage: string,
   chapterText: string,
   ribbonImg: string,
