@@ -7,7 +7,7 @@ import { MockData } from './mockData';
 import { devStories, devStoriesMeta } from './data/devStories';
 import type { AppData } from './types';
 
-type PlayableType = 'A' | 'B' | 'C' | 'D';
+type PlayableType = 'A' | 'B' | 'C' | 'D' | 'E' | 'F';
 
 function App() {
   const handleCallToAction = () => {
@@ -23,34 +23,39 @@ function App() {
     root.setAttribute('data-font', 'default');
   }
 
-  const devEnabled = import.meta.env.DEV && devStories.length > 0;
+  // Show DevPreviewPanel any time we're in dev mode, regardless of whether
+  // the CSV has populated A-D dev stories. Types E and F render their own
+  // CSV-driven data and don't need a dev story; A-D fall back to MockData
+  // (the production single-story bundle).
+  const devEnabled = import.meta.env.DEV;
+  const hasDevStories = devStories.length > 0;
 
   const [devIndex, setDevIndex] = useState(0);
   const [devType, setDevType] = useState<PlayableType>(() => CONFIGS.Layout.playableType);
 
   const devAppData: AppData = useMemo(
-    () => ({ ...MockData, stories: devStories }),
-    [],
+    () => (hasDevStories ? { ...MockData, stories: devStories } : MockData),
+    [hasDevStories],
   );
 
   if (devEnabled) {
-    const total = devStories.length;
+    const total = hasDevStories ? devStories.length : devAppData.stories.length;
     return (
       <>
         <DevPreviewPanel
           total={total}
           index={devIndex}
           type={devType}
-          meta={devStoriesMeta[devIndex]}
-          onPrev={() => setDevIndex((i) => (i - 1 + total) % total)}
-          onNext={() => setDevIndex((i) => (i + 1) % total)}
+          meta={hasDevStories ? devStoriesMeta[devIndex] : undefined}
+          onPrev={() => setDevIndex((i) => (total > 0 ? (i - 1 + total) % total : 0))}
+          onNext={() => setDevIndex((i) => (total > 0 ? (i + 1) % total : 0))}
           onTypeChange={(t) => setDevType(t)}
         />
         <StorySelection
           data={devAppData}
           onCallToAction={handleCallToAction}
           typeOverride={devType}
-          selectedStoryIndex={devIndex}
+          selectedStoryIndex={hasDevStories ? devIndex : 0}
         />
       </>
     );

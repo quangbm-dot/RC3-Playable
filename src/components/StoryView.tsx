@@ -7,13 +7,15 @@ import { DefaultView } from "./DefaultViewe";
 import { LightView } from "./LightView";
 import { MagazineView } from "./MagazineView";
 import { ReaderAppView } from "./ReaderAppView";
+import { HotSearchView } from "./HotSearchView";
+import { HomeFormatView } from "./HomeFormatView";
 
 interface StoryViewProps {
   data: AppData;
   story: Story;
   onBack: () => void;
   onCallToAction: () => void;
-  typeOverride?: 'A' | 'B' | 'C' | 'D';
+  typeOverride?: 'A' | 'B' | 'C' | 'D' | 'E' | 'F';
 }
 
 export function StoryView({
@@ -36,6 +38,12 @@ export function StoryView({
   }
   if (type === "D") {
     return <ReaderAppView data={data} story={story} onBack={onBack} onCallToAction={onCallToAction} />;
+  }
+  if (type === "E") {
+    return <HotSearchView onCallToAction={onCallToAction} />;
+  }
+  if (type === "F") {
+    return <HomeFormatView onCallToAction={onCallToAction} />;
   }
   return <DefaultView data={data} story={story} onBack={onBack} onCallToAction={onCallToAction} />;
 }

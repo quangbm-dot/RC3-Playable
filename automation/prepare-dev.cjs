@@ -53,8 +53,11 @@ async function main() {
 
     const imports = [
         `import type { Story } from '../types';`,
-        `import ribbonImg from '../assets/assest_v11/ribbon_1.png';`,
     ];
+    // ribbonImg is only used inside the story literals — only import when at
+    // least one A-D story actually got generated, otherwise tsc fails with
+    // TS6133 (declared but never read).
+    let ribbonImported = false;
     const storyLiterals = [];
     const metaLiterals = [];
     const skipped = [];
@@ -74,6 +77,11 @@ async function main() {
         if (!haveAllAssets(row.slug)) {
             skipped.push({ row, reason: 'missing asset(s)' });
             continue;
+        }
+
+        if (!ribbonImported) {
+            imports.push(`import ribbonImg from '../assets/assest_v11/ribbon_1.png';`);
+            ribbonImported = true;
         }
 
         const coverAlias = importAlias('cover', idx);
