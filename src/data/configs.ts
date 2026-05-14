@@ -15,9 +15,9 @@ export class CONFIGS {
      */
     static Layout = {
         /**
-         * @param playableType 'A' = dark mode (DefaultView), 'B' = white mode (LightView), 'C' = editorial magazine cream #F2EADD (MagazineView), 'D' = reader app mock (ReaderAppView), 'E' = hot search rotating cover deck (HotSearchView), 'F' = hot home with 4-story grid + per-story reader (HomeFormatView)
+         * @param playableType 'A' = dark mode (DefaultView), 'B' = white mode (LightView), 'C' = editorial magazine cream #F2EADD (MagazineView), 'D' = reader app mock (ReaderAppView), 'E' = hot search rotating cover deck (HotSearchView), 'F' = hot home with 4-story grid + per-story reader (HomeFormatView), 'G' = dark + scroll hint + delayed CTA (DefaultGView), 'H' = white + scroll hint + delayed CTA (LightHView)
          */
-        playableType: 'D' as 'A' | 'B' | 'C' | 'D' | 'E' | 'F',
+        playableType: 'H' as 'A' | 'B' | 'C' | 'D' | 'E' | 'F' | 'G' | 'H',
 
         Font: {
             default: true,

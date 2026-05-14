@@ -18,7 +18,7 @@ const PROJECT_ROOT = path.resolve(__dirname, '..');
 
 function selectRows(rows, { type, slug }) {
     return rows.filter((r) => {
-        if (!['A', 'B', 'C', 'D'].includes(r.type)) return false;
+        if (!['A', 'B', 'C', 'D', 'G', 'H'].includes(r.type)) return false;
         if (type && r.type !== type) return false;
         if (slug && r.slug !== slug) return false;
         return true;
@@ -48,8 +48,8 @@ async function processRow({ row, onLog }) {
 }
 
 async function runAutomation({ type = null, slug = null, csvPath, onProgress = () => {} }) {
-    if (type !== null && !['A', 'B', 'C', 'D'].includes(type)) {
-        throw new Error(`Invalid type: ${type} (expected A, B, C, D, or null for all)`);
+    if (type !== null && !['A', 'B', 'C', 'D', 'G', 'H'].includes(type)) {
+        throw new Error(`Invalid type: ${type} (expected A, B, C, D, G, H, or null for all)`);
     }
     const rows = await readCsvRows(csvPath);
     const selected = selectRows(rows, { type, slug });

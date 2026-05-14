@@ -7,7 +7,7 @@ import { MockData } from './mockData';
 import { devStories, devStoriesMeta } from './data/devStories';
 import type { AppData } from './types';
 
-type PlayableType = 'A' | 'B' | 'C' | 'D' | 'E' | 'F';
+type PlayableType = 'A' | 'B' | 'C' | 'D' | 'E' | 'F' | 'G' | 'H';
 
 function App() {
   const handleCallToAction = () => {

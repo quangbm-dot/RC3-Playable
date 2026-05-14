@@ -1,6 +1,6 @@
 import type { DevStoryMeta } from "../data/devStories";
 
-type PlayableType = 'A' | 'B' | 'C' | 'D' | 'E' | 'F';
+type PlayableType = 'A' | 'B' | 'C' | 'D' | 'E' | 'F' | 'G' | 'H';
 
 interface DevPreviewPanelProps {
   total: number;
@@ -12,7 +12,7 @@ interface DevPreviewPanelProps {
   onTypeChange: (t: PlayableType) => void;
 }
 
-const TYPES: PlayableType[] = ['A', 'B', 'C', 'D', 'E', 'F'];
+const TYPES: PlayableType[] = ['A', 'B', 'C', 'D', 'E', 'F', 'G', 'H'];
 const TYPE_LABELS: Record<PlayableType, string> = {
   A: 'A · Dark',
   B: 'B · White',
@@ -20,6 +20,8 @@ const TYPE_LABELS: Record<PlayableType, string> = {
   D: 'D · Reader',
   E: 'E · Hot Search',
   F: 'F · Hot Home',
+  G: 'G · Dark + Hint',
+  H: 'H · White + Hint',
 };
 
 export function DevPreviewPanel({
@@ -67,14 +69,14 @@ export function DevPreviewPanel({
         </button>
       </div>
 
-      <div className="flex items-center gap-1">
-        <span className="text-white/40 mr-1">view:</span>
+      <div className="text-white/40 mb-1">view:</div>
+      <div className="grid grid-cols-4 gap-1">
         {TYPES.map((t) => (
           <button
             key={t}
             onClick={() => onTypeChange(t)}
             className={
-              'flex-1 py-1.5 rounded border text-[10px] tracking-wider uppercase ' +
+              'py-1.5 px-1 rounded border text-[10px] tracking-wider uppercase truncate ' +
               (t === type
                 ? 'bg-yellow-400 text-black border-yellow-400 font-bold'
                 : 'bg-transparent border-white/20 hover:bg-white/10')
