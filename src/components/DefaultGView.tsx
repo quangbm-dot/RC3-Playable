@@ -13,6 +13,7 @@ import { useState, useMemo, useRef, useEffect } from "react";
 import clsx from "clsx";
 import styles from "./DefaultView.module.scss";
 import tutorialImg from "../assets/cover/tutorial.png";
+import { RichText } from "./RichText";
 
 interface DefaultGViewProps {
   data: AppData;
@@ -419,7 +420,7 @@ export function DefaultGView({
                 animate={{ opacity: 1, y: 0 }}
                 transition={{ duration: 0.3, delay: 0.3 + index * 0.05 }}
               >
-                {paragraph}
+                <RichText text={paragraph} />
               </motion.p>
             ))}
           </div>
@@ -461,7 +462,7 @@ export function DefaultGView({
                   animate={{ opacity: 1, y: 0 }}
                   transition={{ duration: 0.3, delay: 0.1 + index * 0.05 }}
                 >
-                  {paragraph}
+                  <RichText text={paragraph} />
                 </motion.p>
               ))}
             </div>

@@ -6,6 +6,7 @@ import "../styles/animations.css";
 import styles from "./ReaderAppView.module.scss";
 import tutorialImg from "../assets/cover/tutorial.png";
 import { CONFIGS } from "../data/configs";
+import { RichText } from "./RichText";
 
 interface ReaderAppViewProps {
   data: AppData;
@@ -274,7 +275,7 @@ export function ReaderAppView({ story, onCallToAction }: ReaderAppViewProps) {
       {story.blurb && (
         <div className={styles.blurbCard}>
           <div className={styles.blurbLabel}>SYNOPSIS</div>
-          <p className={styles.blurbText}>{story.blurb}</p>
+          <p className={styles.blurbText}><RichText text={story.blurb} /></p>
         </div>
       )}
 
@@ -299,7 +300,7 @@ export function ReaderAppView({ story, onCallToAction }: ReaderAppViewProps) {
               )}
               <div className={styles.chapterBody}>
                 {paragraphs.map((p, pIdx) => (
-                  <p key={pIdx}>{p}</p>
+                  <p key={pIdx}><RichText text={p} /></p>
                 ))}
               </div>
             </article>

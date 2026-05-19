@@ -11,6 +11,7 @@ import { CONFIGS } from "../data/configs";
 import { useState, useMemo, useRef, useEffect } from "react";
 import clsx from "clsx";
 import styles from "./DefaultView.module.scss";
+import { RichText } from "./RichText";
 
 interface MagazineViewProps {
   data: AppData;
@@ -350,7 +351,7 @@ export function MagazineView({
               animate={{ opacity: 1, y: 0 }}
               transition={{ duration: 0.3, delay: 0.3 + index * 0.05 }}
             >
-              {paragraph}
+              <RichText text={paragraph} />
             </motion.p>
           ))}
         </div>
@@ -408,7 +409,8 @@ export function MagazineView({
               <div className="space-y-4 text-lg sm:text-xl leading-[1.7] text-justify text-black">
                 {bodyParagraphs.map((paragraph, index) => {
                   if (!paragraph.trim()) return null;
-                  const isFirst = index === 0 && !!paragraph.trim();
+                  const startsWithMarker = paragraph.startsWith("*");
+                  const isFirst = index === 0 && !startsWithMarker;
                   if (isFirst) {
                     const firstChar = paragraph.charAt(0);
                     const rest = paragraph.slice(1);
@@ -425,7 +427,7 @@ export function MagazineView({
                         >
                           {firstChar}
                         </span>
-                        {rest}
+                        <RichText text={rest} />
                       </motion.p>
                     );
                   }
@@ -436,7 +438,7 @@ export function MagazineView({
                       animate={{ opacity: 1, y: 0 }}
                       transition={{ duration: 0.3, delay: 0.1 + index * 0.05 }}
                     >
-                      {paragraph}
+                      <RichText text={paragraph} />
                     </motion.p>
                   );
                 })}
