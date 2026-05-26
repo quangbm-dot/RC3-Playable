@@ -1,186 +1,142 @@
-import Cover from "../assets/cover/the-partner-i-hated-cover.png";
-import Banner from "../assets/cover/the-partner-i-hated-baner.png";
-import Text from "../assets/cover/the-partner-i-hated-text.png";
-import Custom from "../assets/cover/the-partner-i-hated-custom.png";
+import Cover from "../assets/cover/his-best-kept-secret-was-me-cover.png";
+import Banner from "../assets/cover/his-best-kept-secret-was-me-baner.png";
+import Text from "../assets/cover/his-best-kept-secret-was-me-text.png";
+import Custom from "../assets/cover/his-best-kept-secret-was-me-custom.png";
 
 import ribbonImg from "../assets/assest_v11/ribbon_1.png";
 import type { StoryPath } from "./types";
 
 export const CurrentStory: StoryPath = {
-    name: "The Partner I Hated",
+    name: "His Best Kept Secret Was Me",
     image: Cover,
     customImg: Custom,
     titleImage: Banner,
     chapterText: ``,
-    title: `The Partner I Hated`,
+    title: `His Best-Kept Secret Was Me`,
     blurb: ``,
     ribbonImg: ribbonImg,
     storyTitleImg: Text,
     ChapterHeader: [""],
-    storyDataInApp: ["the-partner-i-hated:1"],
+    storyDataInApp: ["his-best-kept-secret-was-me:1"],
     ContentEachChapter: [
-        `The first slap didn’t come from a hand. It came from a bank notification at 3:12 AM. **CHASE FRAUD ALERT — $34,820 APPROVED. TIFFANY & CO. FIFTH AVENUE.**
+        `Wes’s fingers slipped briefly beneath the cuff of Cami’s sleeve while six hundred people applauded his promotion across the Hartwell’s saleroom.
 
-Tara opened her eyes in the dark, heart still heavy with sleep, the blue glow from Manhattan bleeding faintly through the floor-to-ceiling windows of the Tribeca apartment. The AC hummed softly inside the walls. Beside her, the bed was empty.
+Just one touch.
+Quick enough to hide.
+Warm enough to linger.
 
-Then she heard Tyler laughing in the living room.
+“Careful,” Cami whispered under her breath without looking at him, because two junior analysts had just walked past carrying champagne trays.
 
-“...no, she doesn’t know yet.”
+Wes only smiled beside her, smug and effortless in the navy suit she tailored for him herself.
 
-Something cold slid down her spine.
+“That’s the fun part,” he murmured.
 
-She looked at the screen again. **Thirty-four thousand dollars.** Two weeks ago it had been **four hundred thirty-seven thousand.** Four months ago it had been **ninety thousand.** And now this.
+The comment sent a tiny rush straight through her chest - embarrassing, immediate, impossible to control. God, she hated how easily he could still do that to her. One quiet sentence, one hidden touch behind a velvet partition, and suddenly she was hyperaware of the heat beneath her collarbone, of the possibility that someone might notice the way she looked at him.
 
-Tyler laughed again, low and warm, the intimate laugh of someone enjoying the feeling of getting away with something.
+Five years together, and secrecy had become its own kind of intimacy.
 
-“I’m serious,” he said softly. “Tara always forgives me.”
+The near-misses in office hallways.
+The accidental brushes of hands under gala tables.
+The private looks exchanged across auction rooms full of wealthy collectors who had no idea the rising star of Hartwell’s went home with the senior specialist quietly standing three feet away from him.
 
-*Forgives.*
+Sometimes the danger of almost being caught felt more intimate than saying “I love you.”
 
-Not loves. Not trusts. *Forgives.*
+And tonight was supposed to be worth all the waiting.
 
-Tara sat up slowly and pushed the sheets aside, her bare feet touching the cold hardwood floor. She walked out of the bedroom without turning on the lights. A strip of gold from the kitchen spilled across the hallway.
+At 8:47 PM, Wes Ainsley became Director of Contemporary, Americas. The youngest in Hartwell’s history. Everyone important in Manhattan wanted his attention. Executives shook his hand. Donors laughed at his jokes. Cameras followed him everywhere he moved.
 
-Tyler stood beside the windows overlooking the river, whiskey in one hand, phone in the other, completely relaxed. Completely certain she was still asleep.
+Cami watched it all with the strange private pride of a woman who had built pieces of that success herself.
 
-He had one shoulder against the glass, wearing gray sweatpants and the Columbia hoodie she bought him last winter after he said he was “too embarrassed” to buy new clothes while unemployed.
+The better suits.
+The cleaner haircut.
+The collectors she introduced him to when nobody knew his name.
+The confidence she stitched into him one careful year at a time.
 
-He looked comfortable in her life.
+She thought maybe now - finally - he would stop hiding her.
 
-**That was the terrifying part.**
+Then she stepped into the quiet hallway behind the saleroom for air… and overheard the wife of Hartwell’s CEO asking Wes if he was single.
 
-Tyler had never acted like a man afraid of losing everything because none of it had ever belonged to him in the first place.
+Wes laughed softly.
 
-“After we’re married it gets easier,” he murmured into the phone. “Shared assets. Shared accounts. She won’t even think twice about it after a while.”
+Not surprised.
+Not uncomfortable.
 
-Tara stopped breathing.
+Comfortable.
 
-A tiny crack opened somewhere deep inside her chest. Small. Clean. Fatal.
+“Honestly?” he said easily. “I’ve been too focused on the firm to think seriously about relationships.”
 
-“I just need to keep her steady until the papers are signed.”
+Cami went still.
 
-*Keep her.*
+Then came the next sentence.
 
-Like a contract. Like a property. Like a financial position.
+“You should meet Tessa Ashford,” the woman said warmly. “Beautiful, brilliant, COO’s daughter. The right family.”
 
-**Not a person.**
+A tiny pause.
 
-And suddenly every memory rearranged itself in her head at once. Tyler crying into her lap eighteen months ago after another failed interview. Tyler telling her he felt “emasculated” whenever she asked him about work. Tyler convincing her to add him to investment accounts because couples were supposed to build wealth *together.* Tyler calling her mother every Sunday and sending flowers signed with both their names using Tara’s credit card.
+Then Wes - still wearing the suit Cami adjusted against her own body in his apartment two nights earlier - answered smoothly:
 
-Tyler memorizing the exact shape of every weakness inside her and wrapping himself around them until she could no longer tell where her love ended and his manipulation began.
+“I’d love that.”
 
-Then he turned around.
+That should have been enough to break her.
 
-The whiskey glass almost slipped from his hand.
+Instead, it only made everything else start making sense.
 
-For less than a second, Tara saw his real face. No softness. No heartbreak. No carefully rehearsed vulnerability.
+The way marriage always became “later.”
+The promotions that somehow pushed their future further away instead of closer.
+The expensive rooms Wes had started learning to belong inside.
 
-Just pure panic.
+And once Cami noticed it, she couldn’t stop noticing.
 
-**The naked terror of a man caught before he could put the mask back on.**
+Especially after Halsey started building a file she called *The Catalogue.*
 
-Then the performance returned.
+Every delayed proposal.
+Every suspicious networking dinner.
+Every carefully timed excuse.
 
-“Babe,” he said immediately, lowering his voice into that gentle tone that had worked on her since she was sixteen. “Why are you awake?”
+Then Friday night happened.
 
-Tara lifted her phone slowly. The fraud alert still glowed between them.
+Wes texted saying he had a “late partner meeting” and asked Cami to feed Picasso, the cat they named together during their first year dating.
 
-“What is this?”
+So she unlocked his apartment with the key she’d had for four years… and suddenly saw the entire place differently.
 
-Tyler glanced at the screen and she watched his pupils tighten.
+Her hook on the wall.
+Her lamp in the kitchen.
+Her grandmother’s blanket folded carefully across his stool.
 
-“I was gonna tell you tomorrow.”
+An entire life she quietly built around a man who still introduced himself as single in the rooms that mattered most.
 
-“What is it.”
+Then she opened the bottom drawer of his desk.
 
-He hesitated too long.
+Inside sat eight unopened letters tied together with kitchen string.
 
-“...your engagement ring.”
+All addressed to her.
 
-Tara laughed.
+All from Wes’s mother.
 
-The sound barely existed, but Tyler’s expression changed instantly because it wasn’t the laugh of someone hurt.
+Four years of intercepted birthday cards, soup recipes, Christmas notes, and attempts to meet the woman her son claimed to love - hidden carefully in a drawer Cami was never supposed to open.
 
-It was the laugh of someone finally understanding the entire scam.
+And beneath them sat a jewelry box containing sapphire earrings Wes bought for another woman fourteen months earlier.
 
-“You used my credit card,” she said quietly, “to buy me a ring?”
+Returned quietly.
+No explanation.
+No name.
 
-“Baby, when you phrase it like that—”
+Sitting alone in his kitchen with Picasso pressed against her leg, Cami realized something cold and terrifying.
 
-“Because that’s what happened.”
+Wes hadn’t just hidden their relationship.
 
-“I was gonna pay you back.”
+He had been controlling the story around her for years - carefully shaping who could reach her, who could know her, and how long she stayed useful in the version of his life he planned to outgrow.
 
-“With what money?”
+Then she opened the final letter from his mother.
 
-Silence.
+And one sentence changed everything.
 
-Real silence this time.
+*If you never received these letters because someone between us decided you did not need them… then I am sorry for what my son has done to both of us.*
 
-**The kind that exposes things.**
+That was the moment Cami finally understood the truth.
 
-Tyler stepped toward her immediately, switching tactics with terrifying ease. His face softened. His shoulders dropped. His eyes filled.
+Wes never planned to bring her into the life he was building.
 
-“Tara,” he said gently, “you’re emotional right now.”
-
-She stared at him for a long moment.
-
-Then she held out her hand.
-
-“Give me the phone.”
-
-He didn’t move.
-
-And right there, everything ended.
-
-Not because of the money. Not because of the ring.
-
-**But because Tyler would rather protect whoever was on that call than protect her.**
-
-He saw her realize it too, and panic flickered across his face again before the tears finally came. Perfectly timed. Perfectly measured.
-
-“Everything I do,” he whispered, voice breaking beautifully, “is because I’m terrified of losing you.”
-
-Tara felt something inside her go still.
-
-Not break. Not ache.
-
-Just... stop.
-
-Because the worst part was that he believed himself.
-
-Tyler had lied for so long, manipulated for so long, performed for so long, that somewhere along the way he had mistaken possession for love. He genuinely thought keeping her dependent on him emotionally was romance. He genuinely thought draining her dry and calling it devotion meant he loved her more than anyone else ever could.
-
-She turned without another word and walked back into the bedroom.
-
-Tyler followed immediately.
-
-“Tara.”
-
-She dropped to her knees and pulled the silver Rimowa suitcase from under the bed.
-
-“Tara, what are you doing?”
-
-She ignored him and yanked open the closet, grabbing clothes with mechanical precision. Navy suit. White blouse. Laptop charger. Passport.
-
-*The movements felt strangely calm, like her body had already made the decision hours before her mind caught up.*
-
-“Tara, talk to me.”
-
-Still she said nothing.
-
-Real fear entered his voice then.
-
-“Baby, please.”
-
-*She zipped the suitcase shut.*
-
-“Where are you going?”
-
-This time she looked at him. Really looked at him. At the beautiful sad eyes. At the carefully messy hair. At the face that had convinced her parents he was salvation and convinced her he was home.
-
-Then she said quietly:
-
-**“Out of your life before you manage to marry my bank account too.”**`
+He only planned to keep her hidden long enough to climb without her.`
     ]
 }
