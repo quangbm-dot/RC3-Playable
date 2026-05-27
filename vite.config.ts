@@ -44,7 +44,7 @@ function inlinePlugin(): Plugin {
   </head>
   <body>
     <div id="root"></div>
-    <script type="module">${scripts.join('\n')}</script>
+    <script>${scripts.join('\n')}</script>
   </body>
 </html>`
 
@@ -83,6 +83,7 @@ export default defineConfig({
     // Generate a single HTML file with inlined everything
     rollupOptions: {
       output: {
+        format: 'iife',
         manualChunks: undefined,
         inlineDynamicImports: true,
       },

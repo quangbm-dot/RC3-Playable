@@ -1,142 +1,168 @@
-import Cover from "../assets/cover/his-best-kept-secret-was-me-cover.png";
-import Banner from "../assets/cover/his-best-kept-secret-was-me-baner.png";
-import Text from "../assets/cover/his-best-kept-secret-was-me-text.png";
-import Custom from "../assets/cover/his-best-kept-secret-was-me-custom.png";
+import Cover from "../assets/cover/the-bastard-heir-cover.png";
+import Banner from "../assets/cover/the-bastard-heir-baner.png";
+import Text from "../assets/cover/the-bastard-heir-text.png";
+import Custom from "../assets/cover/the-bastard-heir-custom.png";
 
 import ribbonImg from "../assets/assest_v11/ribbon_1.png";
 import type { StoryPath } from "./types";
 
 export const CurrentStory: StoryPath = {
-    name: "His Best Kept Secret Was Me",
+    name: "The Bastard Heir",
     image: Cover,
     customImg: Custom,
     titleImage: Banner,
     chapterText: ``,
-    title: `His Best-Kept Secret Was Me`,
+    title: `The Bastard Heir`,
     blurb: ``,
     ribbonImg: ribbonImg,
     storyTitleImg: Text,
     ChapterHeader: [""],
-    storyDataInApp: ["his-best-kept-secret-was-me:1"],
+    storyDataInApp: ["the-bastard-heir:1"],
     ContentEachChapter: [
-        `Wes’s fingers slipped briefly beneath the cuff of Cami’s sleeve while six hundred people applauded his promotion across the Hartwell’s saleroom.
+        `Greyhollow was the kind of town where everyone knew their place before they were old enough to choose one.
 
-Just one touch.
-Quick enough to hide.
-Warm enough to linger.
+Alphas ruled. Betas enforced. Omegas survived quietly. And Rowan? Rowan existed somewhere below all of them.
 
-“Careful,” Cami whispered under her breath without looking at him, because two junior analysts had just walked past carrying champagne trays.
+At school, she walked three steps behind her older brother Cole-the future Beta of Greyhollow-because walking beside him would’ve implied she mattered. She kept her hood up to hide bruises she never explained, learned how to make herself smaller in crowded hallways, quieter in classrooms, forgettable in every possible way. In a werewolf pack, weakness attracted attention. Attention became cruelty.
 
-Wes only smiled beside her, smug and effortless in the navy suit she tailored for him herself.
+And Brielle Carrow loved cruelty.
 
-“That’s the fun part,” he murmured.
+Beautiful, ambitious, and desperate to become Greyhollow’s future Luna, Brielle had spent years turning Rowan into the school’s favorite target. Most people laughed because Brielle expected them to. Others stayed silent because silence was safer.
 
-The comment sent a tiny rush straight through her chest - embarrassing, immediate, impossible to control. God, she hated how easily he could still do that to her. One quiet sentence, one hidden touch behind a velvet partition, and suddenly she was hyperaware of the heat beneath her collarbone, of the possibility that someone might notice the way she looked at him.
+Rowan had accepted that.
 
-Five years together, and secrecy had become its own kind of intimacy.
+Mostly.
 
-The near-misses in office hallways.
-The accidental brushes of hands under gala tables.
-The private looks exchanged across auction rooms full of wealthy collectors who had no idea the rising star of Hartwell’s went home with the senior specialist quietly standing three feet away from him.
+But something inside her had begun changing.
 
-Sometimes the danger of almost being caught felt more intimate than saying “I love you.”
+It started the day she stepped between Brielle’s friend Tessa and a terrified omega freshman pinned against a trophy case. Rowan should’ve walked away. Everyone else did-including Cole. Instead, she intervened, pretending weakness while quietly realizing Tessa’s combat form was sloppy enough to exploit.
 
-And tonight was supposed to be worth all the waiting.
+For one brief second, Rowan saw disappointment flicker across her brother’s face.
 
-At 8:47 PM, Wes Ainsley became Director of Contemporary, Americas. The youngest in Hartwell’s history. Everyone important in Manhattan wanted his attention. Executives shook his hand. Donors laughed at his jokes. Cameras followed him everywhere he moved.
+Not because she got hurt.
 
-Cami watched it all with the strange private pride of a woman who had built pieces of that success herself.
+Because she’d made herself visible.
 
-The better suits.
-The cleaner haircut.
-The collectors she introduced him to when nobody knew his name.
-The confidence she stitched into him one careful year at a time.
+That was the first crack.
 
-She thought maybe now - finally - he would stop hiding her.
+The second came on Friday.
 
-Then she stepped into the quiet hallway behind the saleroom for air… and overheard the wife of Hartwell’s CEO asking Wes if he was single.
+After school, Rowan opened her locker and found a neatly wrapped package waiting inside. Brielle stood nearby smiling while half the hallway watched.
 
-Wes laughed softly.
+Inside the box was a leather dog collar.
 
-Not surprised.
-Not uncomfortable.
+Attached to it was a silver tag engraved with one word:
 
-Comfortable.
+**STRAY.**
 
-“Honestly?” he said easily. “I’ve been too focused on the firm to think seriously about relationships.”
+The humiliation should’ve broken her. That was the point. Brielle expected Rowan to cry, or hide, or show up trembling to the bonfire at the lake the next night.
 
-Cami went still.
+Instead, Rowan went home carrying something much more dangerous than shame.
 
-Then came the next sentence.
+Anger.
 
-“You should meet Tessa Ashford,” the woman said warmly. “Beautiful, brilliant, COO’s daughter. The right family.”
+Alone in the dark of her closet, she tore the collar apart with claws she hadn’t fully admitted she possessed.
 
-A tiny pause.
+Because the wolf inside her-the wolf she had spent two years suffocating into silence-had finally lifted its head.
 
-Then Wes - still wearing the suit Cami adjusted against her own body in his apartment two nights earlier - answered smoothly:
+The next night at the bonfire, Brielle tried again.
 
-“I’d love that.”
+In front of forty students, she walked over and poured beer all over Rowan’s head while everyone watched in silence. Wyatt looked shocked. Hana looked terrified. Cole didn’t even turn around.
 
-That should have been enough to break her.
+Rowan sat there soaked in humiliation, fighting the thing rising beneath her ribs.
 
-Instead, it only made everything else start making sense.
+Her wolf wanted out.
 
-The way marriage always became “later.”
-The promotions that somehow pushed their future further away instead of closer.
-The expensive rooms Wes had started learning to belong inside.
+For one terrifying moment, Rowan almost let her free.
 
-And once Cami noticed it, she couldn’t stop noticing.
+Instead, she walked away into the woods beyond the lake, toward the deep back country where nobody could see her losing control. That was where she sensed it for the first time:
 
-Especially after Halsey started building a file she called *The Catalogue.*
+Another wolf.
 
-Every delayed proposal.
-Every suspicious networking dinner.
-Every carefully timed excuse.
+Not Greyhollow.
 
-Then Friday night happened.
+Not familiar.
 
-Wes texted saying he had a “late partner meeting” and asked Cami to feed Picasso, the cat they named together during their first year dating.
+Watching from somewhere beyond the ridge.
 
-So she unlocked his apartment with the key she’d had for four years… and suddenly saw the entire place differently.
+Days later, Rowan followed that feeling into the forest and discovered strangers moving into the abandoned chemists’ cabin near the lake-a place untouched for nearly a decade. A middle-aged man unloading bags paused to look directly toward Rowan’s hiding place despite having no reason to know she was there.
 
-Her hook on the wall.
-Her lamp in the kitchen.
-Her grandmother’s blanket folded carefully across his stool.
+Then he nodded.
 
-An entire life she quietly built around a man who still introduced himself as single in the rooms that mattered most.
+Not threatening.
 
-Then she opened the bottom drawer of his desk.
+Not friendly.
 
-Inside sat eight unopened letters tied together with kitchen string.
+Just aware.
 
-All addressed to her.
+As if he understood exactly what she was.
 
-All from Wes’s mother.
+Everything changed the following Wednesday.
 
-Four years of intercepted birthday cards, soup recipes, Christmas notes, and attempts to meet the woman her son claimed to love - hidden carefully in a drawer Cami was never supposed to open.
+The man’s daughter arrived at Greyhollow High wearing expensive boots and the confidence of someone who didn’t ask permission to exist. Her name was Indi.
 
-And beneath them sat a jewelry box containing sapphire earrings Wes bought for another woman fourteen months earlier.
+She was beautiful in a way that felt dangerous-sharp-eyed, pale-wristed, strangely calm. She moved differently from everyone Rowan had ever known. Not pack-trained. Not compound-trained. Something else entirely.
 
-Returned quietly.
-No explanation.
-No name.
+And from the moment she sat in front of Rowan in class, it became obvious she saw through things other people missed.
 
-Sitting alone in his kitchen with Picasso pressed against her leg, Cami realized something cold and terrifying.
+Including Rowan.
 
-Wes hadn’t just hidden their relationship.
+While the rest of the school treated Rowan like a ghost, Indi spoke to her normally. Looked directly at her. Asked where the training grounds were as if Rowan was someone worth asking.
 
-He had been controlling the story around her for years - carefully shaping who could reach her, who could know her, and how long she stayed useful in the version of his life he planned to outgrow.
+Hana noticed it too.
 
-Then she opened the final letter from his mother.
+“She’s wrong,” she whispered afterward.
 
-And one sentence changed everything.
+Not evil.
 
-*If you never received these letters because someone between us decided you did not need them… then I am sorry for what my son has done to both of us.*
+Wrong.
 
-That was the moment Cami finally understood the truth.
+Like a weapon left in the wrong drawer.
 
-Wes never planned to bring her into the life he was building.
+By the end of the day, Coach Hale paired Rowan and Indi together for combat training in front of the entire senior class.
 
-He only planned to keep her hidden long enough to climb without her.`
+Everyone expected Rowan to lose.
+
+Rowan expected it too.
+
+But the moment the sparring match began, something impossible happened.
+
+Indi attacked with terrifying speed and perfect technique, aiming directly for Rowan’s old injuries. Pain exploded through Rowan’s body-and the wolf inside her surged awake completely.
+
+This time, Rowan didn’t suppress her.
+
+She moved.
+
+Fast.
+
+Faster than anyone expected.
+
+One redirect. One calculated step. One mistake from Indi.
+
+Seven seconds later, Indi was flat on her back with Rowan pinning her to the mat.
+
+Silence swallowed the entire gym.
+
+Coach Hale stared at his stopwatch in disbelief.
+
+“Seven point three,” he said quietly.
+
+The previous school record had been 9.2 seconds.
+
+Coach Hale himself had set it decades ago.
+
+For the first time in years, everyone in Greyhollow looked at Rowan differently.
+
+Not like prey.
+
+Not like a joke.
+
+Like something they had fundamentally misunderstood.
+
+And as Rowan stood there trying to force her wolf back into silence, Indi only smiled up at her with open delight.
+
+“Oh,” she whispered.
+
+“There you are.”`
     ]
 }
