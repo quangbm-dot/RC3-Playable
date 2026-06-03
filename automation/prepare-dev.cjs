@@ -65,7 +65,7 @@ async function main() {
     let idx = 0;
     for (const row of rows) {
         if (!row.slug) continue;
-        if (!['A', 'B', 'C', 'D'].includes(row.type)) {
+        if (!['A', 'B', 'C', 'D', 'G', 'H', 'I', 'K'].includes(row.type)) {
             skipped.push({ row, reason: `unknown type ${row.type}` });
             continue;
         }
@@ -136,7 +136,7 @@ ${chapterLiterals}
 // Re-run \`npm run dev:preview\` or \`node automation/prepare-dev.cjs\` to regenerate.
 ${imports.join('\n')}
 
-export interface DevStoryMeta { type: 'A' | 'B' | 'C' | 'D'; slug: string; rowName: string; }
+export interface DevStoryMeta { type: 'A' | 'B' | 'C' | 'D' | 'G' | 'H' | 'I' | 'K'; slug: string; rowName: string; }
 
 export const devStories: Story[] = [
 ${storyLiterals.join(',\n')}

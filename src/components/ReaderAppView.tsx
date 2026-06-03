@@ -30,7 +30,6 @@ interface ChapterEntry {
 }
 
 export function ReaderAppView({ story, onCallToAction }: ReaderAppViewProps) {
-  const [activeTab, setActiveTab] = useState(0);
   const [hasInteracted, setHasInteracted] = useState(false);
   const { scrollY } = useScroll();
   const coverScale = useTransform(scrollY, [0, 300], [1, 1.08]);
@@ -216,43 +215,48 @@ export function ReaderAppView({ story, onCallToAction }: ReaderAppViewProps) {
           <span className={styles.searchIcon}>🔍</span>
           <span className={styles.searchPlaceholder}>{story.title || "Search stories..."}</span>
         </button>
-        <button className={styles.bellBtn} onClick={handleAnyClick} aria-label="Notifications">
-          🔔
-          <span className={styles.bellDot} />
-        </button>
       </div>
 
-      {/* Tab pills */}
+      {/* Tab pills — only Trending is active (no-op on click); the rest are dimmed/disabled */}
       <div className={styles.tabsScroller}>
         <div className={styles.tabs}>
-          {TABS.map((label, idx) => (
-            <button
-              key={label}
-              className={clsx(styles.tabPill, idx === activeTab && styles.tabPillActive)}
-              onClick={() => {
-                setActiveTab(idx);
-                handleAnyClick();
-              }}
-            >
-              {label}
-            </button>
-          ))}
+          {TABS.map((label, idx) => {
+            const isActive = idx === 0;
+            return (
+              <button
+                key={label}
+                type="button"
+                className={clsx(
+                  styles.tabPill,
+                  isActive ? styles.tabPillActive : styles.tabPillDisabled,
+                )}
+                disabled={!isActive}
+                aria-disabled={!isActive}
+                onClick={(e) => e.preventDefault()}
+              >
+                {label}
+              </button>
+            );
+          })}
         </div>
       </div>
 
-      {/* Hero */}
-      <div className={styles.heroWrap}>
+      {/* Hero — full-bleed cover with slug-text.png title overlay (like Type A) */}
+      <div className={styles.heroWrap} onClick={handleAnyClick}>
         <motion.img
-          src={story.customImage || story.image}
+          src={story.image}
           alt={story.name}
           className={styles.heroImg}
           style={{ scale: coverScale, y: coverY }}
-          onClick={handleAnyClick}
         />
         <div className={styles.heroGradient} />
-        <div className={styles.freeRibbon}>
-          <span>FREE</span>
-        </div>
+        {story.storyTitle && (
+          <img
+            src={story.storyTitle}
+            alt={story.title || story.name}
+            className={styles.heroTitleImg}
+          />
+        )}
         <div className={styles.statsBadge}>
           <span>⭐ 4.9</span>
           <span className={styles.statsDot}>·</span>
@@ -336,7 +340,7 @@ export function ReaderAppView({ story, onCallToAction }: ReaderAppViewProps) {
           whileTap={{ scale: 0.96 }}
         >
           <span className={styles.ctaIcon}>📖</span>
-          Continue Reading for Free
+          Keep Reading
           <span className={styles.ctaArrow}>→</span>
         </motion.button>
       </div>

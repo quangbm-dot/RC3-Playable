@@ -56,33 +56,6 @@ $border: #E5E5EA;
 .searchIcon { font-size: 16px; opacity: 0.7; }
 .searchPlaceholder { color: $text-soft; font-size: 14px; }
 
-.bellBtn {
-  position: relative;
-  width: 40px;
-  height: 40px;
-  border-radius: 50%;
-  background: $surface;
-  border: none;
-  cursor: pointer;
-  font-size: 18px;
-  display: flex;
-  align-items: center;
-  justify-content: center;
-  transition: background 0.2s;
-
-  &:hover { background: #ECECF0; }
-}
-.bellDot {
-  position: absolute;
-  top: 8px;
-  right: 8px;
-  width: 8px;
-  height: 8px;
-  border-radius: 50%;
-  background: $primary;
-  border: 2px solid #FFFFFF;
-}
-
 /* Tabs */
 .tabsScroller {
   overflow-x: auto;
@@ -117,6 +90,16 @@ $border: #E5E5EA;
   background: $primary !important;
   color: #FFFFFF;
   font-weight: 600;
+  cursor: default;
+}
+.tabPillDisabled {
+  background: $surface;
+  color: #B8B8C0;
+  opacity: 0.55;
+  cursor: not-allowed;
+  pointer-events: none;
+
+  &:hover { background: $surface; }
 }
 
 /* Hero — square on mobile (1:1), wide on desktop (21:9) */
@@ -128,15 +111,22 @@ $border: #E5E5EA;
   background: #000;
   cursor: pointer;
 }
+/* Full-bleed cover (slug-cover.png) fills the frame, anchored to the top
+   so the top of the cover (head/title) is never cropped away */
 .heroImg {
+  position: absolute;
+  inset: 0;
   width: 100%;
   height: 100%;
   object-fit: cover;
+  object-position: top center;
   display: block;
+  z-index: 1;
 }
 .heroGradient {
   position: absolute;
   inset: 0;
+  z-index: 3;
   background: linear-gradient(
     to bottom,
     rgba(0,0,0,0) 50%,
@@ -146,8 +136,10 @@ $border: #E5E5EA;
 }
 .heroTitleImg {
   position: absolute;
-  left: 16px;
-  bottom: 50px;
+  left: 50%;
+  top: 50%;
+  transform: translate(-50%, -50%);
+  z-index: 4;
   max-width: 70%;
   max-height: 35%;
   object-fit: contain;
@@ -158,6 +150,7 @@ $border: #E5E5EA;
   position: absolute;
   left: 16px;
   bottom: 14px;
+  z-index: 4;
   display: flex;
   align-items: center;
   gap: 6px;
@@ -186,44 +179,6 @@ $border: #E5E5EA;
   &:hover { transform: translateY(-2px) scale(1.03); }
 }
 
-/* FREE ribbon at top-right */
-.freeRibbon {
-  position: absolute;
-  top: 12px;
-  right: -38px;
-  z-index: 6;
-  width: 140px;
-  padding: 6px 0;
-  background: linear-gradient(135deg, #FFD93D 0%, #FFB800 100%);
-  color: #1F1F1F;
-  text-align: center;
-  font-size: 13px;
-  font-weight: 800;
-  letter-spacing: 0.18em;
-  transform: rotate(45deg);
-  box-shadow: 0 3px 10px rgba(0, 0, 0, 0.35);
-  pointer-events: none;
-  text-shadow: 0 1px 0 rgba(255, 255, 255, 0.4);
-
-  &::before, &::after {
-    content: '';
-    position: absolute;
-    bottom: -6px;
-    border-top: 6px solid #B88200;
-  }
-  &::before {
-    left: 6px;
-    border-left: 6px solid transparent;
-  }
-  &::after {
-    right: 6px;
-    border-right: 6px solid transparent;
-  }
-
-  span {
-    display: inline-block;
-  }
-}
 
 /* Story Title (from CSV `title` column) */
 .storyTitle {
@@ -416,16 +371,9 @@ $border: #E5E5EA;
 
 /* Tablet/PC tweaks */
 @media (min-width: 740px) {
-  .heroWrap { aspect-ratio: 21 / 9; }
+  .heroWrap { aspect-ratio: 16 / 9; }
   .heroTitleImg { max-width: 50%; }
   .heroThumb { width: 96px; height: 128px; left: 20px; top: 20px; }
-  .freeRibbon {
-    width: 170px;
-    right: -45px;
-    top: 16px;
-    font-size: 15px;
-    padding: 8px 0;
-  }
   .storyTitle { font-size: 40px; margin: 24px 16px 8px; }
   .chapterTitle { font-size: 22px; }
   .chapterBody { font-size: 16px; }

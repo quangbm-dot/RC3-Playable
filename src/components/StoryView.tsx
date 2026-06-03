@@ -11,13 +11,15 @@ import { HotSearchView } from "./HotSearchView";
 import { HomeFormatView } from "./HomeFormatView";
 import { DefaultGView } from "./DefaultGView";
 import { LightHView } from "./LightHView";
+import { WhisperView } from "./WhisperView";
+import { SearchCardView } from "./SearchCardView";
 
 interface StoryViewProps {
   data: AppData;
   story: Story;
   onBack: () => void;
   onCallToAction: () => void;
-  typeOverride?: 'A' | 'B' | 'C' | 'D' | 'E' | 'F' | 'G' | 'H';
+  typeOverride?: 'A' | 'B' | 'C' | 'D' | 'E' | 'F' | 'G' | 'H' | 'I' | 'K';
 }
 
 export function StoryView({
@@ -52,6 +54,12 @@ export function StoryView({
   }
   if (type === "H") {
     return <LightHView data={data} story={story} onBack={onBack} onCallToAction={onCallToAction} />;
+  }
+  if (type === "I") {
+    return <WhisperView data={data} story={story} onBack={onBack} onCallToAction={onCallToAction} />;
+  }
+  if (type === "K") {
+    return <SearchCardView data={data} story={story} onBack={onBack} onCallToAction={onCallToAction} />;
   }
   return <DefaultView data={data} story={story} onBack={onBack} onCallToAction={onCallToAction} />;
 }

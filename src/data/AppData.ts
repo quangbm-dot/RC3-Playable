@@ -4,7 +4,7 @@ import Icon from "../assets/Icon/icon.png";
 
 export const Data_Ver7_01: AppData = {
     appIcon: Icon,
-    appName: 'Fantales',
+    appName: 'RedChapters',
     appSubtitle: 'Best Romance Stories',
     titleText: 'Choose Your Story',
     stories: [

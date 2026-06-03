@@ -4,11 +4,13 @@ const fs = require('node:fs/promises');
 const path = require('node:path');
 
 const IMAGE_SUFFIXES = ['-cover.png', '-baner.png', '-text.png'];
+const ALLOWED_TYPES = ['A', 'B', 'C', 'D', 'G', 'H', 'I', 'K'];
+const TYPES_REQUIRING_CUSTOM = ['D', 'K'];
 
 async function validateAssets({ projectRoot, slug, type }) {
     const dir = path.join(projectRoot, 'src', 'assets', 'cover');
     const required = [...IMAGE_SUFFIXES];
-    if (type === 'D') required.push('-custom.png');
+    if (TYPES_REQUIRING_CUSTOM.includes(type)) required.push('-custom.png');
     const missing = [];
     for (const suffix of required) {
         const file = path.join(dir, `${slug}${suffix}`);
@@ -43,18 +45,21 @@ async function renameBuildOutput({ projectRoot, name }) {
 }
 
 async function setPlayableType({ projectRoot, type }) {
-    if (!['A', 'B', 'C', 'D', 'G', 'H'].includes(type)) {
+    if (!ALLOWED_TYPES.includes(type)) {
         throw new Error(`Invalid playable type: ${type}`);
     }
     const file = path.join(projectRoot, 'src', 'data', 'configs.ts');
     const src = await fs.readFile(file, 'utf8');
-    const re = /playableType:\s*'[A-H]'\s+as\s+'A'\s*\|\s*'B'\s*\|\s*'C'\s*\|\s*'D'\s*\|\s*'E'\s*\|\s*'F'\s*\|\s*'G'\s*\|\s*'H'/;
+    // Match the playableType line, capturing the union (everything after `as`).
+    // Tolerates any letters / extra types in the union — only the active letter
+    // before `as` is rewritten. Avoids hard-coding the full union in this script.
+    const re = /playableType:\s*'[A-Z]'\s+as\s+('A'(?:\s*\|\s*'[A-Z]')*)/;
     if (!re.test(src)) {
         throw new Error(
-            `Could not find playableType line in configs.ts. Make sure the file still contains a line matching /playableType: 'X' as 'A' | 'B' | 'C' | 'D' | 'E' | 'F' | 'G' | 'H'/.`,
+            `Could not find playableType line in configs.ts. Expected a line matching: playableType: 'X' as 'A' | 'B' | ...`,
         );
     }
-    const replaced = src.replace(re, `playableType: '${type}' as 'A' | 'B' | 'C' | 'D' | 'E' | 'F' | 'G' | 'H'`);
+    const replaced = src.replace(re, `playableType: '${type}' as $1`);
     if (replaced !== src) {
         await fs.writeFile(file, replaced, 'utf8');
     }
