@@ -34,6 +34,9 @@ export function StoryView({
   }
 
   const type = typeOverride ?? CONFIGS.Layout.playableType;
+
+  console.log("Rendering StoryView with type:", type);
+
   if (type === "B") {
     return <LightView data={data} story={story} onBack={onBack} onCallToAction={onCallToAction} />;
   }

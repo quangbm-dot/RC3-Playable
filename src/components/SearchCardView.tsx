@@ -72,6 +72,9 @@ export function SearchCardView({
   story,
   onCallToAction,
 }: SearchCardViewProps) {
+
+  console.log("Rendering SearchCardView với story:", story);
+
   const codeToCopyRef = useRef<string>("");
   const chapterRefs = useRef<(HTMLElement | null)[]>([]);
 

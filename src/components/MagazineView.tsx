@@ -8,10 +8,11 @@ import {
 } from "framer-motion";
 import "../styles/animations.css";
 import { CONFIGS } from "../data/configs";
-import { useState, useMemo, useRef, useEffect } from "react";
+import { useState } from "react";
 import clsx from "clsx";
 import styles from "./DefaultView.module.scss";
 import { RichText } from "./RichText";
+import { useStoryTracker } from "./useStoryTracker"; // <-- IMPORT HOOK
 
 interface MagazineViewProps {
   data: AppData;
@@ -22,6 +23,7 @@ interface MagazineViewProps {
 
 const BG_COLOR = "#F2EADD";
 
+// Hàm xử lý header giữ nguyên
 function parseChapterHeader(raw: string, index: number): { number: string; subtitle: string } {
   const match = /Chapter\s+(\d+):\s*(.+)/i.exec(raw);
   if (match) {
@@ -43,28 +45,12 @@ export function MagazineView({
   onBack,
   onCallToAction,
 }: MagazineViewProps) {
+  // 1. GỌI HOOK Ở ĐÂY (Thay thế cho toàn bộ useState, useMemo, useEffect và IntersectionObserver cũ)
+  const { chapters, chapterRefs, handleCallToAction, handleUserInteraction, debug } = useStoryTracker(story, onCallToAction);
+
   const [headerImage, setHeaderImage] = useState(story.image);
   const [storyTitleImage, setStoryTitleImage] = useState<"visible" | "hidden">("visible");
   const { scrollY } = useScroll();
-
-  const codeToCopyRef = useRef<string>("");
-  const chapterRefs = useRef<(HTMLElement | null)[]>([]);
-
-  const [inputValue, setInputValue] = useState("");
-  const [confirmedCode, setConfirmedCode] = useState("");
-
-  const handleConfirmCode = () => {
-    if (inputValue.trim() !== "") {
-      codeToCopyRef.current = inputValue;
-      setConfirmedCode(inputValue);
-    }
-  };
-
-  const handleClearCode = () => {
-    setInputValue("");
-    setConfirmedCode("");
-    codeToCopyRef.current = "";
-  };
 
   const pagePaddingTop = CONFIGS.Layout.halfCoverBook.isUse ? "pt-[50vh]" : "pt-[30vh]";
 
@@ -98,115 +84,6 @@ export function MagazineView({
 
   CONFIGS.Layout.halfCoverBook.isUse = true;
 
-  const chapters = useMemo(() => {
-    if (story.chapterHeaders && story.contentEachChapter) {
-      return story.chapterHeaders.map((header, idx) => {
-        let chapterData = "";
-        if (story.storyDataInApp) {
-          chapterData = Array.isArray(story.storyDataInApp)
-            ? story.storyDataInApp[idx]
-            : (story.storyDataInApp as any)[`chapter${idx + 1}`];
-        }
-        return {
-          rawTitle: header,
-          body: story.contentEachChapter![idx] || "",
-          data: chapterData || "",
-        };
-      });
-    }
-
-    const entries = Object.entries(story)
-      .filter(([k, v]) => /^chapter\d+$/i.test(k) && typeof v === "string" && v.trim().length)
-      .sort((a, b) => {
-        const na = parseInt(a[0].match(/\d+/)![0], 10);
-        const nb = parseInt(b[0].match(/\d+/)![0], 10);
-        return na - nb;
-      });
-
-    return entries.map(([k, body], idx) => {
-      let chapterData = "";
-      if (story.storyDataInApp) {
-        chapterData = Array.isArray(story.storyDataInApp)
-          ? story.storyDataInApp[idx]
-          : (story.storyDataInApp as any)[k];
-      }
-      return {
-        rawTitle: `Chapter ${idx + 1}:`,
-        body: body as string,
-        data: chapterData || "",
-      };
-    });
-  }, [story]);
-
-  useEffect(() => {
-    if (chapters.length > 0 && !codeToCopyRef.current) {
-      codeToCopyRef.current = chapters[0].data;
-    }
-
-    const observer = new IntersectionObserver(
-      (entries) => {
-        entries.forEach((entry) => {
-          if (entry.isIntersecting) {
-            const chapterIndex = chapterRefs.current.findIndex(
-              (ref) => ref === entry.target
-            );
-
-            if (chapterIndex !== -1 && chapters[chapterIndex]?.data) {
-              codeToCopyRef.current = chapters[chapterIndex].data;
-              console.warn(`StoryDataInApp: `, codeToCopyRef.current);
-            }
-          }
-        });
-      },
-      {
-        root: null,
-        rootMargin: "-20% 0px -60% 0px",
-        threshold: 0,
-      }
-    );
-
-    const currentRefs = chapterRefs.current;
-    currentRefs.forEach((ref) => {
-      if (ref) observer.observe(ref);
-    });
-
-    return () => {
-      currentRefs.forEach((ref) => {
-        if (ref) observer.unobserve(ref);
-      });
-    };
-  }, [chapters]);
-
-  const handleCallToAction = async () => {
-    const textToCopy = codeToCopyRef.current;
-
-    if (!textToCopy) {
-      onCallToAction();
-      return;
-    }
-
-    try {
-      if (navigator.clipboard && window.isSecureContext) {
-        await navigator.clipboard.writeText(textToCopy);
-      } else {
-        const textArea = document.createElement("textarea");
-        textArea.value = textToCopy;
-        textArea.style.position = "absolute";
-        textArea.style.left = "-999999px";
-        textArea.style.top = "-999999px";
-        document.body.appendChild(textArea);
-        textArea.focus();
-        textArea.select();
-        document.execCommand("copy");
-        textArea.remove();
-      }
-    } catch (err) {
-      console.warn("Copy failed (non-fatal):", err);
-    } finally {
-      onCallToAction();
-    }
-  };
-
   return (
     <motion.div
       className={`min-h-screen w-screen ${pagePaddingTop}`}
@@ -216,7 +93,7 @@ export function MagazineView({
       exit={{ opacity: 0 }}
       transition={{ duration: 0.3, ease: "easeInOut" }}
     >
-
+      {/* ===== DEBUG TOOL (Sử dụng dữ liệu từ hook) ===== */}
       {CONFIGS.Dev.isDebug && (
         <div className="fixed top-20 right-4 z-[100] bg-black/80 p-4 rounded-lg border border-yellow-500 shadow-xl w-72">
           <p className="text-yellow-500 text-xs font-bold mb-3 uppercase flex justify-between items-center">
@@ -226,7 +103,7 @@ export function MagazineView({
             <div>
               <label className="text-white text-[10px] block mb-1">Mã SẴN SÀNG COPY:</label>
               <div className="text-green-400 text-xs bg-gray-900 p-2 rounded truncate font-mono border border-gray-700">
-                {confirmedCode || "--- Chờ scroll hoặc nhập ---"}
+                {debug.confirmedCode || debug.codeToCopyRef.current || "--- Chờ scroll hoặc nhập ---"}
               </div>
             </div>
             <div>
@@ -234,22 +111,22 @@ export function MagazineView({
               <div className="flex gap-2">
                 <input
                   type="text"
-                  value={inputValue}
-                  onChange={(e) => setInputValue(e.target.value)}
+                  value={debug.inputValue}
+                  onChange={(e) => debug.setInputValue(e.target.value)}
                   placeholder="Nhập mã..."
                   className="w-full bg-gray-800 text-white text-xs p-2 rounded border border-gray-600 focus:border-yellow-500 outline-none"
                 />
                 <button
-                  onClick={handleConfirmCode}
+                  onClick={debug.handleConfirmCode}
                   className="bg-yellow-500 hover:bg-yellow-600 text-black text-[10px] font-bold px-3 rounded"
                 >
                   XÁC NHẬN
                 </button>
               </div>
             </div>
-            {confirmedCode && (
+            {debug.confirmedCode && (
               <button
-                onClick={handleClearCode}
+                onClick={debug.handleClearCode}
                 className="w-full bg-red-500/20 hover:bg-red-500/40 text-red-400 text-[10px] py-1 rounded border border-red-500/50"
               >
                 Hủy ghi đè (Reset)
@@ -259,6 +136,7 @@ export function MagazineView({
         </div>
       )}
 
+      {/* ===== Header & Nav giữ nguyên ===== */}
       {CONFIGS.Layout.Options.isHasNav && (
         <motion.div
           className="sticky top-0 z-20 shadow-sm"
@@ -291,7 +169,6 @@ export function MagazineView({
         </motion.div>
       )}
 
-      {/* Bottom gradient fade to cream */}
       <div
         className="fixed h-[20vh] bottom-0 left-0 right-0 z-9 inset-x-0"
         style={{
@@ -342,6 +219,8 @@ export function MagazineView({
         initial={{ opacity: 0 }}
         animate={{ opacity: 1 }}
         transition={{ duration: 0.3, delay: 0.2 }}
+        // 2. THÊM SỰ KIỆN COPY VÀO THẺ NÀY
+        onTouchEnd={handleUserInteraction}
       >
         <div className="mb-10 text-lg sm:text-xl leading-normal text-[#3d1d0a] text-justify italic border-l-4 border-black/60 pl-4 space-y-4">
           {story.blurb.split("\n").map((paragraph, index) => (
@@ -357,8 +236,9 @@ export function MagazineView({
         </div>
 
         {chapters.map((ch, ci) => {
-          const hasHeader = ch.rawTitle.trim() !== "";
-          const { number, subtitle } = parseChapterHeader(ch.rawTitle, ci);
+          // Lưu ý: Đổi ch.rawTitle thành ch.title vì hook trả về property tên là title
+          const hasHeader = ch.title.trim() !== "";
+          const { number, subtitle } = parseChapterHeader(ch.title, ci);
           const bodyParagraphs = ch.body.split("\n");
 
           return (
@@ -459,7 +339,7 @@ export function MagazineView({
         }}
       >
         <motion.div
-          onClick={handleCallToAction}
+          onClick={handleCallToAction} // 3. GỌI HÀM CỦA HOOK
           className={clsx(
             styles.CTA_btns_inner,
             "px-8 sm:px-12 py-2 sm:py-4 text-xl sm:text-4xl font-semibold text-black rounded-xl mx-6 cursor-pointer"
