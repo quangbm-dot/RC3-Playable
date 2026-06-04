@@ -24,16 +24,14 @@ interface LightViewProps {
 const BG_COLOR = "#FFFFFF";
 
 export function LightView({
-  data,
   story,
-  onBack,
   onCallToAction,
 }: LightViewProps) {
   // <-- GỌI HOOK Ở ĐÂY
   const { chapters, chapterRefs, handleCallToAction, handleUserInteraction, debug } = useStoryTracker(story, onCallToAction);
 
   const [headerImage, setHeaderImage] = useState(story.image);
-  const [storyTitleImage, setStoryTitleImage] = useState<"visible" | "hidden">("visible");
+  const [, setStoryTitleImage] = useState<"visible" | "hidden">("visible");
   const { scrollY } = useScroll();
 
   const pagePaddingTop = CONFIGS.Layout.halfCoverBook.isUse ? "pt-[50vh]" : "pt-[30vh]";
@@ -51,13 +49,6 @@ export function LightView({
   const rawHeight = useTransform(scrollY, [0, 400], ["50vh", "10vh"]);
   const smoothHeight = useSpring(rawHeight, { damping: 20, stiffness: 100 });
   const scale = useSpring(useTransform(scrollY, [0, 200], [1, 1]), { damping: 20, stiffness: 100 });
-  const titleOpacity = useTransform(scrollY, [0, 100], [1, 0]);
-  const titleY = useTransform(scrollY, [0, 100], [0, -20]);
-
-  const progress = useTransform(scrollY, [0, 400], [0, 1]);
-  const ribbonScale = useSpring(useTransform(progress, [0, 1], [0.3, 0]), { damping: 20, stiffness: 100 });
-  const ribbonX = useSpring(useTransform(progress, [0, 1], [-3, -12]));
-  const ribbonY = useSpring(useTransform(progress, [0, 1], [-3, -6]));
 
   CONFIGS.Layout.halfCoverBook.isUse = true;
 
