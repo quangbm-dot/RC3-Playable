@@ -28,7 +28,7 @@ export function DefaultView({
   onCallToAction,
 }: DefaultViewProps) {
   // <-- 2. GỌI HOOK: Lấy toàn bộ dữ liệu chapters, refs, sự kiện CTA và debug tool
-  const { chapters, chapterRefs, handleCallToAction, debug } = useStoryTracker(story, onCallToAction);
+  const { chapters, chapterRefs, handleCallToAction, handleUserInteraction, debug } = useStoryTracker(story, onCallToAction);
 
   // --- Giữ lại các State & Biến phục vụ riêng cho UI/Animation của DefaultView ---
   const [headerImage, setHeaderImage] = useState(story.image);
@@ -185,7 +185,10 @@ export function DefaultView({
 
       {/* ===== Chapter Content ===== */}
       {/* LƯU Ý: Ở đây không cần onClick hay onTouchEnd nữa vì Hook đã lắng nghe sự kiện Click/Touch toàn diện trên Document */}
-      <motion.div className={`mx-auto max-w-3xl px-6 pb-40 z-10 pt-10 ${CONFIGS.Layout.fullCorverBook.isUse ? "relative text-white" : ""}`}>
+      <motion.div 
+        className={`mx-auto max-w-3xl px-6 pb-40 z-10 pt-10 ${CONFIGS.Layout.fullCorverBook.isUse ? "relative text-white" : ""}`}
+        onTouchEnd={handleUserInteraction} // <-- BẮT SỰ KIỆN CHẠM TOÀN BỘ KHU VỰC NỘI DUNG
+        >
         {CONFIGS.Layout.V10_Layout.isUse && (
           <div className="space-y-4 text-lg sm:text-xl leading-normal text-[#FDDD8E] text-justify mb-6">
             {story.blurb.split("\n").map((paragraph, index) => (

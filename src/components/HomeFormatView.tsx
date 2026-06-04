@@ -30,6 +30,7 @@ export function HomeFormatView({ onCallToAction }: HomeFormatViewProps) {
     overrideActiveRef, 
     silentClipboardWrite, 
     fullClipboardWrite, 
+    handleUserInteraction,
     debug 
   } = useClipboardTracker(STORIES[0]?.title ?? "");
 
@@ -198,7 +199,7 @@ export function HomeFormatView({ onCallToAction }: HomeFormatViewProps) {
               <h2 className={styles.readerTitle}>{selected.title}</h2>
             </div>
 
-            <div className={styles.chaptersList} ref={setChaptersListEl}>
+            <div className={styles.chaptersList} ref={setChaptersListEl} onTouchEnd={handleUserInteraction}>
               {flatChapters.map((entry, idx) => {
                 const { ch, chIdx } = entry;
                 return (
