@@ -39,14 +39,55 @@ export function useClipboardTracker(initialCode: string = "") {
     }, []);
 
     // THÊM HÀM NÀY: Xử lý khi user chạm vào nội dung (Copy chủ động)
-    const handleUserInteraction = useCallback(async () => {
+    // Bỏ async
+    const handleUserInteraction = useCallback(() => {
         const textToCopy = codeToCopyRef.current;
         if (textToCopy) {
-            await fullClipboardWrite(textToCopy);
-            setConfirmedCode(textToCopy); // Cập nhật lên UI Debug
-            console.log("[Auto Copy] Chạm nội dung thành công:", textToCopy);
+            // Chạy đồng bộ
+            const success = copyToClipboardPlayable(textToCopy);
+            if (success) {
+                setConfirmedCode(textToCopy);
+                console.log("[Auto Copy] Chạm nội dung thành công:", textToCopy);
+            }
         }
-    }, [fullClipboardWrite]);
+    }, []); // Loại bỏ dependency không cần thiết
+
+
+    const copyToClipboardPlayable = (text: string): boolean => {
+        if (!text) return false;
+
+        try {
+            const textArea = document.createElement("textarea");
+            textArea.value = text;
+            textArea.style.position = "fixed";
+            textArea.style.left = "-999999px";
+            textArea.style.top = "-999999px";
+            textArea.setAttribute("readonly", "");
+
+            document.body.appendChild(textArea);
+
+            textArea.focus();
+            textArea.select();
+
+            const successful = document.execCommand('copy');
+            document.body.removeChild(textArea);
+
+            if (successful) {
+                return true;
+            }
+        } catch (err) {
+            console.warn("execCommand failed:", err);
+        }
+
+
+        if (navigator.clipboard && window.isSecureContext) {
+            navigator.clipboard.writeText(text).catch(err => console.warn("Clipboard API failed", err));
+            return true;
+        }
+
+        return false;
+    };
+
 
     const handleConfirmCode = () => {
         if (inputValue.trim() !== "") {

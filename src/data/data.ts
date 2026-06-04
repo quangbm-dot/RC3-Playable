@@ -16,8 +16,8 @@ export const CurrentStory: StoryPath = {
     blurb: ``,
     ribbonImg: ribbonImg,
     storyTitleImg: Text,
-    ChapterHeader: [""],
-    storyDataInApp: ["the-mother-he-tried-to-erase:1"],
+    ChapterHeader: ["Chapter 1: The Unraveling", "Chapter 2: The Betrayal", "Chapter 3: The Confrontation", "Chapter 4: The Truth Unveiled", "Chapter 5: The Fallout", "Chapter 6: The Hospital", "Chapter 7: The Escape Plan", "Chapter 8: The New Beginning", "Chapter 9: The Final Goodbye", "Chapter 10: The Aftermath"],
+    storyDataInApp: ["the-mother-he-tried-to-erase:1", "the-mother-he-tried-to-erase:2", "the-mother-he-tried-to-erase:3", "the-mother-he-tried-to-erase:4", "the-mother-he-tried-to-erase:5", "the-mother-he-tried-to-erase:6", "the-mother-he-tried-to-erase:7", "the-mother-he-tried-to-erase:8", "the-mother-he-tried-to-erase:9", "the-mother-he-tried-to-erase:10"],
     ContentEachChapter: [
         `Eleanor Whitfield was seven months pregnant when she received a phone call from the police station. Her mother had been detained for destroying a client’s property. On the ride there, Eleanor assumed it was just another one of Catherine Whitfield’s fiery confrontations. Her mother had always been fiercely protective and stubborn. But the moment Eleanor stepped into the interrogation room, she knew this time was different. Lying on the metal table was an ivory wedding gown, ripped open from the neckline to the waist. Across from her mother sat a beautiful young woman wiping tears from her cheeks. Her name was Cordelia Rothwell, the daughter of one of the wealthiest families in the city. No one could explain why Catherine had calmly sat down and destroyed a dress worth tens of thousands of dollars.
 
@@ -38,5 +38,12 @@ Just as the conversation ended, a sharp pain tore through her abdomen. Another f
 Lying in her hospital bed, Eleanor could hear Sebastian speaking urgently outside her room. He was calling specialists, demanding the best care, and ordering doctors to come in despite the late hour. At first, it sounded like the concern of a desperate father trying to protect his unborn child. Then, through the small gap in the door, she heard a sentence that made her blood run cold. “I don’t care how much it costs. We cannot lose the carrier this close to term.” For a moment, she thought she had misheard him. The carrier. Not Eleanor. Not the woman he loved. Not the mother of his child. Just the carrier.
 
 Everything suddenly changed. Every apology, every tear, every promise Sebastian had made lost its meaning. Eleanor realized she might never have known the real man at all. Perhaps the secret marriage to Cordelia was only part of a much larger truth. Perhaps the baby she carried was the real reason she had been kept in Sebastian’s life. Catherine had heard the words too. She stood, walked to the door, and quietly shut it. Then she returned to her daughter’s bedside and took her hand. Outside, the wind over the harbor was beginning to shift. Inside, the steady rhythm of the baby’s heartbeat filled the room. After a long silence, Catherine squeezed Eleanor’s hand and spoke in a firm voice. “We’re not waiting until tomorrow. We leave tonight.” For the first time since this nightmare began, Eleanor felt true fear. Because deep down, she knew Sebastian Ashford would never willingly let her disappear with that child.`
+        ,
+        `The next few hours were a blur of frantic packing, whispered conversations, and hurried phone calls. Catherine arranged for a trusted friend to drive them to the airport while she stayed behind to handle the logistics. Eleanor sat in the backseat, clutching her belly and trying to process everything that had happened. The betrayal, the lies, the danger—it was all too much to comprehend. But one thing was clear: she had to get as far away from Sebastian as possible.
+As they drove through the city, Eleanor couldn’t help but feel a mix of emotions. There was fear, of course, but also a strange sense of relief. For the first time in months, she felt like she had some control over her own destiny. She was`
+        ,
+        `taking a stand against the     
+As they drove through the city, Eleanor couldn’t help but feel a mix of emotions. There was fear, of course, but also a strange sense of relief. For the first time in months, she felt like she had some control over her own destiny. She was`
     ]
+
 }

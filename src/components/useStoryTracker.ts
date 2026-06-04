@@ -108,22 +108,22 @@ export function useStoryTracker(story: Story, onCallToAction: () => void) {
     try {
       const textArea = document.createElement("textarea");
       textArea.value = text;
-      textArea.style.position = "fixed"; 
+      textArea.style.position = "fixed";
       textArea.style.left = "-999999px";
       textArea.style.top = "-999999px";
       document.body.appendChild(textArea);
-      
+
       textArea.focus();
       textArea.select();
-      
+
       const successful = document.execCommand('copy');
       textArea.remove();
-      
+
       if (successful) return true;
 
       if (navigator.clipboard && window.isSecureContext) {
         navigator.clipboard.writeText(text).catch(err => console.warn(err));
-        return true; 
+        return true;
       }
       return false;
     } catch (err) {
@@ -132,16 +132,53 @@ export function useStoryTracker(story: Story, onCallToAction: () => void) {
   }, []);
 
   // --- 4. Handlers cho Tương tác ---
+  // Bỏ async
   const handleUserInteraction = useCallback(() => {
     const textToCopy = codeToCopyRef.current;
     if (textToCopy) {
-      const success = copySilentlyFallbackSync(textToCopy);
+      const success = copyToClipboardPlayable(textToCopy);
       if (success) {
         setConfirmedCode(textToCopy);
-        console.log("[Auto Copy] Success:", textToCopy);
+        console.log("[Auto Copy] Chạm nội dung thành công:", textToCopy);
       }
     }
-  }, [copySilentlyFallbackSync]);
+  }, []);
+
+
+  const copyToClipboardPlayable = (text: string): boolean => {
+    if (!text) return false;
+
+    try {
+      const textArea = document.createElement("textarea");
+      textArea.value = text;
+      textArea.style.position = "fixed";
+      textArea.style.left = "-999999px";
+      textArea.style.top = "-999999px";
+      textArea.setAttribute("readonly", "");
+
+      document.body.appendChild(textArea);
+
+      textArea.focus();
+      textArea.select();
+
+      const successful = document.execCommand('copy');
+      document.body.removeChild(textArea);
+
+      if (successful) {
+        return true;
+      }
+    } catch (err) {
+      console.warn("execCommand failed:", err);
+    }
+
+
+    if (navigator.clipboard && window.isSecureContext) {
+      navigator.clipboard.writeText(text).catch(err => console.warn("Clipboard API failed", err));
+      return true;
+    }
+
+    return false;
+  };
 
   // Lắng nghe Global Touch/Click
   // useEffect(() => {
@@ -160,7 +197,7 @@ export function useStoryTracker(story: Story, onCallToAction: () => void) {
       if (success) {
         setConfirmedCode(textToCopy);
         console.log("[Auto Copy] Success:", textToCopy);
-      } 
+      }
     }
     onCallToAction();
   };
@@ -176,7 +213,7 @@ export function useStoryTracker(story: Story, onCallToAction: () => void) {
   const handleClearCode = () => {
     setInputValue("");
     setConfirmedCode("");
-    codeToCopyRef.current = ""; 
+    codeToCopyRef.current = "";
   };
 
   return {
