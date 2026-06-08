@@ -22,6 +22,8 @@ export type StoryPath = {
   customImg?: string,
   thumbImg?: string,
   title?: string,
+  /** Search code shown in Type K (and copied to clipboard) — sourced from the CSV `code` column. */
+  code?: string,
   titleImage: string,
   chapterText: string,
   ribbonImg: string,

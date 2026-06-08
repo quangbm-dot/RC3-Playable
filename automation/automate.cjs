@@ -2,6 +2,7 @@
 'use strict';
 
 const path = require('node:path');
+const fs = require('node:fs');
 const { readCsvRows } = require('./lib/read-csv.cjs');
 const { parseChapters } = require('./lib/helpers.cjs');
 const { generateDataTs } = require('./lib/generate-data-ts.cjs');
@@ -35,6 +36,11 @@ async function processRow({ row, onLog }) {
     await validateAssets({ projectRoot: PROJECT_ROOT, slug: row.slug, type: row.type });
     await setPlayableType({ projectRoot: PROJECT_ROOT, type: row.type });
     const hasCustomImage = await hasCustomAsset({ projectRoot: PROJECT_ROOT, slug: row.slug });
+    // Type I và K dùng ảnh standalone `<slug>.jpg` thay cho `<slug>-cover.png`
+    // (fallback về cover.png nếu chưa có file jpg). Các type khác giữ nguyên png.
+    const jpgPath = path.join(PROJECT_ROOT, 'src', 'assets', 'cover', `${row.slug}.jpg`);
+    const coverFile =
+        ['I', 'K'].includes(row.type) && fs.existsSync(jpgPath) ? `${row.slug}.jpg` : '';
     const content = generateDataTs({
         slug: row.slug,
         blurb: row.blurb || '',
@@ -42,6 +48,8 @@ async function processRow({ row, onLog }) {
         bodies,
         hasCustomImage,
         title: row.title || '',
+        code: row.code || '',
+        coverFile,
     });
     await writeDataTs({ projectRoot: PROJECT_ROOT, content });
     await runBuild({ projectRoot: PROJECT_ROOT, onLog });

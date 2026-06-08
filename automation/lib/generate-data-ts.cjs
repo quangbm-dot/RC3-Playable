@@ -7,7 +7,7 @@ const {
 
 const VARIABLE_NAME = 'CurrentStory';
 
-function generateDataTs({ slug, blurb, headers, bodies, hasCustomImage = false, title = '' }) {
+function generateDataTs({ slug, blurb, headers, bodies, hasCustomImage = false, title = '', code = '', coverFile = '' }) {
     if (headers.length !== bodies.length) {
         throw new Error(`Header/body count mismatch: ${headers.length} vs ${bodies.length}`);
     }
@@ -21,13 +21,16 @@ function generateDataTs({ slug, blurb, headers, bodies, hasCustomImage = false, 
         .join(',\n');
     const escapedBlurb = escapeTemplateLiteral(blurb || '');
     const escapedTitle = escapeTemplateLiteral(title || '');
+    const escapedCode = escapeTemplateLiteral((code || '').trim());
 
     const customImport = hasCustomImage
         ? `import Custom from "../assets/cover/${slug}-custom.png";\n`
         : '';
     const customField = hasCustomImage ? `    customImg: Custom,\n` : '';
 
-    return `import Cover from "../assets/cover/${slug}-cover.png";
+    const coverSource = coverFile || `${slug}-cover.png`;
+
+    return `import Cover from "../assets/cover/${coverSource}";
 import Banner from "../assets/cover/${slug}-baner.png";
 import Text from "../assets/cover/${slug}-text.png";
 ${customImport}
@@ -40,6 +43,7 @@ export const ${VARIABLE_NAME}: StoryPath = {
 ${customField}    titleImage: Banner,
     chapterText: \`\`,
     title: \`${escapedTitle}\`,
+    code: \`${escapedCode}\`,
     blurb: \`${escapedBlurb}\`,
     ribbonImg: ribbonImg,
     storyTitleImg: Text,

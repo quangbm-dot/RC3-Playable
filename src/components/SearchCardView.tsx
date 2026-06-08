@@ -53,6 +53,10 @@ export function SearchCardView({
 
   const fullTitle = useMemo(() => (story.title || story.name || "").trim(), [story.title, story.name]);
   const titlePrefix = useMemo(() => fullTitle.length <= 12 ? fullTitle : fullTitle.slice(0, 12), [fullTitle]);
+  // Mã search lấy từ cột `code` của CSV. Nếu có thì User sẽ search bằng mã này;
+  // nếu CSV không có cột `code` thì fallback về prefix của tiêu đề (hành vi cũ).
+  const code = useMemo(() => (story.code || "").trim(), [story.code]);
+  const searchTerm = code || `${titlePrefix}...`;
   const sceneSrc = story.thumbImage || story.image;
 
   return (
@@ -101,14 +105,21 @@ export function SearchCardView({
       )}
 
       <div className={styles.container}>
-        <motion.h1 className={styles.title} initial={{ opacity: 0, y: 8 }} animate={{ opacity: 1, y: 0 }} transition={{ duration: 0.35 }}>
+        {code && (
+          <motion.div className={styles.codeBadge} initial={{ opacity: 0, y: 8 }} animate={{ opacity: 1, y: 0 }} transition={{ duration: 0.35 }}>
+            <span className={styles.codeLabel}>Search code</span>
+            <span className={styles.codeValue}>{code}</span>
+          </motion.div>
+        )}
+
+        <motion.h1 className={styles.title} initial={{ opacity: 0, y: 8 }} animate={{ opacity: 1, y: 0 }} transition={{ duration: 0.35, delay: code ? 0.04 : 0 }}>
           {fullTitle}
         </motion.h1>
 
         <motion.div className={styles.searchCard} initial={{ opacity: 0, y: 10 }} animate={{ opacity: 1, y: 0 }} transition={{ duration: 0.35, delay: 0.06 }}>
           <SearchIcon className={styles.searchIcon} />
           <p className={styles.searchText}>
-            Download the app and search <span className={styles.searchPrefix}>'{titlePrefix}...'</span>, It will automatically jump to the book.
+            Download the app and search <span className={styles.searchPrefix}>'{searchTerm}'</span>, It will automatically jump to the book.
           </p>
         </motion.div>
 

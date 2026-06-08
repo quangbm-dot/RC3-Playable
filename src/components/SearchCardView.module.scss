@@ -29,6 +29,35 @@
   letter-spacing: -0.2px;
 }
 
+/* Search-code badge shown above the title (Type K, when CSV has a `code`) */
+.codeBadge {
+  align-self: flex-start;
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  background: #fce7f3;
+  border: 1px solid #f9a8d4;
+  border-radius: 999px;
+  padding: 6px 14px;
+  margin-bottom: -4px;
+}
+
+.codeLabel {
+  font-size: 11px;
+  font-weight: 700;
+  text-transform: uppercase;
+  letter-spacing: 0.4px;
+  color: #be185d;
+}
+
+.codeValue {
+  font-size: 18px;
+  font-weight: 800;
+  letter-spacing: 1px;
+  color: #db2777;
+  font-variant-numeric: tabular-nums;
+}
+
 .searchCard {
   background: #fce7f3;
   border: 1px solid #f9a8d4;
@@ -313,6 +342,9 @@
   }
   .title {
     font-size: 32px;
+  }
+  .codeValue {
+    font-size: 22px;
   }
   .searchCard {
     padding: 16px 20px;

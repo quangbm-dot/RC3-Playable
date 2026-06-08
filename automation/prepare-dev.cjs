@@ -89,7 +89,13 @@ async function main() {
         const textAlias = importAlias('text', idx);
         const customAlias = importAlias('custom', idx);
 
-        imports.push(`import ${coverAlias} from '../assets/cover/${row.slug}-cover.png';`);
+        // Type I và K dùng ảnh standalone `<slug>.jpg` thay cho `<slug>-cover.png`
+        // (fallback về cover.png nếu chưa có file jpg). Các type khác giữ nguyên png.
+        const useJpgCover =
+            ['I', 'K'].includes(row.type) &&
+            fs.existsSync(path.join(ASSET_DIR, `${row.slug}.jpg`));
+        const coverFile = useJpgCover ? `${row.slug}.jpg` : `${row.slug}-cover.png`;
+        imports.push(`import ${coverAlias} from '../assets/cover/${coverFile}';`);
         imports.push(`import ${bannerAlias} from '../assets/cover/${row.slug}-baner.png';`);
         imports.push(`import ${textAlias} from '../assets/cover/${row.slug}-text.png';`);
 
@@ -100,6 +106,7 @@ async function main() {
 
         const safeBlurb = escapeTemplateLiteral(row.blurb || '');
         const safeTitle = escapeTemplateLiteral(row.title || '');
+        const safeCode = escapeTemplateLiteral((row.code || '').trim());
         const chapterLiterals = bodies
             .map((b) => '            `' + escapeTemplateLiteral(b) + '`')
             .join(',\n');
@@ -118,6 +125,7 @@ async function main() {
         ribbon: ribbonImg,
         chapter1: '',
         title: \`${safeTitle}\`,
+        code: \`${safeCode}\`,
         blurb: \`${safeBlurb}\`,
         chapterHeaders: [${headerLiteral}],
         contentEachChapter: [

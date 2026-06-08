@@ -5,6 +5,8 @@ export interface Story {
   customImage?: string;
   thumbImage?: string;
   title?: string;
+  /** Search code shown in Type K (and copied to clipboard) — sourced from the CSV `code` column. */
+  code?: string;
   chapter1: string;
   titleImage: string;
   ribbon: string;

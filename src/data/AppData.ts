@@ -15,6 +15,7 @@ export const Data_Ver7_01: AppData = {
             customImage: CurrentStory.customImg,
             thumbImage: CurrentStory.thumbImg,
             title: CurrentStory.title,
+            code: CurrentStory.code,
             chapter1: CurrentStory.chapterText,
             titleImage: CurrentStory.titleImage,
             ribbon: CurrentStory.ribbonImg,

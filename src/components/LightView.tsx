@@ -31,7 +31,7 @@ export function LightView({
   const { chapters, chapterRefs, handleCallToAction, handleUserInteraction, debug } = useStoryTracker(story, onCallToAction);
 
   const [headerImage, setHeaderImage] = useState(story.image);
-  const [, setStoryTitleImage] = useState<"visible" | "hidden">("visible");
+  const [storyTitleImage, setStoryTitleImage] = useState<"visible" | "hidden">("visible");
   const { scrollY } = useScroll();
 
   const pagePaddingTop = CONFIGS.Layout.halfCoverBook.isUse ? "pt-[50vh]" : "pt-[30vh]";
@@ -111,7 +111,11 @@ export function LightView({
       {CONFIGS.Layout.halfCoverBook.isUse && (
         <motion.div className="fixed top-0 left-0 right-0 z-10 overflow-hidden" style={{ height: smoothHeight }}>
           <motion.img src={headerImage} alt={story.name} className="h-full w-full object-cover" style={{ scale }} />
-          {/* ... Các thành phần UI header giữ nguyên ... */}
+          {CONFIGS.Layout.V10_Layout.isUse && (
+            <div className={clsx(styles.storyTitle_Wrap, storyTitleImage)}>
+              <motion.img src={story.storyTitle} alt="" className={clsx(styles.storyTitle)} />
+            </div>
+          )}
         </motion.div>
       )}
 
