@@ -1,6 +1,7 @@
 export class CONFIGS {
     static Dev = {
-        isDebug: false,
+        isShowDevPanelDebug: false,
+        isShowDebugClipBoard: false,
     }
 
 
@@ -15,9 +16,18 @@ export class CONFIGS {
      */
     static Layout = {
         /**
-         * @param playableType 'A' = dark mode (DefaultView), 'B' = white mode (LightView), 'C' = editorial magazine cream #F2EADD (MagazineView), 'D' = reader app mock (ReaderAppView), 'E' = hot search rotating cover deck (HotSearchView), 'F' = hot home with 4-story grid + per-story reader (HomeFormatView), 'G' = dark + scroll hint + delayed CTA (DefaultGView), 'H' = white + scroll hint + delayed CTA (LightHView), 'I' = whisper card single-story w/ blurred cover bg (WhisperView), 'K' = static search-card landing (SearchCardView)
+         * @param playableType 'A' = dark mode (DefaultView), 
+         * 'B' = white mode (LightView), 
+         * 'C' = editorial magazine cream #F2EADD (MagazineView), 
+         * 'D' = reader app mock (ReaderAppView), 
+         * 'E' = hot search rotating cover deck (HotSearchView), 
+         * 'F' = hot home with 4-story grid + per-story reader (HomeFormatView), 
+         * 'G' = dark + scroll hint + delayed CTA (DefaultGView), 
+         * 'H' = white + scroll hint + delayed CTA (LightHView), 
+         * 'I' = whisper card single-story w/ blurred cover bg (WhisperView), 
+         * 'K' = static search-card landing (SearchCardView)
          */
-        playableType: 'K' as 'A' | 'B' | 'C' | 'D' | 'E' | 'F' | 'G' | 'H' | 'I' | 'K',
+        playableType: 'C' as 'A' | 'B' | 'C' | 'D' | 'E' | 'F' | 'G' | 'H' | 'I' | 'K',
 
         Font: {
             default: true,

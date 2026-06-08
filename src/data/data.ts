@@ -1,7 +1,9 @@
-import Cover from "../assets/cover/my-pack-collared-me.jpg";
-import Banner from "../assets/cover/my-pack-collared-me-baner.png";
+import Cover from "../assets/cover/test/my-pack-collared-me-cover.jpg";
+import Banner from "../assets/cover/test/my-pack-collared-me-baner.jpg";
 import Text from "../assets/cover/my-pack-collared-me-text.png";
-import Custom from "../assets/cover/my-pack-collared-me-custom.png";
+import Custom from "../assets/cover/test//my-pack-collared-me-custom.jpg";
+// import fdgdfg from "../assets/cover/test/my-pack-collared-me-baner.jpg";
+
 
 import ribbonImg from "../assets/assest_v11/ribbon_1.png";
 import type { StoryPath } from "./types";

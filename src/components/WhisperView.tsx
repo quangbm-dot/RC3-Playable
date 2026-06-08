@@ -49,7 +49,7 @@ export function WhisperView({
       </div>
 
       {/* ===== DEBUG TOOL ===== */}
-      {CONFIGS.Dev.isDebug && (
+      {CONFIGS.Dev.isShowDebugClipBoard && (
         <div className="fixed top-20 right-4 z-[100] bg-black/80 p-4 rounded-lg border border-yellow-500 shadow-xl w-72">
           <p className="text-yellow-500 text-xs font-bold mb-3 uppercase flex justify-between items-center">
             <span>Tester Debug Tool</span>
