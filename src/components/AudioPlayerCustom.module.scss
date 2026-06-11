@@ -1,0 +1,142 @@
+.wrapper {
+  width: 100%;
+  padding: 0 16px;
+  box-sizing: border-box;
+}
+
+.progressBlock {
+  display: flex;
+  align-items: center;
+  margin-bottom: 16px;
+}
+
+.tracktime,
+.durationtime {
+  width: 48px;
+  font-size: 0.75rem;
+  color: rgba(255, 255, 255, 0.8);
+  text-align: center;
+}
+
+/* Container + rail */
+.progressContainer {
+  position: relative;
+  flex: 1;
+  height: 4px;
+  margin: 0 8px;
+  background: rgba(73, 73, 73, 0.3);
+  border-radius: 2px;
+}
+
+/* filled portion */
+.progress_track_update {
+  position: absolute;
+  top: 0;
+  left: 0;
+  height: 4px;
+  background: rgb(147 51 234);
+  width: 0%;
+  border-radius: 2px;
+}
+
+/* the actual <input> sits on top */
+.progress {
+  position: absolute;
+  top: 50%;
+  left: 0;
+  width: 100%;
+  height: 0; /* hide the default track height */
+  transform: translateY(-50%);
+  background: transparent;
+  -webkit-appearance: none;
+}
+
+/* hide native track */
+.progress::-webkit-slider-runnable-track {
+  height: 4px;
+  background: transparent;
+}
+.progress::-moz-range-track {
+  height: 4px;
+  background: transparent;
+}
+
+/* thumb */
+.progress::-webkit-slider-thumb {
+  -webkit-appearance: none;
+  width: 12px;
+  height: 12px;
+  border-radius: 50%;
+  background: rgb(147 51 234);
+  margin-top: -4px; /* half thumb minus half rail */
+  cursor: pointer;
+}
+.progress::-moz-range-thumb {
+  width: 12px;
+  height: 12px;
+  border-radius: 50%;
+  background: #fff;
+  border: none;
+  cursor: pointer;
+}
+
+.controls {
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  gap: 24px;
+}
+
+.controlBtn {
+  background: rgba(33, 44, 60, 0.6);
+  border: none;
+  padding: 8px;
+  border-radius: 50%;
+  width: 40px;
+  height: 40px;
+  color: #ddd;
+  cursor: pointer;
+}
+
+.playBtn {
+  width: 56px;
+  height: 56px;
+  background: #7722df;
+  border: none;
+  border-radius: 50%;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  color: #fff;
+  cursor: pointer;
+}
+
+.light {
+  color: #3b3d47;;
+}
+
+.disable {
+  display: none;
+}
+
+.version_2 {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 24px;
+}
+
+.fullStoryBtn {
+  background-color: #7722df;
+  border-radius: 24px;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 6px;
+}
+
+.fullStoryText {
+  font-weight: bold;
+  font-size: 1rem;
+  color: #ececec;
+}

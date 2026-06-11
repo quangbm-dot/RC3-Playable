@@ -1,0 +1,4 @@
+slug,type,blurb,contenteachchapterx,contenteachchaptery,name
+foo-bar,A,"Short blurb.","Chapter 1: Hi",,FOO_OUT
+skip-me,B,,,,skipped_out
+empty-chapters,A,no content here,,,EMPTY_OUT
