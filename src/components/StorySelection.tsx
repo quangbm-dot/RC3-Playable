@@ -32,7 +32,7 @@ export function StorySelection({
     setSelectedStory(data.stories[selectedStoryIndex] ?? data.stories[0]);
   }, [selectedStoryIndex, data.stories]);
 
-  CONFIGS.Dev.isDebug && console.log(webResponsiveStyle);
+  CONFIGS.Dev.isShowDebugClipBoard && console.log(webResponsiveStyle);
 
   const handleStoryClick = (story: Story) => {
     setSelectedStory(story);

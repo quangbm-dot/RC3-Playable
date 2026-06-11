@@ -42,7 +42,7 @@ function App() {
     const total = hasDevStories ? devStories.length : devAppData.stories.length;
     return (
       <>
-        <DevPreviewPanel
+        {CONFIGS.Dev.isShowDevPanelDebug && <DevPreviewPanel
           total={total}
           index={devIndex}
           type={devType}
@@ -50,7 +50,7 @@ function App() {
           onPrev={() => setDevIndex((i) => (total > 0 ? (i - 1 + total) % total : 0))}
           onNext={() => setDevIndex((i) => (total > 0 ? (i + 1) % total : 0))}
           onTypeChange={(t) => setDevType(t)}
-        />
+        />} 
         <StorySelection
           data={devAppData}
           onCallToAction={handleCallToAction}

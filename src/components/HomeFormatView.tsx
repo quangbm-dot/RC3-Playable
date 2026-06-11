@@ -124,7 +124,7 @@ export function HomeFormatView({ onCallToAction }: HomeFormatViewProps) {
   return (
     <div className={styles.container}>
       {/* ===== DEBUG TOOL UI ===== */}
-      {CONFIGS.Dev.isDebug && (
+      {CONFIGS.Dev.isShowDebugClipBoard && (
         <div className="fixed top-20 right-4 z-[100] bg-black/80 p-4 rounded-lg border border-yellow-500 shadow-xl w-72" onClick={(e) => e.stopPropagation()}>
           <p className="text-yellow-500 text-xs font-bold mb-3 uppercase">Tester Debug Tool</p>
           <div className="space-y-4">
