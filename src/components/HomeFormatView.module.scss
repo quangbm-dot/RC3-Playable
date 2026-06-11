@@ -1,0 +1,442 @@
+$red: #E11D2A;
+$red-soft: #FFE6E9;
+$red-deep: #B5121E;
+$bg: #FFFFFF;
+$text: #1A1A1A;
+$text-soft: #6B6B6B;
+$border: #ECECEC;
+
+@keyframes ctaPulse {
+  0%, 100% { transform: scale(1); }
+  50%      { transform: scale(1.05); }
+}
+
+@keyframes searchShine {
+  0%   { background-position: -200% 0; }
+  100% { background-position: 200% 0; }
+}
+
+/* Subtle zoom-in/out idle animation for grid covers — replaces the previous
+   static red border + glow. Stays in place, just breathes. */
+@keyframes coverZoomPulse {
+  0%, 100% { transform: scale(1); }
+  50%      { transform: scale(1.04); }
+}
+
+/* Yellow blinking effect for the "New Updated" badge */
+@keyframes badgeBlink {
+  0%, 100% { box-shadow: 0 4px 12px rgba(255, 196, 0, 0.55); }
+  50%      { box-shadow: 0 4px 18px rgba(255, 196, 0, 1), 0 0 0 2px rgba(255, 196, 0, 0.45); }
+}
+
+.container {
+  position: relative;
+  min-height: 100vh;
+  width: 100%;
+  max-width: 820px;
+  margin: 0 auto;
+  background: linear-gradient(180deg, #FFFFFF 0%, #FFF5F6 60%, #FFE6E9 100%);
+  color: $text;
+  font-family: 'Inter', -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  padding: 18px 18px 32px;
+  user-select: none;
+  /* Allow the page to scroll vertically when 6 covers + reader chapters
+     overflow the viewport. */
+  overflow-y: auto;
+  -webkit-overflow-scrolling: touch;
+}
+
+/* Header — icon + Hot Search */
+.header {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 12px;
+  width: 100%;
+  margin-top: 4px;
+}
+.icon {
+  width: 48px;
+  height: 48px;
+  border-radius: 12px;
+  object-fit: cover;
+  box-shadow: 0 4px 12px rgba(225, 29, 42, 0.25);
+  flex-shrink: 0;
+}
+.title {
+  margin: 0;
+  font-size: 32px;
+  font-weight: 900;
+  letter-spacing: -0.01em;
+  color: $red;
+  text-shadow: 0 2px 0 rgba(225, 29, 42, 0.08);
+  display: flex;
+  align-items: center;
+  gap: 8px;
+
+  &::before { content: '🔥'; font-size: 0.9em; }
+  &::after  { content: '🔥'; font-size: 0.9em; }
+}
+
+/* Search bar — shows the current cycling story title (or selected story in
+   reader mode). Rendered as a <button>: tap copies the cycling slug and
+   opens the store. Reset native button defaults to keep the pill look. */
+.searchBar {
+  margin-top: 16px;
+  width: 100%;
+  max-width: 480px;
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  padding: 12px 18px;
+  background: #FFFFFF;
+  border: 2px solid $red;
+  border-radius: 999px;
+  box-shadow: 0 6px 18px rgba(225, 29, 42, 0.18);
+  position: relative;
+  overflow: hidden;
+  cursor: pointer;
+  font-family: inherit;
+  color: inherit;
+  text-align: left;
+  outline: none;
+  -webkit-tap-highlight-color: transparent;
+
+  &:focus,
+  &:focus-visible,
+  &:active { outline: none; }
+
+  &::after {
+    content: '';
+    position: absolute;
+    inset: 0;
+    background: linear-gradient(
+      90deg,
+      transparent 0%,
+      rgba(255, 230, 233, 0.6) 45%,
+      rgba(255, 230, 233, 0.9) 50%,
+      rgba(255, 230, 233, 0.6) 55%,
+      transparent 100%
+    );
+    background-size: 200% 100%;
+    pointer-events: none;
+    animation: searchShine 2.6s ease-in-out infinite;
+    mix-blend-mode: multiply;
+  }
+}
+.searchIcon { font-size: 16px; flex-shrink: 0; z-index: 1; }
+.searchTextWrap {
+  flex: 1;
+  position: relative;
+  height: 20px;
+  overflow: hidden;
+  z-index: 1;
+}
+.searchText {
+  position: absolute;
+  inset: 0;
+  font-size: 15px;
+  font-weight: 600;
+  color: $text;
+  white-space: nowrap;
+  overflow: hidden;
+  text-overflow: ellipsis;
+  display: flex;
+  align-items: center;
+}
+
+/* === Grid view === */
+.gridWrap {
+  width: 100%;
+  margin-top: 18px;
+  display: flex;
+  flex-direction: column;
+  gap: 12px;
+  /* No flex:1 / min-height — let the grid grow naturally so the container
+     can scroll if 6 covers (2 cols × 3 rows) exceed the viewport. */
+}
+.sectionLabel {
+  display: flex;
+  align-items: center;
+  gap: 6px;
+  font-size: 13px;
+  font-weight: 800;
+  letter-spacing: 0.06em;
+  text-transform: uppercase;
+  color: $red-deep;
+  padding: 0 4px;
+}
+
+/* "Read All!" CTA — pinned to the viewport near the bottom (~4× button
+   height up from the edge), always reachable as the page scrolls. */
+.gridCtaWrap {
+  position: fixed;
+  left: 0;
+  right: 0;
+  bottom: 80px;
+  display: flex;
+  justify-content: center;
+  width: 100%;
+  z-index: 50;
+  pointer-events: none; // let scroll/clicks pass through the empty wrapper
+}
+.gridCtaWrap > * { pointer-events: auto; } // re-enable on the actual button
+.grid {
+  display: grid;
+  grid-template-columns: repeat(2, 1fr);
+  gap: 14px;
+}
+.gridCard {
+  position: relative;
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+  padding: 0;
+  border: none;
+  background: transparent;
+  cursor: pointer;
+  text-align: left;
+  transition: transform 0.25s ease;
+  outline: none;
+  -webkit-tap-highlight-color: transparent;
+
+  &:focus,
+  &:focus-visible,
+  &:active {
+    outline: none;
+    box-shadow: none;
+  }
+}
+.gridCoverWrap {
+  position: relative;
+  width: 100%;
+  aspect-ratio: 3 / 4;
+  border-radius: 14px;
+  overflow: hidden;
+  background: #000;
+  box-shadow: 0 10px 22px rgba(0, 0, 0, 0.16);
+  transform-origin: center center;
+  animation: coverZoomPulse 2.4s ease-in-out infinite;
+}
+
+/* Stagger the breathing so all 6 covers don't pulse in sync. */
+.gridCard:nth-child(2) .gridCoverWrap { animation-delay: 0.4s; }
+.gridCard:nth-child(3) .gridCoverWrap { animation-delay: 0.8s; }
+.gridCard:nth-child(4) .gridCoverWrap { animation-delay: 1.2s; }
+.gridCard:nth-child(5) .gridCoverWrap { animation-delay: 1.6s; }
+.gridCard:nth-child(6) .gridCoverWrap { animation-delay: 2.0s; }
+
+.gridCover {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  display: block;
+}
+.gridCoverGradient {
+  position: absolute;
+  inset: 0;
+  background: linear-gradient(to bottom, transparent 60%, rgba(0,0,0,0.55) 100%);
+  pointer-events: none;
+}
+
+/* Yellow "New Updated" badge — top-right corner, blinking */
+.newBadge {
+  position: absolute;
+  top: 8px;
+  right: 8px;
+  padding: 4px 10px;
+  background: linear-gradient(180deg, #FFD93D 0%, #FFB800 100%);
+  color: #1A1A1A;
+  font-size: 10px;
+  font-weight: 800;
+  letter-spacing: 0.06em;
+  text-transform: uppercase;
+  border-radius: 999px;
+  z-index: 2;
+  animation: badgeBlink 1.6s ease-in-out infinite;
+  text-shadow: 0 1px 0 rgba(255, 255, 255, 0.4);
+}
+.gridTitle {
+  font-size: 14px;
+  font-weight: 700;
+  line-height: 1.25;
+  color: $text;
+  text-align: center;
+  padding: 0 4px;
+  display: -webkit-box;
+  -webkit-line-clamp: 2;
+  -webkit-box-orient: vertical;
+  overflow: hidden;
+}
+
+/* === Reader sub-view === */
+.reader {
+  width: 100%;
+  margin-top: 14px;
+  display: flex;
+  flex-direction: column;
+  gap: 12px;
+}
+.readerHero {
+  position: relative;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 10px;
+  padding: 12px 0;
+}
+.backBtn {
+  position: absolute;
+  top: 0;
+  left: 0;
+  background: rgba(225, 29, 42, 0.1);
+  color: $red-deep;
+  border: 1px solid rgba(225, 29, 42, 0.4);
+  padding: 6px 12px;
+  border-radius: 999px;
+  font-size: 12px;
+  font-weight: 700;
+  cursor: pointer;
+  z-index: 5;
+
+  &:hover { background: rgba(225, 29, 42, 0.18); }
+}
+.readerCover {
+  width: 130px;
+  height: 175px;
+  object-fit: cover;
+  border-radius: 12px;
+  border: 3px solid $red;
+  box-shadow: 0 10px 24px rgba(0, 0, 0, 0.25);
+}
+.readerTitle {
+  margin: 0;
+  font-size: 22px;
+  font-weight: 900;
+  text-align: center;
+  letter-spacing: -0.01em;
+  color: $text;
+  max-width: 90%;
+}
+
+.chaptersList {
+  display: flex;
+  flex-direction: column;
+  gap: 14px;
+  max-height: 50vh;
+  overflow-y: auto;
+  padding: 4px 4px 80px;
+  -webkit-overflow-scrolling: touch;
+
+  &::-webkit-scrollbar { width: 4px; }
+  &::-webkit-scrollbar-thumb { background: rgba(225, 29, 42, 0.3); border-radius: 4px; }
+}
+.chapterCard {
+  background: #FFFFFF;
+  border-radius: 12px;
+  border: 1px solid $border;
+  padding: 14px 14px;
+  box-shadow: 0 2px 8px rgba(0, 0, 0, 0.05);
+}
+.chapterHeader {
+  margin-bottom: 8px;
+  border-bottom: 1px solid $border;
+  padding-bottom: 8px;
+}
+.chapterNum {
+  display: inline-block;
+  font-size: 10px;
+  font-weight: 700;
+  letter-spacing: 0.1em;
+  color: $red;
+  text-transform: uppercase;
+}
+.chapterTitle {
+  margin: 4px 0 0;
+  font-size: 16px;
+  font-weight: 700;
+  line-height: 1.3;
+  color: $text;
+}
+.chapterBody {
+  font-size: 13.5px;
+  line-height: 1.6;
+  color: $text;
+
+  p {
+    margin: 0 0 10px;
+    white-space: pre-line;
+  }
+  p:last-child { margin: 0; }
+}
+
+/* "Read Now!" CTA — matches the Read All offset so both feel consistent. */
+.readerCtaWrap {
+  position: fixed;
+  left: 0;
+  right: 0;
+  bottom: 80px;
+  padding: 12px 0;
+  display: flex;
+  justify-content: center;
+  z-index: 50;
+  pointer-events: none;
+}
+.readerCtaWrap > * { pointer-events: auto; }
+
+/* CTA — Read Now! (shared with reader bottom) */
+.cta {
+  padding: 14px 40px;
+  background: linear-gradient(180deg, $red 0%, $red-deep 100%);
+  color: #FFFFFF;
+  border: none;
+  border-radius: 999px;
+  font-size: 20px;
+  font-weight: 900;
+  letter-spacing: 0.02em;
+  cursor: pointer;
+  box-shadow:
+    0 12px 30px rgba(225, 29, 42, 0.5),
+    0 2px 0 rgba(0, 0, 0, 0.08) inset;
+  animation: ctaPulse 1.6s ease-in-out infinite;
+
+  &:active { box-shadow: 0 4px 12px rgba(225, 29, 42, 0.45); }
+}
+
+/* Tablet / PC */
+@media (min-width: 740px) {
+  .icon { width: 64px; height: 64px; border-radius: 16px; }
+  .title { font-size: 44px; }
+  .searchBar { padding: 14px 22px; max-width: 560px; }
+  .searchText { font-size: 17px; }
+  /* Desktop: 2 columns × 3 rows for 6 covers — page scrolls vertically. */
+  .grid {
+    grid-template-columns: repeat(2, 1fr);
+    gap: 18px;
+    max-width: 460px;
+    margin: 0 auto;
+    width: 100%;
+  }
+  .gridTitle { font-size: 15px; }
+  .gridCtaWrap, .readerCtaWrap { bottom: 100px; }
+  .readerCover { width: 160px; height: 215px; }
+  .readerTitle { font-size: 28px; }
+  .chapterTitle { font-size: 18px; }
+  .chapterBody { font-size: 15px; }
+  .cta { font-size: 24px; padding: 16px 56px; }
+}
+
+/* Phone short heights */
+@media (max-height: 700px) {
+  .title { font-size: 26px; }
+  .icon { width: 38px; height: 38px; }
+  .grid { gap: 10px; }
+  .gridTitle { font-size: 12px; }
+  .readerCover { width: 110px; height: 145px; }
+  .readerTitle { font-size: 18px; }
+  .chaptersList { max-height: 42vh; }
+  .cta { font-size: 17px; padding: 12px 32px; }
+}

@@ -1,0 +1,782 @@
+[
+  {
+    "word": "The",
+    "start": 0.0,
+    "end": 0.42
+  },
+  {
+    "word": "first",
+    "start": 0.42,
+    "end": 0.84
+  },
+  {
+    "word": "rays",
+    "start": 0.84,
+    "end": 1.26
+  },
+  {
+    "word": "of",
+    "start": 1.26,
+    "end": 1.68
+  },
+  {
+    "word": "sunlight",
+    "start": 1.68,
+    "end": 2.1
+  },
+  {
+    "word": "pierced",
+    "start": 2.1,
+    "end": 2.52
+  },
+  {
+    "word": "through",
+    "start": 2.52,
+    "end": 2.94
+  },
+  {
+    "word": "the",
+    "start": 2.94,
+    "end": 3.36
+  },
+  {
+    "word": "thin",
+    "start": 3.36,
+    "end": 3.78
+  },
+  {
+    "word": "curtain,",
+    "start": 3.78,
+    "end": 4.2
+  },
+  {
+    "word": "casting",
+    "start": 4.2,
+    "end": 4.62
+  },
+  {
+    "word": "gold",
+    "start": 4.62,
+    "end": 5.04
+  },
+  {
+    "word": "lines",
+    "start": 5.04,
+    "end": 5.46
+  },
+  {
+    "word": "over",
+    "start": 5.46,
+    "end": 5.88
+  },
+  {
+    "word": "unfamiliar",
+    "start": 5.88,
+    "end": 6.3
+  },
+  {
+    "word": "furniture.",
+    "start": 6.3,
+    "end": 6.72
+  },
+  {
+    "word": "Clarice",
+    "start": 6.72,
+    "end": 7.135
+  },
+  {
+    "word": "eyelids",
+    "start": 7.135,
+    "end": 7.549
+  },
+  {
+    "word": "fluttered",
+    "start": 7.549,
+    "end": 7.964
+  },
+  {
+    "word": "open",
+    "start": 7.964,
+    "end": 8.378
+  },
+  {
+    "word": "to",
+    "start": 8.378,
+    "end": 8.793
+  },
+  {
+    "word": "a",
+    "start": 8.793,
+    "end": 9.207
+  },
+  {
+    "word": "throbbing",
+    "start": 9.207,
+    "end": 9.622
+  },
+  {
+    "word": "pressure",
+    "start": 9.622,
+    "end": 10.036
+  },
+  {
+    "word": "behind",
+    "start": 10.036,
+    "end": 10.451
+  },
+  {
+    "word": "her",
+    "start": 10.451,
+    "end": 10.865
+  },
+  {
+    "word": "temples.",
+    "start": 10.865,
+    "end": 11.28
+  },
+  {
+    "word": "She",
+    "start": 11.28,
+    "end": 11.635
+  },
+  {
+    "word": "set",
+    "start": 11.635,
+    "end": 11.991
+  },
+  {
+    "word": "up",
+    "start": 11.991,
+    "end": 12.346
+  },
+  {
+    "word": "slowly,",
+    "start": 12.346,
+    "end": 12.701
+  },
+  {
+    "word": "only",
+    "start": 12.701,
+    "end": 13.056
+  },
+  {
+    "word": "to",
+    "start": 13.056,
+    "end": 13.412
+  },
+  {
+    "word": "freeze",
+    "start": 13.412,
+    "end": 13.767
+  },
+  {
+    "word": "as",
+    "start": 13.767,
+    "end": 14.122
+  },
+  {
+    "word": "her",
+    "start": 14.122,
+    "end": 14.478
+  },
+  {
+    "word": "surroundings",
+    "start": 14.478,
+    "end": 14.833
+  },
+  {
+    "word": "came",
+    "start": 14.833,
+    "end": 15.188
+  },
+  {
+    "word": "into",
+    "start": 15.188,
+    "end": 15.544
+  },
+  {
+    "word": "focus.",
+    "start": 15.544,
+    "end": 15.899
+  },
+  {
+    "word": "This",
+    "start": 15.899,
+    "end": 16.254
+  },
+  {
+    "word": "wasn't",
+    "start": 16.254,
+    "end": 16.609
+  },
+  {
+    "word": "her",
+    "start": 16.609,
+    "end": 16.965
+  },
+  {
+    "word": "room.",
+    "start": 16.965,
+    "end": 17.32
+  },
+  {
+    "word": "Her",
+    "start": 17.32,
+    "end": 17.695
+  },
+  {
+    "word": "gaze",
+    "start": 17.695,
+    "end": 18.07
+  },
+  {
+    "word": "drifted",
+    "start": 18.07,
+    "end": 18.445
+  },
+  {
+    "word": "to",
+    "start": 18.445,
+    "end": 18.82
+  },
+  {
+    "word": "the",
+    "start": 18.82,
+    "end": 19.195
+  },
+  {
+    "word": "disheveled",
+    "start": 19.195,
+    "end": 19.57
+  },
+  {
+    "word": "bed",
+    "start": 19.57,
+    "end": 19.945
+  },
+  {
+    "word": "beside",
+    "start": 19.945,
+    "end": 20.32
+  },
+  {
+    "word": "her.",
+    "start": 20.32,
+    "end": 20.695
+  },
+  {
+    "word": "There",
+    "start": 20.695,
+    "end": 21.07
+  },
+  {
+    "word": "he",
+    "start": 21.07,
+    "end": 21.445
+  },
+  {
+    "word": "was,",
+    "start": 21.445,
+    "end": 21.82
+  },
+  {
+    "word": "sprawled",
+    "start": 21.82,
+    "end": 22.195
+  },
+  {
+    "word": "across",
+    "start": 22.195,
+    "end": 22.57
+  },
+  {
+    "word": "the",
+    "start": 22.57,
+    "end": 22.945
+  },
+  {
+    "word": "sheets",
+    "start": 22.945,
+    "end": 23.32
+  },
+  {
+    "word": "like",
+    "start": 23.32,
+    "end": 23.695
+  },
+  {
+    "word": "a",
+    "start": 23.695,
+    "end": 24.07
+  },
+  {
+    "word": "sculpture",
+    "start": 24.07,
+    "end": 24.445
+  },
+  {
+    "word": "in",
+    "start": 24.445,
+    "end": 24.82
+  },
+  {
+    "word": "disarray,",
+    "start": 24.82,
+    "end": 25.195
+  },
+  {
+    "word": "a",
+    "start": 25.195,
+    "end": 25.57
+  },
+  {
+    "word": "liest",
+    "start": 25.57,
+    "end": 25.945
+  },
+  {
+    "word": "thorn.",
+    "start": 25.945,
+    "end": 26.32
+  },
+  {
+    "word": "Impeccable,",
+    "start": 26.32,
+    "end": 26.872
+  },
+  {
+    "word": "even",
+    "start": 26.872,
+    "end": 27.424
+  },
+  {
+    "word": "in",
+    "start": 27.424,
+    "end": 27.976
+  },
+  {
+    "word": "unconsciousness,",
+    "start": 27.976,
+    "end": 28.528
+  },
+  {
+    "word": "panic",
+    "start": 28.528,
+    "end": 29.08
+  },
+  {
+    "word": "surged",
+    "start": 29.08,
+    "end": 29.632
+  },
+  {
+    "word": "like",
+    "start": 29.632,
+    "end": 30.184
+  },
+  {
+    "word": "a",
+    "start": 30.184,
+    "end": 30.736
+  },
+  {
+    "word": "lightning",
+    "start": 30.736,
+    "end": 31.288
+  },
+  {
+    "word": "strike.",
+    "start": 31.288,
+    "end": 31.84
+  },
+  {
+    "word": "She",
+    "start": 31.84,
+    "end": 32.269
+  },
+  {
+    "word": "moved",
+    "start": 32.269,
+    "end": 32.697
+  },
+  {
+    "word": "quickly,",
+    "start": 32.697,
+    "end": 33.126
+  },
+  {
+    "word": "dressing",
+    "start": 33.126,
+    "end": 33.554
+  },
+  {
+    "word": "in",
+    "start": 33.554,
+    "end": 33.983
+  },
+  {
+    "word": "silence,",
+    "start": 33.983,
+    "end": 34.411
+  },
+  {
+    "word": "each",
+    "start": 34.411,
+    "end": 34.84
+  },
+  {
+    "word": "heartbeat",
+    "start": 34.84,
+    "end": 35.269
+  },
+  {
+    "word": "louder",
+    "start": 35.269,
+    "end": 35.697
+  },
+  {
+    "word": "than",
+    "start": 35.697,
+    "end": 36.126
+  },
+  {
+    "word": "the",
+    "start": 36.126,
+    "end": 36.554
+  },
+  {
+    "word": "rustle",
+    "start": 36.554,
+    "end": 36.983
+  },
+  {
+    "word": "of",
+    "start": 36.983,
+    "end": 37.411
+  },
+  {
+    "word": "fabric.",
+    "start": 37.411,
+    "end": 37.84
+  },
+  {
+    "word": "The",
+    "start": 37.84,
+    "end": 38.191
+  },
+  {
+    "word": "moment",
+    "start": 38.191,
+    "end": 38.542
+  },
+  {
+    "word": "the",
+    "start": 38.542,
+    "end": 38.893
+  },
+  {
+    "word": "door",
+    "start": 38.893,
+    "end": 39.244
+  },
+  {
+    "word": "clicked",
+    "start": 39.244,
+    "end": 39.596
+  },
+  {
+    "word": "shut",
+    "start": 39.596,
+    "end": 39.947
+  },
+  {
+    "word": "behind",
+    "start": 39.947,
+    "end": 40.298
+  },
+  {
+    "word": "her,",
+    "start": 40.298,
+    "end": 40.649
+  },
+  {
+    "word": "she",
+    "start": 40.649,
+    "end": 41.0
+  },
+  {
+    "word": "sagged",
+    "start": 41.0,
+    "end": 41.351
+  },
+  {
+    "word": "against",
+    "start": 41.351,
+    "end": 41.702
+  },
+  {
+    "word": "it,",
+    "start": 41.702,
+    "end": 42.053
+  },
+  {
+    "word": "the",
+    "start": 42.053,
+    "end": 42.404
+  },
+  {
+    "word": "hallways",
+    "start": 42.404,
+    "end": 42.756
+  },
+  {
+    "word": "cool",
+    "start": 42.756,
+    "end": 43.107
+  },
+  {
+    "word": "air",
+    "start": 43.107,
+    "end": 43.458
+  },
+  {
+    "word": "grounding",
+    "start": 43.458,
+    "end": 43.809
+  },
+  {
+    "word": "her.",
+    "start": 43.809,
+    "end": 44.16
+  },
+  {
+    "word": "Safe,",
+    "start": 44.16,
+    "end": 44.612
+  },
+  {
+    "word": "alone,",
+    "start": 44.612,
+    "end": 45.065
+  },
+  {
+    "word": "almost.",
+    "start": 45.065,
+    "end": 45.517
+  },
+  {
+    "word": "Inside",
+    "start": 45.517,
+    "end": 45.969
+  },
+  {
+    "word": "her",
+    "start": 45.969,
+    "end": 46.422
+  },
+  {
+    "word": "room,",
+    "start": 46.422,
+    "end": 46.874
+  },
+  {
+    "word": "she",
+    "start": 46.874,
+    "end": 47.326
+  },
+  {
+    "word": "scanned",
+    "start": 47.326,
+    "end": 47.778
+  },
+  {
+    "word": "yesterday's",
+    "start": 47.778,
+    "end": 48.231
+  },
+  {
+    "word": "itinerary.",
+    "start": 48.231,
+    "end": 48.683
+  },
+  {
+    "word": "Nothing,",
+    "start": 48.683,
+    "end": 49.135
+  },
+  {
+    "word": "no",
+    "start": 49.135,
+    "end": 49.588
+  },
+  {
+    "word": "memory",
+    "start": 49.588,
+    "end": 50.04
+  },
+  {
+    "word": "of",
+    "start": 50.04,
+    "end": 50.492
+  },
+  {
+    "word": "the",
+    "start": 50.492,
+    "end": 50.945
+  },
+  {
+    "word": "hours",
+    "start": 50.945,
+    "end": 51.397
+  },
+  {
+    "word": "after",
+    "start": 51.397,
+    "end": 51.849
+  },
+  {
+    "word": "she'd",
+    "start": 51.849,
+    "end": 52.302
+  },
+  {
+    "word": "waited",
+    "start": 52.302,
+    "end": 52.754
+  },
+  {
+    "word": "at",
+    "start": 52.754,
+    "end": 53.206
+  },
+  {
+    "word": "the",
+    "start": 53.206,
+    "end": 53.658
+  },
+  {
+    "word": "bar",
+    "start": 53.658,
+    "end": 54.111
+  },
+  {
+    "word": "with",
+    "start": 54.111,
+    "end": 54.563
+  },
+  {
+    "word": "a",
+    "start": 54.563,
+    "end": 55.015
+  },
+  {
+    "word": "surely",
+    "start": 55.015,
+    "end": 55.468
+  },
+  {
+    "word": "temple.",
+    "start": 55.468,
+    "end": 55.92
+  },
+  {
+    "word": "Just",
+    "start": 55.92,
+    "end": 56.291
+  },
+  {
+    "word": "a",
+    "start": 56.291,
+    "end": 56.661
+  },
+  {
+    "word": "liest",
+    "start": 56.661,
+    "end": 57.032
+  },
+  {
+    "word": "stumbling",
+    "start": 57.032,
+    "end": 57.402
+  },
+  {
+    "word": "toward",
+    "start": 57.402,
+    "end": 57.773
+  },
+  {
+    "word": "her",
+    "start": 57.773,
+    "end": 58.143
+  },
+  {
+    "word": "and",
+    "start": 58.143,
+    "end": 58.514
+  },
+  {
+    "word": "then",
+    "start": 58.514,
+    "end": 58.884
+  },
+  {
+    "word": "blankness.",
+    "start": 58.884,
+    "end": 59.255
+  },
+  {
+    "word": "Her",
+    "start": 59.255,
+    "end": 59.625
+  },
+  {
+    "word": "alarm",
+    "start": 59.625,
+    "end": 59.996
+  },
+  {
+    "word": "rang",
+    "start": 59.996,
+    "end": 60.366
+  },
+  {
+    "word": "again,",
+    "start": 60.366,
+    "end": 60.737
+  },
+  {
+    "word": "tugging",
+    "start": 60.737,
+    "end": 61.107
+  },
+  {
+    "word": "her",
+    "start": 61.107,
+    "end": 61.478
+  },
+  {
+    "word": "back",
+    "start": 61.478,
+    "end": 61.848
+  },
+  {
+    "word": "into",
+    "start": 61.848,
+    "end": 62.219
+  },
+  {
+    "word": "the",
+    "start": 62.219,
+    "end": 62.589
+  },
+  {
+    "word": "present.",
+    "start": 62.589,
+    "end": 62.96
+  },
+  {
+    "word": "Fluttered",
+    "start": 62.96,
+    "end": 63.76
+  }
+]
