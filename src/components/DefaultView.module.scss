@@ -89,6 +89,20 @@
   left: 0;
   right: 0;
   transform: scale(0.8);
+  transition: opacity 0.25s ease;
+}
+
+// Toggled via clsx(styles.storyTitle_Wrap, styles[storyTitleImage]) in
+// LightView/DefaultViewe/MagazineView — hides the text.png title overlay
+// once the header image switches to the banner (which already has the
+// title baked in), so the two don't render on top of each other.
+.storyTitle_Wrap.visible {
+  opacity: 1;
+}
+
+.storyTitle_Wrap.hidden {
+  opacity: 0;
+  pointer-events: none;
 }
 
 .storyTitle_Wrap img {

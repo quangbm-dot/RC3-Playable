@@ -189,7 +189,7 @@ export function MagazineView({
             style={{ scale }}
           />
 
-          <div className={clsx(styles.storyTitle_Wrap, storyTitleImage)}>
+          <div className={clsx(styles.storyTitle_Wrap, styles[storyTitleImage])}>
             <motion.img src={story.storyTitle} alt="" className={clsx(styles.storyTitle)} />
           </div>
 

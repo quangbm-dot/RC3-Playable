@@ -194,7 +194,87 @@ function bumpCssImportant(css) {
 }
 
 function injectCustomScript() {
-  setTimeout(window.boot, 1);
+  installMraidViewableGate();
+
+  // Unity/AppLovin (and any MRAID 3.0 host) require a playable to gate its
+  // start behind mraid.getState()/'ready' and to implement a 'viewableChange'
+  // listener that pauses/resumes playback. Without this, a standalone upload
+  // still "works" (the container happens to be viewable at load), but a
+  // Playable + Video mix-set creative loads the playable hidden behind the
+  // video first — since window.boot() used to fire unconditionally on a
+  // bare 1ms timeout, audio/animation started while off-screen and the host
+  // flags an "MRAID viewable state" violation. See:
+  // https://docs.unity.com/en-us/grow/acquire/creatives/end-cards/end-cards#Playable_end_card_specifications
+  function installMraidViewableGate() {
+    var booted = false;
+    function startBoot() {
+      if (booted) return;
+      booted = true;
+      window.boot && window.boot();
+    }
+    function pauseMedia() {
+      var els = document.querySelectorAll("audio, video");
+      for (var i = 0; i < els.length; i++) {
+        try {
+          if (!els[i].paused) {
+            els[i].setAttribute("data-mraid-was-playing", "1");
+            els[i].pause();
+          }
+        } catch (e) {}
+      }
+    }
+    function resumeMedia() {
+      var els = document.querySelectorAll("audio, video");
+      for (var i = 0; i < els.length; i++) {
+        try {
+          if (els[i].getAttribute("data-mraid-was-playing") === "1") {
+            els[i].removeAttribute("data-mraid-was-playing");
+            var p = els[i].play();
+            p && p.catch && p.catch(function () {});
+          }
+        } catch (e) {}
+      }
+    }
+    function onViewableChange(viewable) {
+      if (viewable) {
+        startBoot();
+        resumeMedia();
+      } else {
+        pauseMedia();
+      }
+    }
+    function onMraidReady() {
+      var mraid = window.mraid;
+      try {
+        if (mraid.isViewable && mraid.isViewable()) startBoot();
+      } catch (e) {
+        startBoot();
+      }
+      try {
+        mraid.addEventListener &&
+          mraid.addEventListener("viewableChange", onViewableChange);
+      } catch (e) {}
+    }
+
+    if (window.mraid) {
+      var mraid = window.mraid;
+      try {
+        if (mraid.getState && mraid.getState() === "loading") {
+          mraid.addEventListener("ready", onMraidReady);
+        } else {
+          onMraidReady();
+        }
+      } catch (e) {
+        setTimeout(startBoot, 1);
+      }
+      // Safety net: some hosts' MRAID shims never fire 'ready'/'viewableChange'
+      // reliably (see existing per-network workarounds in this file) — don't
+      // leave the playable dead forever if that happens.
+      setTimeout(startBoot, 3000);
+    } else {
+      setTimeout(startBoot, 1);
+    }
+  }
 
   window.CustomCreateScript = function () {
     var scriptElement = document.createElement("script");

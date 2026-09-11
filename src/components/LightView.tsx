@@ -112,7 +112,7 @@ export function LightView({
         <motion.div className="fixed top-0 left-0 right-0 z-10 overflow-hidden" style={{ height: smoothHeight }}>
           <motion.img src={headerImage} alt={story.name} className="h-full w-full object-cover" style={{ scale }} />
           {CONFIGS.Layout.V10_Layout.isUse && (
-            <div className={clsx(styles.storyTitle_Wrap, storyTitleImage)}>
+            <div className={clsx(styles.storyTitle_Wrap, styles[storyTitleImage])}>
               <motion.img src={story.storyTitle} alt="" className={clsx(styles.storyTitle)} />
             </div>
           )}
