@@ -1,0 +1,24 @@
+{
+  "_comment": "Spec for automation/gen-interactive-banners.py. Copy this file for a new story and change style/scenes/refs. See docs/interactive-banner-style-guide.md.",
+  "model": "gemini-3-pro-image",
+  "aspect": "21:9",
+  "variants": ["a", "b"],
+  "refs": [
+    { "path": "src/assets/cover/the-cursed-blood-cover.png" },
+    { "path": "src/assets/cover/the-cursed-blood-baner.png", "crop_left_fraction": 0.62, "note": "left part only: art without the title lettering" }
+  ],
+  "style": "The two attached images are the EXACT art direction to match: a semi-realistic, photographic cinematic look, like a premium dark-fantasy book cover or a film still - realistic human faces with natural skin texture, realistic wolf fur, believable lighting, volumetric snow and mist, shallow depth of field, subtle film grain, desaturated cold blue-grey palette with a few warm amber accents. The heroine must look like the woman in the references (dark wavy hair, pale skin, dark fur-trimmed cloak); the wolves look like the realistic black wolf with amber eyes in the references. STRICTLY NOT cartoon, NOT anime, NOT comic, NOT flat vector, NOT painterly illustration, NOT stylised 3D. Compose an ultra-wide panoramic frame; every important subject sits in the central horizontal band, with empty sky/ceiling/floor above and below. No text, no letters, no title, no logo, no watermark, no border. ",
+  "scenes": {
+    "1": "Scene: the entrance of a big timber longhouse during the Midwinter feast, warm bonfire glow inside, cold blue snowy night outside. A small, stern woman in her forties (the heroine's mother) is adjusting the collar of her young adult daughter's thick wool sweater with a worried, disapproving look. The daughter (the heroine) has snow melting in her dark hair and cold-flushed cheeks and looks guarded, avoiding her gaze. In the blurred background pack members at long tables keep a careful distance from her.",
+    "2": "Scene: inside the timber longhouse at the Midwinter feast, bonfire and candle light. In the foreground the heroine stands beside a carved wooden pillar holding a serving tray, tired and faintly amused. Her tall twenty-year-old brother, green eyes, short dark hair, flannel shirt, has just appeared at her shoulder holding a mug of mead and leans toward her with a kind teasing smile. Blurred pack members and a bonfire behind them.",
+    "3": "Scene: a frozen mountain ridge at night under a large moon, knee-deep snow and drifting snowfall. In the middle distance a lean dark-brown wolf runs up and over the ridge line away from the camera across thirty feet of untouched snow, leaving a line of paw prints. In the foreground a smaller grey-black she-wolf with amber eyes stands frozen in the snow, ears flat, watching him leave, breath fogging in the cold air.",
+    "4": "Scene: a small old timber laundry room in a wooden cabin on a winter afternoon. A stack of neatly folded white towels on a wooden table, a small frosted window with soft cold light and snow outside (no animals in the window). The heroine stands alone in a thick sweater, one hand halfway raised, staring down at the inside of her left wrist where a thin silver-blue mark of two interlocking crescent moons has just appeared and glows softly, pulsing like a heartbeat. Intimate, tense, quiet; warm lamp light on her face against the cold window light."
+  },
+  "chosen": {
+    "_comment": "what was kept for the-cursed-blood: candidate variant + 4:1 crop top fraction",
+    "1": { "variant": "b", "top": 0.14 },
+    "2": { "variant": "a", "top": 0.08 },
+    "3": { "variant": "b", "top": 0.20 },
+    "4": { "variant": "a", "top": 0.19 }
+  }
+}

@@ -13,6 +13,10 @@ import clsx from "clsx";
 import styles from "./DefaultView.module.scss";
 import { RichText } from "./RichText";
 import { useStoryTracker } from "./useStoryTracker"; // <-- IMPORT HOOK
+import { InteractiveBody } from "./ChoiceCard";
+import { useInteractiveStory } from "./useInteractiveStory";
+import { EndCard } from "./EndCard";
+import type { InteractiveNode } from "../data/interactiveTypes";
 
 interface MagazineViewProps {
   data: AppData;
@@ -47,6 +51,13 @@ export function MagazineView({
 }: MagazineViewProps) {
   // 1. GỌI HOOK Ở ĐÂY (Thay thế cho toàn bộ useState, useMemo, useEffect và IntersectionObserver cũ)
   const { chapters, chapterRefs, handleCallToAction, handleUserInteraction, debug } = useStoryTracker(story, onCallToAction);
+  const interactive = useInteractiveStory(story, { maxInteractives: 4 });
+  // Choosing an interactive option only writes the story (unlimited, no store).
+  const handlePick = (node: InteractiveNode, optionId: string) => {
+    interactive.pick(node.id, optionId);
+  };
+  // The other options of a decided card are locked: tapping one opens the store (CTA).
+  const handleLockedTap = () => handleCallToAction();
 
   const [headerImage, setHeaderImage] = useState(story.image);
   const [storyTitleImage, setStoryTitleImage] = useState<"visible" | "hidden">("visible");
@@ -245,6 +256,7 @@ export function MagazineView({
             <section
               key={`ch-${ci}`}
               className="w-full pt-12"
+              style={interactive.chapterHidden(ci) ? { display: "none" } : undefined}
               ref={(el) => {
                 chapterRefs.current[ci] = el;
               }}
@@ -287,46 +299,66 @@ export function MagazineView({
               )}
 
               <div className="space-y-4 text-lg sm:text-xl leading-[1.7] text-justify text-black">
-                {bodyParagraphs.map((paragraph, index) => {
-                  if (!paragraph.trim()) return null;
-                  const startsWithMarker = paragraph.startsWith("*");
-                  const isFirst = index === 0 && !startsWithMarker;
-                  if (isFirst) {
-                    const firstChar = paragraph.charAt(0);
-                    const rest = paragraph.slice(1);
-                    return (
-                      <motion.p
-                        key={`ch-${ci}-p-${index}`}
-                        initial={{ opacity: 0, y: 10 }}
-                        animate={{ opacity: 1, y: 0 }}
-                        transition={{ duration: 0.3, delay: 0.1 + index * 0.05 }}
-                      >
-                        <span
-                          className="float-left text-6xl sm:text-7xl font-bold leading-[0.85] pr-2 pt-1 text-black"
-                          style={{ fontFamily: "Merriweather, Georgia, serif" }}
+                {interactive.has(ci) ? (
+                  <InteractiveBody
+                    items={interactive.itemsFor(ci)}
+                    theme="C"
+                    picked={interactive.picked}
+                    onPick={handlePick}
+                    onLockedTap={handleLockedTap}
+                    finalNodeId={interactive.finalNodeId}
+                    renderPara={(paragraph, key, index, extra) => {
+                      if (!paragraph.trim()) return null;
+                      const startsWithMarker = paragraph.startsWith("*");
+                      const isFirst = index === 0 && !startsWithMarker;
+                      if (isFirst) {
+                        return (
+                          <motion.p
+                            key={key}
+                            className={extra?.className}
+                            style={extra?.style}
+                            initial={{ opacity: 0, y: 10 }}
+                            animate={{ opacity: 1, y: 0 }}
+                            transition={{ duration: 0.3, delay: 0.1 }}
+                          >
+                            <span
+                              className="float-left text-6xl sm:text-7xl font-bold leading-[0.85] pr-2 pt-1 text-black"
+                              style={{ fontFamily: "Merriweather, Georgia, serif" }}
+                            >
+                              {paragraph.charAt(0)}
+                            </span>
+                            <RichText text={paragraph.slice(1)} />
+                          </motion.p>
+                        );
+                      }
+                      return (
+                        <motion.p
+                          key={key}
+                          className={extra?.className}
+                          style={extra?.style}
+                          initial={{ opacity: 0, y: 10 }}
+                          animate={{ opacity: 1, y: 0 }}
+                          transition={{ duration: 0.3, delay: 0.1 }}
                         >
-                          {firstChar}
-                        </span>
-                        <RichText text={rest} />
-                      </motion.p>
-                    );
-                  }
-                  return (
-                    <motion.p
-                      key={`ch-${ci}-p-${index}`}
-                      initial={{ opacity: 0, y: 10 }}
-                      animate={{ opacity: 1, y: 0 }}
-                      transition={{ duration: 0.3, delay: 0.1 + index * 0.05 }}
-                    >
+                          <RichText text={paragraph} />
+                        </motion.p>
+                      );
+                    }}
+                  />
+                ) : (
+                  bodyParagraphs.map((paragraph, index) => (
+                    <motion.p key={`ch-${ci}-p-${index}`}>
                       <RichText text={paragraph} />
                     </motion.p>
-                  );
-                })}
+                  ))
+                )}
               </div>
             </section>
           );
         })}
       </motion.div>
+
+      <EndCard show={interactive.ended} onCta={handleCallToAction} />
 
       {/* ===== CTA Button ===== */}
       <motion.div

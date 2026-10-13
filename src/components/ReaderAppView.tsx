@@ -7,7 +7,11 @@ import styles from "./ReaderAppView.module.scss";
 import tutorialImg from "../assets/cover/tutorial.png";
 import { CONFIGS } from "../data/configs";
 import { RichText } from "./RichText";
-import { useStoryTracker } from "./useStoryTracker"; // <-- IMPORT HOOK
+import { useStoryTracker } from "./useStoryTracker";
+import { InteractiveBody } from "./ChoiceCard";
+import { useInteractiveStory } from "./useInteractiveStory";
+import { EndCard } from "./EndCard";
+import type { InteractiveNode } from "../data/interactiveTypes";
 
 interface ReaderAppViewProps {
   data: AppData;
@@ -35,6 +39,13 @@ export function ReaderAppView({ story, onCallToAction }: ReaderAppViewProps) {
   } = useStoryTracker(story, onCallToAction);
 
   const [hasInteracted, setHasInteracted] = useState(false);
+  const interactive = useInteractiveStory(story, { maxInteractives: 4 });
+  // Choosing an interactive option only writes the story (unlimited, no store).
+  const handlePick = (node: InteractiveNode, optionId: string) => {
+    interactive.pick(node.id, optionId);
+  };
+  // The other options of a decided card are locked: tapping one opens the store (CTA).
+  const handleLockedTap = () => handleCallToAction();
   const { scrollY } = useScroll();
   const coverScale = useTransform(scrollY, [0, 300], [1, 1.08]);
   const coverY = useTransform(scrollY, [0, 300], [0, -30]);
@@ -184,6 +195,7 @@ export function ReaderAppView({ story, onCallToAction }: ReaderAppViewProps) {
             <article
               key={idx}
               className={styles.chapterCard}
+              style={interactive.chapterHidden(idx) ? { display: "none" } : undefined}
               ref={(el) => { chapterRefs.current[idx] = el; }} // 3. GẮN REF
             >
               {ch.title && (
@@ -193,9 +205,23 @@ export function ReaderAppView({ story, onCallToAction }: ReaderAppViewProps) {
                 </header>
               )}
               <div className={styles.chapterBody}>
-                {paragraphs.map((p, pIdx) => (
-                  <p key={pIdx}><RichText text={p} /></p>
-                ))}
+                {interactive.has(idx) ? (
+                  <InteractiveBody
+                    items={interactive.itemsFor(idx)}
+                    theme="D"
+                    picked={interactive.picked}
+                    onPick={handlePick}
+                    onLockedTap={handleLockedTap}
+                    finalNodeId={interactive.finalNodeId}
+                    renderPara={(text, key, _i, extra) => (
+                      <p key={key} {...extra}><RichText text={text} /></p>
+                    )}
+                  />
+                ) : (
+                  paragraphs.map((p, pIdx) => (
+                    <p key={pIdx}><RichText text={p} /></p>
+                  ))
+                )}
               </div>
             </article>
           );
@@ -220,6 +246,8 @@ export function ReaderAppView({ story, onCallToAction }: ReaderAppViewProps) {
           </motion.div>
         )}
       </AnimatePresence>
+
+      <EndCard show={interactive.ended} onCta={handleCallToAction} />
 
       {/* Sticky bottom CTA */}
       <div className={styles.stickyCtaWrap}>

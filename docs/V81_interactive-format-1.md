@@ -1,0 +1,170 @@
+# V81 — Interactive format 1 (the-cursed-blood)
+
+Nhánh git: `V81_interrative` (giữ nguyên chính tả) · tag: `interactive-format-1` (trỏ vào bản đầu, chưa cập nhật theo các commit sau).
+Tên file build: `RC3_Playable_V81_<NN>_Type<A-D>_<Hook3Chapters|5Chapters>_interactive-format 1_<slug> QuangBMQuangBM.html` (3 chapter đặt tên `Hook3Chapters` theo quy ước cũ).
+Thư mục output: `build/81/<mạng>/<tên file>.html` — chia theo mạng quảng cáo (mặc định `applovin, unity, google, ironsource, mindwork, tiktok, mintegral, facebook`). Vite build **1 lần mỗi type/format**, sau đó `build-inline.cjs <mạng>` cho từng mạng.
+
+> File này là "bộ nhớ" của V81. Khi cần làm interactive cho truyện khác, đọc mục **5. Áp dụng cho truyện mới**.
+
+---
+
+## 1. Interactive format 1 là gì
+
+Trong chapter có các **điểm chọn** (card). User chọn 1 trong 3 đáp án:
+
+| Hành vi | Chi tiết |
+|---|---|
+| Card | **Card đầu tiên** của truyện có UI đầy đủ; **các card sau là bản gọn, hòa vào màu nền trang** (chỉ câu hỏi + 3 đáp án mỏng, nền trong suốt + viền mảnh, không banner/header/hint/viền sáng chạy) để lặp 3–4 lần không nhàm và dịu mắt. Bản đầy đủ: dải **banner** truyện ở trên cùng + box xanh đêm bên dưới. Huy hiệu "YOUR MOVE / WHAT YOU SAY", chip tiến độ `n / tổng`, 3 nút có vòng số + mũi tên, dòng gợi ý. Viền sáng chạy chậm + quầng sáng. |
+| Chọn đáp án | Nội dung đáp án **được viết thẳng vào truyện ngay dưới card như đoạn văn bình thường** (không nhãn, không vạch; chỉ fade-in nhẹ). Cốt truyện chính không đổi. |
+| Cuộn sau khi chọn | Tự cuộn **chậm** (~1,2–2 s, ease-in-out, `slowScrollTo` trong `ChoiceCard.tsx`) để đoạn text kế tiếp lên khoảng 20% từ trên màn hình, khỏi bị thẻ/CTA che. Dừng nếu user chạm/lăn trang. |
+| Sau khi chọn | Nút được chọn đổi sang gradient + **tích**: **trắng** ở nền tối (A), **đỏ** trên vòng trắng ở nền sáng (B, C, D). **2 đáp án còn lại bị khóa** (mờ, viền đứt, biểu tượng ổ khóa); bấm vào đáp án khóa → **gọi CTA / mở store**. Mỗi card chỉ chọn 1 lần, không đổi được. |
+| Đáp án `a` | Luôn là **canon** (text rỗng) → truyện giữ nguyên. |
+| Khóa theo thứ tự | Sau card **chưa chọn**: 5 mục tiếp theo bị **blur** (xem trước), phần còn lại + các chapter sau **ẩn**. Chọn xong mới mở. Vì truyện có nhiều điểm chọn nên phải đọc/chọn từ đầu. Card kế tiếp không hiện trong phần blur. |
+| CTA | Chọn đáp án **không giới hạn và không bao giờ** gọi CTA. **Chỉ bấm đáp án đã khóa mới gọi CTA** (copy code + `openLinkApp()`), mỗi lần bấm đều gọi. |
+
+Hai loại node (từ probe):
+- `insert` — đáp án **thêm** đoạn mới vào trước đoạn `to_para`. Canon thêm không gì.
+- `exchange_swap` — đáp án **thay** các đoạn canon `from_para..to_para_end` bằng bản của đáp án.
+
+## 2. Dạng build
+
+| Dạng | Chapter | Node |
+|---|---|---|
+| 3 chapter | 3 chapter đầu (Ch1–3) | 6 (`c001.n1-3`, `c002.n1-2`, `c003.n1`) |
+| 5 chapter | 5 chapter đầu (Ch1–5) | 9 (thêm `c004.n1`, `c005.n1-2`) |
+
+× 4 type: **A** dark, **B** white, **C** cream `#F2EADD`, **D** reader-app. Tổng 8 file.
+Chỉ lấy chapter đầu, không đưa chapter sau của probe/payload vào.
+
+## 3. Nguồn dữ liệu
+
+- `src/assets/interactive/Cursed Blood — interactive probe.html` — chứa `const DATA = { chapters: [...], nodes: [...] }`:
+  chapter đã chia đoạn mịn (`paras`) + node đã resolve (vị trí đoạn, label, prompt, 3 options, texts).
+- `src/assets/interactive/payload.json` — cùng interactive, ở dạng spec gốc (`op`: `replace | insert_before | insert_after`,
+  `from_para/to_para/para`, `expect`). 559 interactive cho 428 chapter; chỉ chapter 1–5 được dùng. 5 chapter đầu **khớp probe 100%**
+  (chỉ khác vài dấu câu; probe là bản đã chỉnh typography → **dùng probe**).
+- Chỉ số đoạn trong node **gắn với `paras` của probe** (không phải text CSV cũ). Vì vậy `data.ts` được sinh từ chính `paras` đó.
+- Lưu ý: bản "Hook3Chapters" cũ trong CSV là văn bản rút gọn khác → **không** khớp chỉ số node. "3 chapter" ở V81 = 3 chapter đầu của bản đầy đủ.
+
+## 4. File & cách hoạt động
+
+```
+automation/prepare-interactive.cjs   probe HTML -> src/data/interactiveData.ts + src/data/data.ts  (--chapters 3|5)
+automation/build-interactive.cjs     lặp format x type: prepare -> setPlayableType -> npm run build -> rename
+src/data/interactiveTypes.ts         type: InteractiveNode / Chapter / Story
+src/data/interactiveData.ts          AUTO-GENERATED (đừng sửa tay)
+src/data/interactiveStory.ts         buildChapterItems(): paras + card + variant (thuần, không UI)
+src/components/useInteractiveStory.ts  state picked (1 lần chọn/card), chapterHidden()
+src/components/ChoiceCard.tsx(.scss) ChoiceCard + InteractiveBody (blur/seal/teaser, variant)
+src/components/{DefaultViewe,LightView,MagazineView,ReaderAppView}.tsx   nối InteractiveBody (theme A/B/C/D)
+```
+
+Luồng dữ liệu: `data.ts` (header, clipboard code `slug:n`, text fallback) + `interactiveData.ts` (đoạn + node).
+View render `interactive.has(ci) ? <InteractiveBody …/> : (render cũ)`. Hook nhận diện truyện bằng `storyDataInApp[0]` = `the-cursed-blood:1`.
+
+### Núm chỉnh nhanh
+| Muốn | Sửa ở |
+|---|---|
+| CTA khi bấm đáp án khóa | `handleLockedTap` trong từng view (gọi `handleCallToAction`) |
+| Số đoạn xem trước bị blur | `TEASER_ITEMS` (`ChoiceCard.tsx`) |
+| Màu card / accent từng type | khối `.themeA…D` đầu `ChoiceCard.module.scss` |
+| Tốc độ viền sáng / quầng sáng | `choiceSpin 8s`, `choiceGlow 4s` |
+| Độ mờ đoạn xem trước | `.blurred` 7px (sau card đầu) · `.blurredSoft` 3px (sau các card sau) |
+| Màu tích khi chọn | `--cc-check-color/bg/border` (`.themeA` trắng; `.themeB-D` đỏ) |
+| Ảnh dải trên cùng | `story.titleImage` (`<slug>-baner.png`, tỉ lệ 4:1) |
+
+## 5. Áp dụng cho truyện mới
+
+1. **Asset**: `src/assets/cover/<slug>-{cover,baner,text,custom}.png` (banner 4:1 sẽ làm dải trên cùng của card).
+2. **Probe HTML** mới có `const DATA = {chapters, nodes}` cùng schema. Đặt trong `src/assets/interactive/`.
+   Mỗi node: `id`, `type` (`insert|exchange_swap`), `at_slug`, `from_para/to_para_end` hoặc `to_para`, `prompt`,
+   `options[0]` là canon (`id:"a"`, text rỗng), `texts{a:"",b:"…",c:"…"}`, đoạn trong text cách nhau `\n\n`.
+3. Chạy:
+   ```bash
+   cd red-chapters-playable
+   node automation/prepare-interactive.cjs --chapters 5 --slug <slug> --probe "<đường dẫn probe.html>"
+   node automation/build-interactive.cjs --out 82 --tag "interactive-format 1" --version RC3_Playable_V82 --slug <slug>
+   ```
+   `build-interactive` build đủ 3/5 chapter × A,B,C,D vào `build/<out>/<mạng>/`. Tham số: `--types A,B --formats 5 --networks applovin,unity`.
+   Mạng có xử lý riêng trong `build-inline.cjs`: `google` (exitapi), `ironsource` (dapi + ironsource_api), `unity`/`applovin` (fix mraid), `mindwork`, `tiktok`. `mintegral`/`facebook` dùng bản inline chung (SDK của mạng tự cung cấp global; `openLinkApp` đã có nhánh `install`/`FbPlayableAd`).
+4. `interactiveData.ts` hiện giữ **1 truyện** (slug trong file). Truyện khác chạy lại `prepare-interactive` trước mỗi lần build.
+5. Sau build: `git checkout -- src/data/configs.ts` (script ghi lại `playableType` mỗi vòng).
+
+## 6. Review UI trước khi build (dev only, không vào bundle)
+
+Dev server `npm run dev`, rồi:
+- `http://localhost:5173/all-types-preview.html?chapters=5|3` — 4 type thật trong khung 390×844. Thêm `&focus=card` (cuộn tới thẻ), `&autopick=1` (chọn đáp án 2).
+- `http://localhost:5173/choice-preview.html?pick=1` — 4 theme của card trên 1 màn. Thêm `&node=c001.n1` (card đầy đủ) hoặc `&node=c004.n1` (card gọn).
+- Ảnh review lưu ở `ui-review/` (không commit).
+- Chụp thật bằng Edge headless + CDP (`Page.captureScreenshot`, thời gian thực). `--screenshot` + `--virtual-time-budget` làm animation vào trang chưa xong nên ảnh bị xám.
+
+## 7. Lưu ý / bẫy đã gặp
+
+- **Dev server reload khi build chạy**: build ghi `data.ts`, `configs.ts`, `devStories.ts`, `interactiveData.ts` trong `src/` → Vite tự reload. Đừng xem `localhost:5173` lúc build (~8 phút). Xem file trong `build/` hoặc đợi build xong. File build **không** tự reload khi cuộn (đã test bằng Edge).
+- **`overflow: clip`** trên `.frame`/`.card`: `overflow:hidden` là scroll container, `scrollIntoView` làm card trượt bên trong khung và lộ nền viền.
+- **`alert("Open Link App")`** ở trình duyệt thường khi gọi CTA là fallback có sẵn của `openLinkApp()`; có SDK quảng cáo thì mở store.
+- **Dấu `---`** ngắt cảnh vẫn hiện nguyên chữ `---` (hành vi cũ của các view). Một vài node chèn sau dấu này (ví dụ Ch2 laundry room, Ch4 before the stairs) — vị trí lấy đúng theo probe.
+- **CRLF**: các file `.tsx` trong repo là CRLF; khi sửa bằng script phải giữ CRLF.
+- **Phần tử bị khóa**: chapter sau card chưa chọn dùng `style={{display:"none"}}` trên `section/article`; ref chapter vẫn tồn tại.
+- Thuộc tính `to_slug` có trong node nhưng không dùng.
+- `data.ts` bị `prepare-interactive` **ghi đè** (và `automate.cjs` CSV pipeline cũng ghi đè). Không sửa tay.
+
+## 8. Lịch sử thiết kế (đã thử và bỏ)
+
+1. Nhịp tim (tap theo nhịp) → bỏ, chỉ dùng chọn đáp án.
+2. Card Ember tối + viền sáng; thử `cover` mờ làm nền → xám bẩn trên nền sáng → bỏ.
+3. Hiện tại: banner ngang + box xanh đêm + accent hổ phách (D: hồng đỏ).
+4. Luật "lần chọn thứ 4 gọi CTA" → **bỏ**: chọn không giới hạn, chỉ đáp án khóa mở store.
+4. Blur-lock → bỏ rồi **đưa lại** (user: nhiều điểm chọn nên phải đọc từ đầu).
+5. Bỏ "đổi đáp án" → thay bằng **khóa 2 đáp án còn lại, bấm vào mở store**; tích đổi màu theo UI sáng/tối.
+6. Card lặp nhiều lần gây nhàm → card đầu đầy đủ, các card sau `compact` (`step > 1` trong `ChoiceCard.tsx`, class `.compact`).
+
+## 9. Việc còn mở
+
+- Chưa push `V81_interrative` lên GitLab; tag `interactive-format-1` cần dời nếu muốn trỏ vào bản cuối.
+- Chưa test trên mạng quảng cáo thật (chỉ trình duyệt thường + Edge headless).
+- "Hook 3 chapter" cũ (văn bản rút gọn) chưa có interactive riêng — hỏi lại user nếu cần.
+
+## 10. Cập nhật UI lần 2 (Type A làm trước, B/C/D áp dụng sau khi duyệt)
+
+- **Bỏ chip tiến độ** `n / tổng` khỏi card.
+- **Mọi card cùng một kiểu** (nền xanh đêm, viền sáng, câu hỏi + 3 đáp án + hint; **đã bỏ nhãn "YOUR MOVE"/"WHAT YOU SAY"**), **mỗi card có ảnh header riêng theo cảnh** (map ở `src/data/interactiveBanners.ts`).
+- **4 ảnh header** (`box-banner-1..4.jpg`, mỗi ảnh 23–40 KB) cho 4 card: mẹ ngửi mùi tuyết / Owen ở bữa tiệc / Cole qua sống núi / phòng giặt + dấu trăng hiện ra. Sinh bằng Gemini (`gemini-3-pro-image`) theo phong cách **bán thực (semi-real, giống `the-cursed-blood-baner.png`)**: ảnh tham chiếu = cover + phần nghệ thuật của banner gốc; prompt cấm cartoon/anime/minh họa. Cắt 4:1, nén JPEG q76. (Bản đầu sinh ra phong cách minh họa/hoạt hình nên đã bỏ.)
+  Ảnh card 1 do Gemini sinh (`gemini-3-pro-image`, ảnh tham chiếu = cover), nén còn ~37 KB: `src/assets/interactive/optimized/box-banner.jpg`
+  (nhân vật + dấu trăng bạc trên cổ tay + sói mắt hổ phách + căn nhà gỗ trong tuyết).
+- **Tối đa 4 interactive** (`useInteractiveStory(story, { maxInteractives: 4 })`): trả lời card thứ 4 (`c002.n1` — "Put the towels away…")
+  thì hiện **End card** (`EndCard.tsx`, theo `interactive/ref.png`): logo RedChapters + "Don't Miss What Happens Next!" + nút KEEP READING; chạm bất kỳ đâu = CTA.
+  **Hiện ngay** khi trả lời thẻ cuối (không trễ, không cuộn tiếp tới đoạn sau) và **khóa cuộn trang** (chặn wheel/touch/phím, không đổi `overflow` vì sẽ làm nền nhảy về đầu trang). Lớp mờ `opacity.png` (5 MB) được vẽ bằng CSS gradient.
+  Kích thước end card giới hạn theo cả `vw`, `px` và `vh` (`min(40vw,190px,21vh)` …) để không phình trên PC/cửa sổ thấp; điện thoại giữ nguyên theo `vw`.
+- **Nén asset** (`automation/optimize-interactive-assets.py`): cover/baner/custom PNG → JPEG, 3 ảnh end card → PNG palette, gộp 2 `@font-face` Roboto trùng file.
+  `prepare-interactive.cjs` tự đổi import trong `data.ts` sang bản tối ưu. **Playable Type A ≈ 2,5 MB** (trước ≈ 4,5 MB).
+- Asset gốc end card (`icon/text/cta/ref/opacity.png`) để nguyên trong `src/assets/interactive/` (không commit `opacity.png`, `ref.png` vì nặng).
+- **Phong cách ảnh header (semi-real) đã được lưu lại để dùng cho truyện khác**: `docs/interactive-banner-style-guide.md`
+  (khối prompt STYLE, ảnh tham chiếu, thông số Gemini, quy tắc chọn/cắt), spec mẫu `docs/interactive-banner-scenes.the-cursed-blood.json`
+  và script `automation/gen-interactive-banners.py` (`generate` / `finalize`).
+
+## 11. Công tắc ảnh header trong box (mặc định: TẮT)
+
+`CONFIGS.Interactive.showBoxImages` (`src/data/configs.ts`): **mặc định `false`** = thẻ interactive **không có ảnh header** (chỉ chữ).
+- Bật ảnh khi build: `node automation/build-interactive.cjs --box-images on` (tên file thêm `BoxImg_`); script tự đặt lại `false` sau khi build.
+- Xem trên dev: `type-frame.html?type=A&chapters=5` (không ảnh), thêm `&boxImages=1` để xem có ảnh.
+- Lưu ý: cờ chỉ ẩn ảnh; file ảnh (~130 KB) vẫn nằm trong bundle.
+
+## 12. End card — nội dung và font (phương án A)
+
+- Chữ trong end card là **chữ thật (HTML)**, dùng đúng font đang có trong playable: tiêu đề + nút = **PaytoneOne** (như nút CTA), dòng phụ = `var(--app-font)`.
+- Nút **KEEP READING!** dùng **style nút vàng bên ngoài** (`#fde047`, chữ đen, bo `rounded-xl`, nhịp scale), không dùng ảnh nút hồng nữa.
+- Nội dung (props của `EndCard`, đổi theo truyện):
+  - headline: *His heartbeat is already in your wrist.*
+  - subline: *A year of silence. One ultimatum. Read what Cole does next.*
+  - buttonLabel: *KEEP READING!*
+- Chỉ còn 1 ảnh: logo `endcard-icon.png`. Ảnh chữ/nút (`text.png`, `cta.png`) không còn được dùng (file gốc vẫn ở `src/assets/interactive/`).
+- Tap nút hay vùng trống đều là **một** lần gọi CTA (lớp phủ xử lý, nút không có handler riêng).
+
+## 13. Cập nhật cuối (build 64 file: A/B/C/D × Hook3/5 × 8 mạng)
+
+- **End card + tối đa 4 interactive áp dụng cho cả Type A, B, C, D** (`useInteractiveStory(story, { maxInteractives: 4 })`, `<EndCard>` ở mỗi view). `EndCard` z-index 100 để che cả nút sticky của Type D.
+- **End card:** chữ ngắt dòng cố định bằng `
+` (PC và phone giống nhau): headline `His heartbeat is / already in your wrist.`, sub `A year of silence. One ultimatum. / Read what Cole does next.`; nút KEEP READING! **cùng cỡ nút CONTINUE READING** (rộng hết cột, `text-xl` / `sm:text-4xl`); lớp phủ nhẹ để chữ truyện phía trên vẫn thấy mờ.
+- **Khung blur sau card chưa chọn** giới hạn **`14vh`** (`.teaser` trong `ChoiceCard.module.scss`; các đoạn blur được gom vào 1 hộp, cắt + mờ dần) để card + header luôn nằm trong màn hình khi kéo hết cỡ. Chỉnh số này nếu cần ngắn/dài hơn.
+- **Build:** `node automation/build-interactive.cjs --out 81 --types A,B,C,D --formats 3,5` → `build/81/<mạng>/RC3_Playable_V81_0N_Type?_…html` (01–04 Hook3, 05–08 5 chapter). Tag git `V81` đặt ở commit cuối của đợt này.

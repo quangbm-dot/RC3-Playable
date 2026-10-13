@@ -12,6 +12,10 @@ import { useState } from "react";
 import clsx from "clsx";
 import styles from "./DefaultView.module.scss";
 import { RichText } from "./RichText";
+import { InteractiveBody } from "./ChoiceCard";
+import { useInteractiveStory } from "./useInteractiveStory";
+import { EndCard } from "./EndCard";
+import type { InteractiveNode } from "../data/interactiveTypes";
 import { useStoryTracker } from "./useStoryTracker"; // <-- 1. IMPORT HOOK BẠN VỪA TẠO
 
 interface DefaultViewProps {
@@ -33,6 +37,14 @@ export function DefaultView({
   // --- Giữ lại các State & Biến phục vụ riêng cho UI/Animation của DefaultView ---
   const [headerImage, setHeaderImage] = useState(story.image);
   const [storyTitleImage, setStoryTitleImage] = useState<"visible" | "hidden">("visible");
+  // Type A: at most 4 interactive cards; answering the 4th shows the end card.
+  const interactive = useInteractiveStory(story, { maxInteractives: 4 });
+  // Choosing an interactive option only writes the story (unlimited, no store).
+  const handlePick = (node: InteractiveNode, optionId: string) => {
+    interactive.pick(node.id, optionId);
+  };
+  // The other options of a decided card are locked: tapping one opens the store (CTA).
+  const handleLockedTap = () => handleCallToAction();
   const { scrollY } = useScroll();
 
   let wrapperClassList: string = "";
@@ -202,6 +214,7 @@ export function DefaultView({
           <section
             key={`ch-${ci}`}
             className="w-full pt-12"
+            style={interactive.chapterHidden(ci) ? { display: "none" } : undefined}
             // ĐĂNG KÝ REF: Truyền el vào mảng Ref của Hook để nhận diện vị trí scroll
             ref={(el) => { chapterRefs.current[ci] = el; }}
           >
@@ -211,13 +224,29 @@ export function DefaultView({
               </h2>
             )}
             <div className={clsx("space-y-4 text-lg sm:text-xl leading-normal text-justify", textColorClassList)}>
-              {ch.body.split("\n").map((paragraph, index) => (
-                <p key={`ch-${ci}-p-${index}`}><RichText text={paragraph} /></p>
-              ))}
+              {interactive.has(ci) ? (
+                <InteractiveBody
+                  items={interactive.itemsFor(ci)}
+                  theme="A"
+                  picked={interactive.picked}
+                  onPick={handlePick}
+                  onLockedTap={handleLockedTap}
+                  finalNodeId={interactive.finalNodeId}
+                  renderPara={(text, key, _i, extra) => (
+                    <p key={key} {...extra}><RichText text={text} /></p>
+                  )}
+                />
+              ) : (
+                ch.body.split("\n").map((paragraph, index) => (
+                  <p key={`ch-${ci}-p-${index}`}><RichText text={paragraph} /></p>
+                ))
+              )}
             </div>
           </section>
         ))}
       </motion.div>
+
+      <EndCard show={interactive.ended} onCta={handleCallToAction} />
 
       {/* ===== CTA Button ===== */}
       <motion.div className={clsx(styles.CTA_Button, "fixed bottom-0 left-0 right-0 z-10 text-center bg-gradient-to-t", CTAButtonOverlay)}>

@@ -7,7 +7,12 @@ export default function openLinkApp() {
     let isIOS = /iPad|iPhone|iPod/.test(navigator.userAgent) && !(window as any).MSStream;
 
     if ((window as any).openAppStore) (window as any).openAppStore();
-    else if ((window as any).ExitApi) (window as any).ExitApi();
+    else if ((window as any).ExitApi) {
+        // Google Ads: ExitApi is an object (ExitApi.exit()), not a function.
+        const exitApi = (window as any).ExitApi;
+        if (typeof exitApi.exit === 'function') exitApi.exit();
+        else if (typeof exitApi === 'function') exitApi();
+    }
     else if ((window as any).dapi?.openStoreUrl) (window as any).dapi.openStoreUrl();
     else if ((window as any).FbPlayableAd?.onCTAClick) (window as any).FbPlayableAd.onCTAClick();
     else if ((window as any).install) {

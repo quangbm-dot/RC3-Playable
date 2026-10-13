@@ -13,6 +13,10 @@ import clsx from "clsx";
 import styles from "./DefaultView.module.scss";
 import { RichText } from "./RichText";
 import { useStoryTracker } from "./useStoryTracker"; // <-- IMPORT HOOK
+import { InteractiveBody } from "./ChoiceCard";
+import { useInteractiveStory } from "./useInteractiveStory";
+import { EndCard } from "./EndCard";
+import type { InteractiveNode } from "../data/interactiveTypes";
 
 interface LightViewProps {
   data: AppData;
@@ -29,6 +33,13 @@ export function LightView({
 }: LightViewProps) {
   // <-- GỌI HOOK Ở ĐÂY
   const { chapters, chapterRefs, handleCallToAction, handleUserInteraction, debug } = useStoryTracker(story, onCallToAction);
+  const interactive = useInteractiveStory(story, { maxInteractives: 4 });
+  // Choosing an interactive option only writes the story (unlimited, no store).
+  const handlePick = (node: InteractiveNode, optionId: string) => {
+    interactive.pick(node.id, optionId);
+  };
+  // The other options of a decided card are locked: tapping one opens the store (CTA).
+  const handleLockedTap = () => handleCallToAction();
 
   const [headerImage, setHeaderImage] = useState(story.image);
   const [storyTitleImage, setStoryTitleImage] = useState<"visible" | "hidden">("visible");
@@ -135,6 +146,7 @@ export function LightView({
           <section
             key={`ch-${ci}`}
             className="w-full pt-12"
+            style={interactive.chapterHidden(ci) ? { display: "none" } : undefined}
             ref={(el) => { chapterRefs.current[ci] = el; }} // <-- GẮN REF TỪ HOOK
           >
             {CONFIGS.Story.isShowChapterText && ch.title.trim() !== "" && (
@@ -143,13 +155,29 @@ export function LightView({
               </h2>
             )}
             <div className="space-y-4 text-lg sm:text-xl leading-normal text-justify text-black">
-              {ch.body.split("\n").map((paragraph, index) => (
-                <p key={`ch-${ci}-p-${index}`}><RichText text={paragraph} /></p>
-              ))}
+              {interactive.has(ci) ? (
+                <InteractiveBody
+                  items={interactive.itemsFor(ci)}
+                  theme="B"
+                  picked={interactive.picked}
+                  onPick={handlePick}
+                  onLockedTap={handleLockedTap}
+                  finalNodeId={interactive.finalNodeId}
+                  renderPara={(text, key, _i, extra) => (
+                    <p key={key} {...extra}><RichText text={text} /></p>
+                  )}
+                />
+              ) : (
+                ch.body.split("\n").map((paragraph, index) => (
+                  <p key={`ch-${ci}-p-${index}`}><RichText text={paragraph} /></p>
+                ))
+              )}
             </div>
           </section>
         ))}
       </motion.div>
+
+      <EndCard show={interactive.ended} onCta={handleCallToAction} />
 
       {/* ===== CTA Button ===== */}
       <motion.div className={clsx(styles.CTA_Button, "fixed bottom-0 left-0 right-0 z-10 text-center")} style={{ background: `linear-gradient(to top, ${BG_COLOR} 0%, rgba(255, 255, 255, 0.8) 60%, rgba(255, 255, 255, 0.1) 100%)` }}>

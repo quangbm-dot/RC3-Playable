@@ -1,15 +1,8 @@
+/* One face for 400-700: both weights used the same file, which was being inlined twice (~190 KB). */
 @font-face {
   font-family: 'Roboto';
   src: url('./assets/Fonts/Roboto/static/Roboto-Regular.ttf') format('woff2');
-  font-weight: 400;
-  font-style: normal;
-  font-display: swap;
-}
-
-@font-face {
-  font-family: 'Roboto';
-  src: url('./assets/Fonts/Roboto/static/Roboto-Regular.ttf') format('woff2');
-  font-weight: 700;
+  font-weight: 400 700;
   font-style: normal;
   font-display: swap;
 }

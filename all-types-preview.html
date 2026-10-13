@@ -1,0 +1,48 @@
+<!DOCTYPE html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width,initial-scale=1.0" />
+    <title>All types preview (dev only)</title>
+    <style>
+      html, body { margin: 0; height: 100%; background: #14161b; font-family: system-ui, sans-serif; color: #cfd3dc; overflow: hidden; }
+      #bar { height: 36px; display: flex; align-items: center; justify-content: center; gap: 14px; font-size: 13px; }
+      #bar a { color: #9db7ff; text-decoration: none; padding: 2px 8px; border-radius: 999px; border: 1px solid #2a3350; }
+      #bar a.on { background: #2a3350; color: #fff; }
+      #stage { display: flex; justify-content: center; gap: 20px; transform-origin: top center; }
+      .col { width: 390px; flex: none; }
+      .cap { text-align: center; font-weight: 700; font-size: 13px; letter-spacing: .1em; margin-bottom: 6px; }
+      iframe { width: 390px; height: 844px; border: 0; border-radius: 22px; background: #fff; display: block; box-shadow: 0 0 0 6px #000, 0 10px 40px rgba(0,0,0,.6); }
+    </style>
+  </head>
+  <body>
+    <div id="bar"></div>
+    <div id="stage"></div>
+    <script>
+      // ?chapters=3|5   ?focus=card   ?autopick=1
+      const q = new URLSearchParams(location.search);
+      const chapters = q.get("chapters") === "3" ? "3" : "5";
+      const extra = ["focus", "autopick"].filter((k) => q.has(k)).map((k) => k + "=" + q.get(k)).join("&");
+      const types = [["A", "DARK"], ["B", "WHITE"], ["C", "CREAM"], ["D", "READER APP"]];
+
+      document.getElementById("stage").innerHTML = types.map(([t, name]) =>
+        '<div class="col"><div class="cap">' + t + " · " + name + " · " + chapters + ' CH</div>' +
+        '<iframe src="/type-frame.html?type=' + t + "&chapters=" + chapters + (extra ? "&" + extra : "") + '"></iframe></div>'
+      ).join("");
+
+      const link = (n) => {
+        const u = new URLSearchParams(location.search); u.set("chapters", n);
+        return '<a class="' + (n === chapters ? "on" : "") + '" href="?' + u + '">' + n + " chapters</a>";
+      };
+      document.getElementById("bar").innerHTML = "Format: " + link("3") + link("5") +
+        '<span style="opacity:.6">real Type A–D, mobile 390×844 — scroll inside each frame</span>';
+
+      function fit() {
+        const stage = document.getElementById("stage");
+        const w = 4 * 390 + 3 * 20 + 24, h = 844 + 30 + 24;
+        stage.style.transform = "scale(" + Math.min(1, innerWidth / w, (innerHeight - 40) / h) + ")";
+      }
+      addEventListener("resize", fit); fit();
+    </script>
+  </body>
+</html>

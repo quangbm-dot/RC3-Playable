@@ -1,0 +1,145 @@
+// Full-screen end card (reference: interactive/ref.png).
+// The story stays faintly visible at the top and fades into black (the supplied "opacity" mask,
+// drawn as a CSS gradient instead of a 5 MB image).
+.overlay {
+  position: fixed;
+  inset: 0;
+  z-index: 100;
+  display: flex;
+  justify-content: center;
+  align-items: flex-end;
+  padding: 0 0 11vh;
+  background: linear-gradient(
+    180deg,
+    rgba(0, 0, 0, 0.08) 0%,
+    rgba(0, 0, 0, 0.3) 13%,
+    rgba(0, 0, 0, 0.68) 25%,
+    rgba(0, 0, 0, 0.94) 34%,
+    #000 41%
+  );
+  touch-action: none;
+  cursor: pointer;
+  animation: endFade 0.6s ease-out both;
+  -webkit-tap-highlight-color: transparent;
+}
+
+.column {
+  width: 100%;
+  max-width: 520px;
+  padding: 0 24px;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  text-align: center;
+  gap: 0;
+  color: #ffffff;
+}
+
+.icon {
+  width: min(40vw, 190px, 21vh);
+  height: auto;
+  margin-bottom: 3vh;
+  animation: endRise 0.6s 0.1s ease-out both;
+}
+
+// Same typeface as the page's yellow CTA button (PaytoneOne).
+.headline {
+  margin: 0 0 0.9vh;
+  font-family: PaytoneOne, var(--app-font);
+  font-weight: 400;
+  font-size: clamp(1.55rem, 7.2vw, 2.1rem);
+  line-height: 1.16;
+  white-space: pre-line;
+  letter-spacing: 0.005em;
+  text-wrap: balance; // no single word alone on the last line
+  animation: endRise 0.6s 0.2s ease-out both;
+}
+
+// Same typeface as the page's body text.
+.subline {
+  margin: 0;
+  max-width: 26em;
+  white-space: pre-line;
+  font-family: var(--app-font);
+  font-weight: 400;
+  font-size: clamp(1rem, 4.3vw, 1.15rem);
+  line-height: 1.45;
+  color: rgba(255, 255, 255, 0.86);
+  text-wrap: balance;
+  animation: endRise 0.6s 0.3s ease-out both;
+}
+
+// Same size and look as the outer CONTINUE READING button (DefaultViewe CTA_btns_inner):
+// full width of the column, px-8 py-2 text-xl (sm: px-12 py-4 text-4xl), yellow-300, black PaytoneOne, rounded-xl.
+.button {
+  box-sizing: border-box;
+  width: 100%;
+  margin-top: 3.4vh;
+  padding: 0.5rem 2rem;
+  font-family: PaytoneOne, var(--app-font);
+  font-weight: 400;
+  font-size: 1.25rem;
+  line-height: 1.75rem;
+  color: #000000;
+  background: #fde047;
+  border: 0;
+  border-radius: 0.75rem;
+  cursor: pointer;
+  touch-action: manipulation;
+  animation: endRise 0.6s 0.4s ease-out both, endPulse 1.5s 1.2s ease-in-out infinite;
+
+  @media (min-width: 640px) {
+    padding: 1rem 3rem;
+    font-size: 2.25rem;
+    line-height: 2.5rem;
+  }
+
+  &:hover {
+    background: #fde047;
+    border: 0;
+  }
+
+  &:active {
+    transform: scale(0.95);
+  }
+}
+
+@keyframes endFade {
+  from {
+    opacity: 0;
+  }
+  to {
+    opacity: 1;
+  }
+}
+
+@keyframes endRise {
+  from {
+    opacity: 0;
+    transform: translateY(12px);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
+@keyframes endPulse {
+  0%,
+  100% {
+    transform: scale(1);
+  }
+  50% {
+    transform: scale(1.05);
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .overlay,
+  .icon,
+  .headline,
+  .subline,
+  .button {
+    animation: none;
+  }
+}
