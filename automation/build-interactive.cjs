@@ -23,6 +23,7 @@ const path = require('node:path');
 const fs = require('node:fs');
 const { spawnSync } = require('node:child_process');
 const { setPlayableType } = require('./lib/io.cjs');
+const { writeZip } = require('./lib/zip.cjs');
 
 const CONFIGS_FILE = path.resolve(__dirname, '..', 'src', 'data', 'configs.ts');
 
@@ -38,6 +39,9 @@ const PROJECT_ROOT = path.resolve(__dirname, '..');
 const BUILD_DIR = path.join(PROJECT_ROOT, 'build');
 
 const DEFAULT_NETWORKS = 'applovin,unity,google,ironsource,mindwork,tiktok,mintegral,facebook';
+// Networks that take a .zip with index.html at the root (not a bare .html). TikTok also needs config.json.
+const DEFAULT_ZIP_NETWORKS = 'google,mintegral,tiktok,facebook,mindwork';
+const TIKTOK_CONFIG = { playable_orientation: 0 };
 
 function arg(name, fallback) {
     const i = process.argv.indexOf(`--${name}`);
@@ -63,23 +67,28 @@ async function main() {
     const networks = arg('networks', DEFAULT_NETWORKS).split(',').map((n) => n.trim()).filter(Boolean);
 
     const boxImages = arg('box-images', 'off') === 'on';
+    const zipNetworks = new Set(arg('zip-networks', DEFAULT_ZIP_NETWORKS).split(',').map((n) => n.trim()).filter(Boolean));
     const outRoot = path.join(BUILD_DIR, out);
     fs.mkdirSync(outRoot, { recursive: true });
 
     const produced = [];
     // File numbers stay canonical (format x all types) even when only some types are built:
-    // Hook3: 01-04 (A-D), 5 chapters: 05-08 (A-D).
+    // Hook3: 01-04 (A-D), 5 chapters: 05-08 (A-D), Type L: 09 / 10.
     const ALL_TYPES = ['A', 'B', 'C', 'D'];
     const ALL_FORMATS = [3, 5];
     for (const chapters of formats) {
         run('node', [`"${path.join(__dirname, 'prepare-interactive.cjs')}"`, '--chapters', String(chapters), '--slug', slug], 'prepare-interactive');
 
         for (const type of types) {
-            const nn = String(ALL_FORMATS.indexOf(chapters) * ALL_TYPES.length + ALL_TYPES.indexOf(type) + 1).padStart(2, '0');
+            // Type L (header banner) is its own set: 01 (Hook3) / 02 (5 chapters) and tag "interactive-format L".
+            const nn = type === 'L'
+                ? String(ALL_FORMATS.indexOf(chapters) + 1).padStart(2, '0')
+                : String(ALL_FORMATS.indexOf(chapters) * ALL_TYPES.length + ALL_TYPES.indexOf(type) + 1).padStart(2, '0');
+            const fmtTag = type === 'L' ? tag.replace(/\s*1$/, ' L') : tag;
             // 3 chapters = the hook format (naming convention: Hook3Chapters / 5Chapters)
             const label = chapters === 3 ? 'Hook3Chapters' : `${chapters}Chapters`;
             const noImg = boxImages ? 'BoxImg_' : '';
-            const name = `${version}_${nn}_Type${type}_${label}_${tag}_${noImg}${slug} QuangBMQuangBM`;
+            const name = `${version}_${nn}_Type${type}_${label}_${fmtTag}_${noImg}${slug} QuangBMQuangBM`;
             console.log(`\n=== ${name}`);
 
             await setPlayableType({ projectRoot: PROJECT_ROOT, type });
@@ -91,9 +100,19 @@ async function main() {
                 const src = path.join(BUILD_DIR, `index_${network}.html`);
                 const destDir = path.join(outRoot, network);
                 fs.mkdirSync(destDir, { recursive: true });
-                const dest = path.join(destDir, `${name}.html`);
-                fs.renameSync(src, dest);
-                produced.push(dest);
+                if (zipNetworks.has(network)) {
+                    // .zip with index.html at the root (+ config.json for TikTok); no bare .html next to it
+                    const dest = path.join(destDir, `${name}.zip`);
+                    const entries = [{ name: 'index.html', data: fs.readFileSync(src) }];
+                    if (network === 'tiktok') entries.push({ name: 'config.json', data: JSON.stringify(TIKTOK_CONFIG) });
+                    writeZip(dest, entries);
+                    fs.unlinkSync(src);
+                    produced.push(dest);
+                } else {
+                    const dest = path.join(destDir, `${name}.html`);
+                    fs.renameSync(src, dest);
+                    produced.push(dest);
+                }
             }
             console.log(`    -> ${networks.length} networks: ${networks.join(', ')}`);
         }

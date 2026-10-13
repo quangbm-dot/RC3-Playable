@@ -15,9 +15,9 @@ export class CONFIGS {
      */
     static Layout = {
         /**
-         * @param playableType 'A' = dark mode (DefaultView), 'B' = white mode (LightView), 'C' = editorial magazine cream #F2EADD (MagazineView), 'D' = reader app mock (ReaderAppView), 'E' = hot search rotating cover deck (HotSearchView), 'F' = hot home with 4-story grid + per-story reader (HomeFormatView), 'G' = dark + scroll hint + delayed CTA (DefaultGView), 'H' = white + scroll hint + delayed CTA (LightHView), 'I' = whisper card single-story w/ blurred cover bg (WhisperView), 'K' = static search-card landing (SearchCardView)
+         * @param playableType 'A' = dark mode (DefaultView), 'B' = white mode (LightView), 'C' = editorial magazine cream #F2EADD (MagazineView), 'D' = reader app mock (ReaderAppView), 'E' = hot search rotating cover deck (HotSearchView), 'F' = hot home with 4-story grid + per-story reader (HomeFormatView), 'G' = dark + scroll hint + delayed CTA (DefaultGView), 'H' = white + scroll hint + delayed CTA (LightHView), 'I' = whisper card single-story w/ blurred cover bg (WhisperView), 'K' = static search-card landing (SearchCardView), 'L' = white + sticky header banner + pink Keep Reading pill (HeaderBannerView)
          */
-        playableType: 'A' as 'A' | 'B' | 'C' | 'D' | 'E' | 'F' | 'G' | 'H' | 'I' | 'K',
+        playableType: 'A' as 'A' | 'B' | 'C' | 'D' | 'E' | 'F' | 'G' | 'H' | 'I' | 'K' | 'L',
 
         Font: {
             default: true,

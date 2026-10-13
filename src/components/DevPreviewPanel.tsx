@@ -1,7 +1,7 @@
 import { useRef, useState } from "react";
 import type { DevStoryMeta } from "../data/devStories";
 
-type PlayableType = 'A' | 'B' | 'C' | 'D' | 'E' | 'F' | 'G' | 'H' | 'I' | 'K';
+type PlayableType = 'A' | 'B' | 'C' | 'D' | 'E' | 'F' | 'G' | 'H' | 'I' | 'K' | 'L';
 
 interface DevPreviewPanelProps {
   total: number;
@@ -13,7 +13,7 @@ interface DevPreviewPanelProps {
   onTypeChange: (t: PlayableType) => void;
 }
 
-const TYPES: PlayableType[] = ['A', 'B', 'C', 'D', 'E', 'F', 'G', 'H', 'I', 'K'];
+const TYPES: PlayableType[] = ['A', 'B', 'C', 'D', 'E', 'F', 'G', 'H', 'I', 'K', 'L'];
 const TYPE_LABELS: Record<PlayableType, string> = {
   A: 'A · Dark',
   B: 'B · White',
@@ -25,6 +25,7 @@ const TYPE_LABELS: Record<PlayableType, string> = {
   H: 'H · White + Hint',
   I: 'I · Whisper',
   K: 'K · Search Card',
+  L: 'L · Header Banner',
 };
 
 export function DevPreviewPanel({

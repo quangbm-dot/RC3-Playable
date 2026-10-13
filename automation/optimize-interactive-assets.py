@@ -53,5 +53,10 @@ custom = os.path.join(COVER, f"{slug}-custom.png")
 if os.path.exists(custom):
     to_jpeg(custom, os.path.join(OUT, f"{slug}-custom.jpg"), None, 78)
 
+header = os.path.join(COVER, f"{slug}-header.png")
+if os.path.exists(header):
+    print("Type L header banner:")
+    to_jpeg(header, os.path.join(OUT, f"{slug}-header.jpg"), (1000, 406), 80)
+
 print("End card:")
 to_palette_png(os.path.join(INTER, "icon.png"), os.path.join(OUT, "endcard-icon.png"), 720)

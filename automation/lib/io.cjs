@@ -4,7 +4,7 @@ const fs = require('node:fs/promises');
 const path = require('node:path');
 
 const IMAGE_SUFFIXES = ['-cover.png', '-baner.png', '-text.png'];
-const ALLOWED_TYPES = ['A', 'B', 'C', 'D', 'G', 'H', 'I', 'K'];
+const ALLOWED_TYPES = ['A', 'B', 'C', 'D', 'G', 'H', 'I', 'K', 'L'];
 const TYPES_REQUIRING_CUSTOM = ['D', 'K'];
 
 async function validateAssets({ projectRoot, slug, type }) {

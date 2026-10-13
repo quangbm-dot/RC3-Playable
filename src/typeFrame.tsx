@@ -16,7 +16,7 @@ import { Provider } from "./provider/Provider";
 import { DarkModeProvider } from "./provider/DarkModeProvider";
 
 const params = new URLSearchParams(window.location.search);
-const type = (["A", "B", "C", "D"].includes(params.get("type") ?? "") ? params.get("type") : "A") as "A" | "B" | "C" | "D";
+const type = (["A", "B", "C", "D", "L"].includes(params.get("type") ?? "") ? params.get("type") : "A") as "A" | "B" | "C" | "D" | "L";
 const chapterCount = params.get("chapters") === "3" ? 3 : 5;
 // ?boxImages=1 -> preview the interactive boxes WITH header images (default: none)
 if (params.get("boxImages") === "1") CONFIGS.Interactive.showBoxImages = true;

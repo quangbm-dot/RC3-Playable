@@ -68,7 +68,7 @@ a:hover {
 body {
   margin: 0;
   place-items: center;
-  min-width: 320px;
+  min-width: 0; /* was 320px: showed a horizontal scrollbar in narrow review frames (PlayTurbo) */
   min-height: 100vh;
   /* font-family: ; */
   font-family: var(--app-font);

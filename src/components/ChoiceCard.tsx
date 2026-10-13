@@ -8,7 +8,7 @@ import { INTERACTIVE_BANNERS } from "../data/interactiveBanners";
 import { CONFIGS } from "../data/configs";
 import styles from "./ChoiceCard.module.scss";
 
-export type ChoiceTheme = "A" | "B" | "C" | "D";
+export type ChoiceTheme = "A" | "B" | "C" | "D" | "L";
 
 /** Paragraphs after an undecided card that stay visible (blurred) as a teaser; the rest is hidden. */
 const TEASER_ITEMS = 5;

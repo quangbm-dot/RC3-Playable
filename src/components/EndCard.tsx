@@ -1,4 +1,5 @@
 import { useEffect, useState } from "react";
+import clsx from "clsx";
 import icon from "../assets/interactive/optimized/endcard-icon.png";
 import styles from "./EndCard.module.scss";
 
@@ -15,6 +16,8 @@ interface EndCardProps {
   subline?: string;
   /** Button label (same yellow button style as the page's CONTINUE READING button). */
   buttonLabel?: string;
+  /** "yellow" (types A-D) or "pink" (type L, like its pink Keep Reading pill). */
+  buttonStyle?: "yellow" | "pink";
 }
 
 /**
@@ -29,6 +32,7 @@ export function EndCard({
   headline = "His heartbeat is\nalready in your wrist.",
   subline = "A year of silence. One ultimatum.\nRead what Cole does next.",
   buttonLabel = "KEEP READING!",
+  buttonStyle = "yellow",
 }: EndCardProps) {
   const [ready, setReady] = useState(delayMs <= 0);
   const visible = show && ready;
@@ -67,7 +71,7 @@ export function EndCard({
         <h2 className={styles.headline}>{headline}</h2>
         <p className={styles.subline}>{subline}</p>
         {/* the overlay handles the tap (a click here bubbles up), so no second handler on the button */}
-        <button type="button" className={styles.button}>
+        <button type="button" className={clsx(styles.button, buttonStyle === "pink" && styles.buttonPink)}>
           {buttonLabel}
         </button>
       </div>

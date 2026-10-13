@@ -168,3 +168,14 @@ Dev server `npm run dev`, rồi:
 ` (PC và phone giống nhau): headline `His heartbeat is / already in your wrist.`, sub `A year of silence. One ultimatum. / Read what Cole does next.`; nút KEEP READING! **cùng cỡ nút CONTINUE READING** (rộng hết cột, `text-xl` / `sm:text-4xl`); lớp phủ nhẹ để chữ truyện phía trên vẫn thấy mờ.
 - **Khung blur sau card chưa chọn** giới hạn **`14vh`** (`.teaser` trong `ChoiceCard.module.scss`; các đoạn blur được gom vào 1 hộp, cắt + mờ dần) để card + header luôn nằm trong màn hình khi kéo hết cỡ. Chỉnh số này nếu cần ngắn/dài hơn.
 - **Build:** `node automation/build-interactive.cjs --out 81 --types A,B,C,D --formats 3,5` → `build/81/<mạng>/RC3_Playable_V81_0N_Type?_…html` (01–04 Hook3, 05–08 5 chapter). Tag git `V81` đặt ở commit cuối của đợt này.
+
+## 14. V82 - thêm **Type L** (Header Banner) + build ra `build/82`
+
+- **Type L** = `HeaderBannerView.tsx` (+ `.module.scss`): banner cố định trên cùng (ảnh `<slug>-header.png` 2400x975 -> `optimized/<slug>-header.jpg` 1000x406, logo lockup RedChapters + "Stories Novels" `src/assets/interactive/brand-logo.png` đè góc trái dưới, **không bị lớp mờ**), trang đọc nền trắng, nút hồng **Keep Reading** (viên thuốc, `#ff5fa2 -> #ec407a`) cố định đáy.
+- Khi cuộn, banner **thu thấp 20%** (giữ nguyên ảnh, hai bên lấp nền đen, cạnh ảnh mờ dần) để không che card. Tham số: `--banner-h-compact` trong `HeaderBannerView.module.scss`.
+- Interactive giống A-D: tối đa 4 card, end card sau card thứ 4 (nút hồng `buttonStyle="pink"`), khung blur 14vh, không ảnh header trong box. Theme box `L` (nền xanh đêm, nhấn hồng) trong `ChoiceCard.module.scss`.
+- Dữ liệu ảnh header sinh bởi `prepare-interactive.cjs` -> `src/data/headerBanner.ts` (fallback: banner `-baner.jpg` nếu không có `-header.png`). `automation/optimize-interactive-assets.py` tạo `-header.jpg`.
+- Tên file: A-D vẫn 01-08 + `interactive-format 1`; **Type L tách riêng: 01 (Hook3) / 02 (5 chapter) + `interactive-format L`**, ví dụ `RC3_Playable_V82_01_TypeL_Hook3Chapters_interactive-format L_the-cursed-blood QuangBMQuangBM.html`.
+- Build tất cả: `node automation/build-interactive.cjs --out 82 --version RC3_Playable_V82 --types A,B,C,D,L --formats 3,5` -> `build/82/<mạng>/RC3_Playable_V82_NN_Type?_..._interactive-format 1_the-cursed-blood QuangBMQuangBM.html` (80 file, 8 mạng).
+- Nguồn Type L trong repo cũ không có (V57 chỉ còn file HTML mẫu) nên view được dựng lại theo mẫu `RC3_V57_06_TypeL_HeaderBannerClipboard_5Chapters_the-cursed-blood`.
+- **Đóng gói theo mạng:** `google`, `mintegral`, `tiktok`, `facebook`, `mindwork` xuất **.zip** (có `index.html` ở gốc; tiktok thêm `config.json`), các mạng còn lại (`applovin`, `unity`, `ironsource`) xuất `.html`. Đổi bằng `--zip-networks google,mintegral,...` (rỗng = không zip). Writer zip: `automation/lib/zip.cjs` (không phụ thuộc thư viện).
