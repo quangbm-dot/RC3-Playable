@@ -15,6 +15,7 @@ import { RichText } from "./RichText";
 import { useStoryTracker } from "./useStoryTracker"; // <-- IMPORT HOOK
 import { InteractiveBody } from "./ChoiceCard";
 import { useInteractiveStory } from "./useInteractiveStory";
+import { useTitleBottom } from "./useTitleBottom";
 import { EndCard } from "./EndCard";
 import type { InteractiveNode } from "../data/interactiveTypes";
 
@@ -61,6 +62,7 @@ export function MagazineView({
 
   const [headerImage, setHeaderImage] = useState(story.image);
   const [storyTitleImage, setStoryTitleImage] = useState<"visible" | "hidden">("visible");
+  const titleBottom = useTitleBottom(story.storyTitle);
   const { scrollY } = useScroll();
 
   const pagePaddingTop = CONFIGS.Layout.halfCoverBook.isUse ? "pt-[50vh]" : "pt-[30vh]";
@@ -200,7 +202,7 @@ export function MagazineView({
             style={{ scale }}
           />
 
-          <div className={clsx(styles.storyTitle_Wrap, styles[storyTitleImage])}>
+          <div className={clsx(styles.storyTitle_Wrap, styles[storyTitleImage])} style={{ bottom: titleBottom }}>
             <motion.img src={story.storyTitle} alt="" className={clsx(styles.storyTitle)} />
           </div>
 

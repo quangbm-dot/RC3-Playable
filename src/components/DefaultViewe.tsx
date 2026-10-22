@@ -15,6 +15,7 @@ import { RichText } from "./RichText";
 import { InteractiveBody } from "./ChoiceCard";
 import { useInteractiveStory } from "./useInteractiveStory";
 import { EndCard } from "./EndCard";
+import { useTitleBottom } from "./useTitleBottom";
 import type { InteractiveNode } from "../data/interactiveTypes";
 import { useStoryTracker } from "./useStoryTracker"; // <-- 1. IMPORT HOOK BẠN VỪA TẠO
 
@@ -37,6 +38,7 @@ export function DefaultView({
   // --- Giữ lại các State & Biến phục vụ riêng cho UI/Animation của DefaultView ---
   const [headerImage, setHeaderImage] = useState(story.image);
   const [storyTitleImage, setStoryTitleImage] = useState<"visible" | "hidden">("visible");
+  const titleBottom = useTitleBottom(story.storyTitle);
   // Type A: at most 4 interactive cards; answering the 4th shows the end card.
   const interactive = useInteractiveStory(story, { maxInteractives: 4 });
   // Choosing an interactive option only writes the story (unlimited, no store).
@@ -179,7 +181,7 @@ export function DefaultView({
         <motion.div className="fixed top-0 left-0 right-0 z-10 overflow-hidden" style={{ height: smoothHeight }}>
           <motion.img src={headerImage} alt={story.name} className="h-full w-full object-cover" style={{ scale }} />
           {CONFIGS.Layout.V10_Layout.isUse && (
-            <div className={clsx(styles.storyTitle_Wrap, styles[storyTitleImage])}>
+            <div className={clsx(styles.storyTitle_Wrap, styles[storyTitleImage])} style={{ bottom: titleBottom }}>
               <motion.img src={story.storyTitle} alt="" className={clsx(styles.storyTitle)} />
             </div>
           )}

@@ -179,3 +179,11 @@ Dev server `npm run dev`, rồi:
 - Build tất cả: `node automation/build-interactive.cjs --out 82 --version RC3_Playable_V82 --types A,B,C,D,L --formats 3,5` -> `build/82/<mạng>/RC3_Playable_V82_NN_Type?_..._interactive-format 1_the-cursed-blood QuangBMQuangBM.html` (80 file, 8 mạng).
 - Nguồn Type L trong repo cũ không có (V57 chỉ còn file HTML mẫu) nên view được dựng lại theo mẫu `RC3_V57_06_TypeL_HeaderBannerClipboard_5Chapters_the-cursed-blood`.
 - **Đóng gói theo mạng:** `google`, `mintegral`, `tiktok`, `facebook`, `mindwork` xuất **.zip** (có `index.html` ở gốc; tiktok thêm `config.json`), các mạng còn lại (`applovin`, `unity`, `ironsource`) xuất `.html`. Đổi bằng `--zip-networks google,mintegral,...` (rỗng = không zip). Writer zip: `automation/lib/zip.cjs` (không phụ thuộc thư viện).
+
+## 15. V83 - build từ CSV (ClipboardOnClick, không interactive) cho mọi mạng
+
+- Truyện `my-fiance-was-paid-to-love-me`, 5 type (A, B, C, D, **L**) x (5 chapter + Hook 3 chapter) = 10 dòng CSV x 8 mạng = 80 file.
+- Lệnh: `node automation/build-csv.cjs --csv "<file.csv>" --out 83` -> `build/83/<mạng>/<cột name của CSV>.html|zip` (tên file đổi `RC3_V83_` thành **`RC3_Playable_V83_`**; thêm `--keep-csv-name` để giữ nguyên tên CSV). Zip: google, mintegral, tiktok, facebook, mindwork (tiktok kèm `config.json`); html: applovin, unity, ironsource.
+- `--only 1,5,10` build một vài dòng, `--type L` chỉ một type, `--prepare-only` chỉ nạp dữ liệu truyện (dòng đầu) để chạy `npm run dev` (khôi phục: `git checkout -- src/data`).
+- Ảnh đổi sang JPG tối ưu (`automation/optimize-interactive-assets.py <slug>` tạo `optimized/<slug>-{cover,baner,custom,header}.jpg`), mỗi file ~2,6 MB. Tắt lớp interactive bằng stub (`interactiveData.ts` rỗng). Type L cần `src/assets/cover/<slug>-header.png`.
+- Sửa lỗi cụt tên truyện trên điện thoại (Type A/B/C): `src/components/useTitleBottom.ts` đo khoảng trong suốt ở đáy `<slug>-text.png` và nâng tên lên vừa đủ; ảnh không có kênh trong suốt (The Cursed Blood) giữ nguyên -60px.
