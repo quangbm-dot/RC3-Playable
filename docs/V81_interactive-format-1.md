@@ -187,3 +187,10 @@ Dev server `npm run dev`, rồi:
 - `--only 1,5,10` build một vài dòng, `--type L` chỉ một type, `--prepare-only` chỉ nạp dữ liệu truyện (dòng đầu) để chạy `npm run dev` (khôi phục: `git checkout -- src/data`).
 - Ảnh đổi sang JPG tối ưu (`automation/optimize-interactive-assets.py <slug>` tạo `optimized/<slug>-{cover,baner,custom,header}.jpg`), mỗi file ~2,6 MB. Tắt lớp interactive bằng stub (`interactiveData.ts` rỗng). Type L cần `src/assets/cover/<slug>-header.png`.
 - Sửa lỗi cụt tên truyện trên điện thoại (Type A/B/C): `src/components/useTitleBottom.ts` đo khoảng trong suốt ở đáy `<slug>-text.png` và nâng tên lên vừa đủ; ảnh không có kênh trong suốt (The Cursed Blood) giữ nguyên -60px.
+
+## 16. V84 + V85 - build từ một CSV có nhiều truyện
+
+- CSV `...clipboard-V84-85.csv`: V84 = `my-twin-sister-stole-my-future`, V85 = `the-omega-he-left-behind`; mỗi truyện 10 dòng (A, B, C, D, L x 5 chapter / Hook 3 chapter) -> 160 file.
+- `node automation/build-csv.cjs --csv "<file.csv>"`: `--out` mặc định `auto` = số version trong cột `name`, nên V84 ra `build/84/<mạng>/`, V85 ra `build/85/<mạng>/`. `--out <n>` ép một folder.
+- Chạy `python automation/optimize-interactive-assets.py <slug>` cho từng truyện mới trước khi build (tạo ảnh JPG nhẹ + header Type L).
+- CSV ghi `V84_010_` / `V85_010_` ở dòng thứ 10: script tự sửa thành `10` (`fileName()` trong `build-csv.cjs`).

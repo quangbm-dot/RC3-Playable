@@ -6,7 +6,7 @@
  *
  *   build/<out>/<network>/<name>.html|zip      (name = the CSV `name` column)
  *
- *   node automation/build-csv.cjs --csv "<file.csv>" [--out 83] [--networks a,b,c] [--zip-networks a,b]
+ *   node automation/build-csv.cjs --csv "<file.csv>" [--out auto|<n>] [--networks a,b,c] [--zip-networks a,b]
  *                                 [--type A|B|C|D|L] [--only <row numbers 1,3,5>]
  *                                 [--prepare-only]   (write the story data for the FIRST selected row and stop: for `npm run dev`;
  *                                                     restore afterwards with git checkout -- src/data)
@@ -34,7 +34,17 @@ const TYPES = ['A', 'B', 'C', 'D', 'L'];
 
 /** CSV names start with RC3_V83_...; the delivered files are named RC3_Playable_V83_... (use --keep-csv-name to disable). */
 function fileName(name) {
-    return process.argv.includes('--keep-csv-name') ? name : name.replace(/^RC3_V(\d+)_/, 'RC3_Playable_V$1_');
+    if (process.argv.includes('--keep-csv-name')) return name;
+    return name
+        .replace(/^RC3_V(\d+)_/, 'RC3_Playable_V$1_')
+        .replace(/^(RC3_Playable_V\d+_)0(\d\d)_/, '$1$2_'); // typo guard: V84_010_ -> V84_10_
+}
+
+/** Output folder: --out <n> forces one folder; default `auto` = the version number inside the row name (V84 -> build/84). */
+function outFolder(row, forced) {
+    if (forced && forced !== 'auto') return forced;
+    const m = String(row.name).match(/_V(\d+)_/);
+    return m ? m[1] : 'out';
 }
 
 function arg(name, fallback) {
@@ -89,7 +99,7 @@ function swapOptimized(content, slug) {
 async function main() {
     const csv = arg('csv');
     if (!csv) throw new Error('--csv <file> is required');
-    const out = arg('out', '83');
+    const outArg = arg('out', 'auto');
     const networks = arg('networks', DEFAULT_NETWORKS).split(',').map((s) => s.trim()).filter(Boolean);
     const zipNetworks = new Set(arg('zip-networks', DEFAULT_ZIP_NETWORKS).split(',').map((s) => s.trim()).filter(Boolean));
     const onlyType = arg('type', null);
@@ -99,14 +109,16 @@ async function main() {
     const selected = rows.filter((r) => TYPES.includes(r.type) && (!onlyType || r.type === onlyType) && (!only || only.has(r.__n)));
     if (!selected.length) throw new Error('No row to build');
 
-    const outRoot = path.join(BUILD_DIR, out);
-    fs.mkdirSync(outRoot, { recursive: true });
     const produced = [];
+    const outRoots = new Set();
 
     for (const row of selected) {
         const { headers, bodies } = parseChapters(row.contenteachchapterx, row.contenteachchaptery);
         if (!headers.length) throw new Error(`Row ${row.__n}: both chapter columns are empty`);
-        console.log(`\n=== [${row.__n}/${rows.length}] ${row.name}  (Type ${row.type}, ${headers.length} chapters)`);
+        const outRoot = path.join(BUILD_DIR, outFolder(row, outArg));
+        fs.mkdirSync(outRoot, { recursive: true });
+        outRoots.add(outRoot);
+        console.log(`\n=== [${row.__n}/${rows.length}] ${fileName(row.name)}  (Type ${row.type}, ${headers.length} chapters) -> ${path.relative(PROJECT_ROOT, outRoot)}`);
 
         await validateAssets({ projectRoot: PROJECT_ROOT, slug: row.slug, type: row.type });
         await setPlayableType({ projectRoot: PROJECT_ROOT, type: row.type });
@@ -151,9 +163,11 @@ async function main() {
         console.log(`    -> ${networks.length} networks`);
     }
 
-    console.log(`\nDone: ${produced.length} files in ${outRoot}`);
-    for (const n of networks) {
-        console.log(` - ${n}: ${produced.filter((p) => p.includes(`${path.sep}${n}${path.sep}`)).length} files`);
+    console.log(`\nDone: ${produced.length} files in ${[...outRoots].join(', ')}`);
+    for (const root of outRoots) {
+        for (const n of networks) {
+            console.log(` - ${path.basename(root)}/${n}: ${produced.filter((p) => p.startsWith(path.join(root, n))).length} files`);
+        }
     }
 }
 

@@ -1,6 +1,10 @@
 // @media (orientation: landscape) {
     .container {
         background-color:#000000;
+        // never wider than the screen (a nowrap child must not stretch the whole page on narrow phones)
+        width: 100%;
+        min-width: 0;
+        max-width: 100vw;
     }
 
     .wrapper {
