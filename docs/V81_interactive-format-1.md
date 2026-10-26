@@ -194,3 +194,9 @@ Dev server `npm run dev`, rồi:
 - `node automation/build-csv.cjs --csv "<file.csv>"`: `--out` mặc định `auto` = số version trong cột `name`, nên V84 ra `build/84/<mạng>/`, V85 ra `build/85/<mạng>/`. `--out <n>` ép một folder.
 - Chạy `python automation/optimize-interactive-assets.py <slug>` cho từng truyện mới trước khi build (tạo ảnh JPG nhẹ + header Type L).
 - CSV ghi `V84_010_` / `V85_010_` ở dòng thứ 10: script tự sửa thành `10` (`fileName()` trong `build-csv.cjs`).
+
+## 17. V86 + V87 - build từ CSV (2 truyện)
+
+- CSV `...clipboard-V86-87.csv`: V86 = `the-child-my-wife-buried-in-lies`, V87 = `the-heiress-they-kept-prisoner`; mỗi truyện 10 dòng (A, B, C, D, L x 5 chapter / Hook 3 chapter) -> 160 file, `build/86/<mạng>/` và `build/87/<mạng>/`.
+- Quy trình giống mục 16: `python automation/optimize-interactive-assets.py <slug>` cho từng truyện, rồi `node automation/build-csv.cjs --csv "<file.csv>"`.
+- Bản này đã có bản sửa Type D cho màn hình hẹp (`min-width` của body bỏ, `StorySelection`/`ReaderAppView` không cho trang rộng hơn màn hình).
