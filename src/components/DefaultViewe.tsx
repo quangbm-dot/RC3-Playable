@@ -46,7 +46,7 @@ export function DefaultView({
     interactive.pick(node.id, optionId);
   };
   // The other options of a decided card are locked: tapping one opens the store (CTA).
-  const handleLockedTap = () => handleCallToAction();
+  const handleLockedTap = () => handleCallToAction("locked_option");
   const { scrollY } = useScroll();
 
   let wrapperClassList: string = "";
@@ -248,7 +248,7 @@ export function DefaultView({
         ))}
       </motion.div>
 
-      <EndCard show={interactive.ended} onCta={handleCallToAction} />
+      <EndCard show={interactive.ended} onCta={() => handleCallToAction("end_card")} />
 
       {/* ===== CTA Button ===== */}
       <motion.div className={clsx(styles.CTA_Button, "fixed bottom-0 left-0 right-0 z-10 text-center bg-gradient-to-t", CTAButtonOverlay)}>

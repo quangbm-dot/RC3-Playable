@@ -58,7 +58,9 @@ function run(cmd, args, label) {
 }
 
 async function main() {
-    const out = arg('out', '81');
+    // folder name under build/: `--out V82` (a bare number like `82` becomes `V82`)
+    const outRaw = arg('out', 'V81');
+    const out = /^\d+$/.test(outRaw) ? `V${outRaw}` : outRaw;
     const tag = arg('tag', 'interactive-format 1');
     const version = arg('version', 'RC3_Playable_V81');
     const slug = arg('slug', 'the-cursed-blood');

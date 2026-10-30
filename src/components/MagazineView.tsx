@@ -58,7 +58,7 @@ export function MagazineView({
     interactive.pick(node.id, optionId);
   };
   // The other options of a decided card are locked: tapping one opens the store (CTA).
-  const handleLockedTap = () => handleCallToAction();
+  const handleLockedTap = () => handleCallToAction("locked_option");
 
   const [headerImage, setHeaderImage] = useState(story.image);
   const [storyTitleImage, setStoryTitleImage] = useState<"visible" | "hidden">("visible");
@@ -360,7 +360,7 @@ export function MagazineView({
         })}
       </motion.div>
 
-      <EndCard show={interactive.ended} onCta={handleCallToAction} />
+      <EndCard show={interactive.ended} onCta={() => handleCallToAction("end_card")} />
 
       {/* ===== CTA Button ===== */}
       <motion.div

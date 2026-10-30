@@ -33,7 +33,7 @@ export function HeaderBannerView({ story, onCallToAction }: HeaderBannerViewProp
     interactive.pick(node.id, optionId);
   };
   // The other options of a decided card are locked: tapping one opens the store (CTA).
-  const handleLockedTap = () => handleCallToAction();
+  const handleLockedTap = () => handleCallToAction("locked_option");
 
   // Shrink the fixed banner to a slim strip once the reader scrolls, so it never hides the card.
   const [compact, setCompact] = useState(false);
@@ -135,7 +135,7 @@ export function HeaderBannerView({ story, onCallToAction }: HeaderBannerViewProp
         ))}
       </div>
 
-      <EndCard show={interactive.ended} onCta={handleCallToAction} buttonStyle="pink" />
+      <EndCard show={interactive.ended} onCta={() => handleCallToAction("end_card")} buttonStyle="pink" />
 
       {/* ===== Pink pill CTA ===== */}
       <div className={styles.ctaWrap}>

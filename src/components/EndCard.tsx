@@ -1,5 +1,6 @@
 import { useEffect, useState } from "react";
 import clsx from "clsx";
+import { trackEvent } from "../data/trackEvent";
 import icon from "../assets/interactive/optimized/endcard-icon.png";
 import styles from "./EndCard.module.scss";
 
@@ -47,6 +48,7 @@ export function EndCard({
   // (Not via overflow:hidden on html/body - that makes the page behind jump back to the top.)
   useEffect(() => {
     if (!visible) return;
+    trackEvent("endcard_shown");
 
     const block = (e: Event) => e.preventDefault();
     const blockKeys = (e: KeyboardEvent) => {

@@ -2,7 +2,7 @@
 
 Nhánh git: `V81_interrative` (giữ nguyên chính tả) · tag: `interactive-format-1` (trỏ vào bản đầu, chưa cập nhật theo các commit sau).
 Tên file build: `RC3_Playable_V81_<NN>_Type<A-D>_<Hook3Chapters|5Chapters>_interactive-format 1_<slug> QuangBMQuangBM.html` (3 chapter đặt tên `Hook3Chapters` theo quy ước cũ).
-Thư mục output: `build/81/<mạng>/<tên file>.html` — chia theo mạng quảng cáo (mặc định `applovin, unity, google, ironsource, mindwork, tiktok, mintegral, facebook`). Vite build **1 lần mỗi type/format**, sau đó `build-inline.cjs <mạng>` cho từng mạng.
+Thư mục output: `build/V81/<mạng>/<tên file>.html` — chia theo mạng quảng cáo (mặc định `applovin, unity, google, ironsource, mindwork, tiktok, mintegral, facebook`). Vite build **1 lần mỗi type/format**, sau đó `build-inline.cjs <mạng>` cho từng mạng.
 
 > File này là "bộ nhớ" của V81. Khi cần làm interactive cho truyện khác, đọc mục **5. Áp dụng cho truyện mới**.
 
@@ -167,23 +167,23 @@ Dev server `npm run dev`, rồi:
 - **End card:** chữ ngắt dòng cố định bằng `
 ` (PC và phone giống nhau): headline `His heartbeat is / already in your wrist.`, sub `A year of silence. One ultimatum. / Read what Cole does next.`; nút KEEP READING! **cùng cỡ nút CONTINUE READING** (rộng hết cột, `text-xl` / `sm:text-4xl`); lớp phủ nhẹ để chữ truyện phía trên vẫn thấy mờ.
 - **Khung blur sau card chưa chọn** giới hạn **`14vh`** (`.teaser` trong `ChoiceCard.module.scss`; các đoạn blur được gom vào 1 hộp, cắt + mờ dần) để card + header luôn nằm trong màn hình khi kéo hết cỡ. Chỉnh số này nếu cần ngắn/dài hơn.
-- **Build:** `node automation/build-interactive.cjs --out 81 --types A,B,C,D --formats 3,5` → `build/81/<mạng>/RC3_Playable_V81_0N_Type?_…html` (01–04 Hook3, 05–08 5 chapter). Tag git `V81` đặt ở commit cuối của đợt này.
+- **Build:** `node automation/build-interactive.cjs --out V81 --types A,B,C,D --formats 3,5` → `build/V81/<mạng>/RC3_Playable_V81_0N_Type?_…html` (01–04 Hook3, 05–08 5 chapter). Tag git `V81` đặt ở commit cuối của đợt này.
 
-## 14. V82 - thêm **Type L** (Header Banner) + build ra `build/82`
+## 14. V82 - thêm **Type L** (Header Banner) + build ra `build/V82`
 
 - **Type L** = `HeaderBannerView.tsx` (+ `.module.scss`): banner cố định trên cùng (ảnh `<slug>-header.png` 2400x975 -> `optimized/<slug>-header.jpg` 1000x406, logo lockup RedChapters + "Stories Novels" `src/assets/interactive/brand-logo.png` đè góc trái dưới, **không bị lớp mờ**), trang đọc nền trắng, nút hồng **Keep Reading** (viên thuốc, `#ff5fa2 -> #ec407a`) cố định đáy.
 - Khi cuộn, banner **thu thấp 20%** (giữ nguyên ảnh, hai bên lấp nền đen, cạnh ảnh mờ dần) để không che card. Tham số: `--banner-h-compact` trong `HeaderBannerView.module.scss`.
 - Interactive giống A-D: tối đa 4 card, end card sau card thứ 4 (nút hồng `buttonStyle="pink"`), khung blur 14vh, không ảnh header trong box. Theme box `L` (nền xanh đêm, nhấn hồng) trong `ChoiceCard.module.scss`.
 - Dữ liệu ảnh header sinh bởi `prepare-interactive.cjs` -> `src/data/headerBanner.ts` (fallback: banner `-baner.jpg` nếu không có `-header.png`). `automation/optimize-interactive-assets.py` tạo `-header.jpg`.
 - Tên file: A-D vẫn 01-08 + `interactive-format 1`; **Type L tách riêng: 01 (Hook3) / 02 (5 chapter) + `interactive-format L`**, ví dụ `RC3_Playable_V82_01_TypeL_Hook3Chapters_interactive-format L_the-cursed-blood QuangBMQuangBM.html`.
-- Build tất cả: `node automation/build-interactive.cjs --out 82 --version RC3_Playable_V82 --types A,B,C,D,L --formats 3,5` -> `build/82/<mạng>/RC3_Playable_V82_NN_Type?_..._interactive-format 1_the-cursed-blood QuangBMQuangBM.html` (80 file, 8 mạng).
+- Build tất cả: `node automation/build-interactive.cjs --out V82 --version RC3_Playable_V82 --types A,B,C,D,L --formats 3,5` -> `build/V82/<mạng>/RC3_Playable_V82_NN_Type?_..._interactive-format 1_the-cursed-blood QuangBMQuangBM.html` (80 file, 8 mạng).
 - Nguồn Type L trong repo cũ không có (V57 chỉ còn file HTML mẫu) nên view được dựng lại theo mẫu `RC3_V57_06_TypeL_HeaderBannerClipboard_5Chapters_the-cursed-blood`.
 - **Đóng gói theo mạng:** `google`, `mintegral`, `tiktok`, `facebook`, `mindwork` xuất **.zip** (có `index.html` ở gốc; tiktok thêm `config.json`), các mạng còn lại (`applovin`, `unity`, `ironsource`) xuất `.html`. Đổi bằng `--zip-networks google,mintegral,...` (rỗng = không zip). Writer zip: `automation/lib/zip.cjs` (không phụ thuộc thư viện).
 
 ## 15. V83 - build từ CSV (ClipboardOnClick, không interactive) cho mọi mạng
 
 - Truyện `my-fiance-was-paid-to-love-me`, 5 type (A, B, C, D, **L**) x (5 chapter + Hook 3 chapter) = 10 dòng CSV x 8 mạng = 80 file.
-- Lệnh: `node automation/build-csv.cjs --csv "<file.csv>" --out 83` -> `build/83/<mạng>/<cột name của CSV>.html|zip` (tên file đổi `RC3_V83_` thành **`RC3_Playable_V83_`**; thêm `--keep-csv-name` để giữ nguyên tên CSV). Zip: google, mintegral, tiktok, facebook, mindwork (tiktok kèm `config.json`); html: applovin, unity, ironsource.
+- Lệnh: `node automation/build-csv.cjs --csv "<file.csv>" --out V83` -> `build/V83/<mạng>/<cột name của CSV>.html|zip` (tên file đổi `RC3_V83_` thành **`RC3_Playable_V83_`**; thêm `--keep-csv-name` để giữ nguyên tên CSV). Zip: google, mintegral, tiktok, facebook, mindwork (tiktok kèm `config.json`); html: applovin, unity, ironsource.
 - `--only 1,5,10` build một vài dòng, `--type L` chỉ một type, `--prepare-only` chỉ nạp dữ liệu truyện (dòng đầu) để chạy `npm run dev` (khôi phục: `git checkout -- src/data`).
 - Ảnh đổi sang JPG tối ưu (`automation/optimize-interactive-assets.py <slug>` tạo `optimized/<slug>-{cover,baner,custom,header}.jpg`), mỗi file ~2,6 MB. Tắt lớp interactive bằng stub (`interactiveData.ts` rỗng). Type L cần `src/assets/cover/<slug>-header.png`.
 - Sửa lỗi cụt tên truyện trên điện thoại (Type A/B/C): `src/components/useTitleBottom.ts` đo khoảng trong suốt ở đáy `<slug>-text.png` và nâng tên lên vừa đủ; ảnh không có kênh trong suốt (The Cursed Blood) giữ nguyên -60px.
@@ -191,12 +191,26 @@ Dev server `npm run dev`, rồi:
 ## 16. V84 + V85 - build từ một CSV có nhiều truyện
 
 - CSV `...clipboard-V84-85.csv`: V84 = `my-twin-sister-stole-my-future`, V85 = `the-omega-he-left-behind`; mỗi truyện 10 dòng (A, B, C, D, L x 5 chapter / Hook 3 chapter) -> 160 file.
-- `node automation/build-csv.cjs --csv "<file.csv>"`: `--out` mặc định `auto` = số version trong cột `name`, nên V84 ra `build/84/<mạng>/`, V85 ra `build/85/<mạng>/`. `--out <n>` ép một folder.
+- `node automation/build-csv.cjs --csv "<file.csv>"`: `--out` mặc định `auto` = số version trong cột `name`, nên V84 ra `build/V84/<mạng>/`, V85 ra `build/V85/<mạng>/`. `--out <n>` ép một folder.
 - Chạy `python automation/optimize-interactive-assets.py <slug>` cho từng truyện mới trước khi build (tạo ảnh JPG nhẹ + header Type L).
 - CSV ghi `V84_010_` / `V85_010_` ở dòng thứ 10: script tự sửa thành `10` (`fileName()` trong `build-csv.cjs`).
 
 ## 17. V86 + V87 - build từ CSV (2 truyện)
 
-- CSV `...clipboard-V86-87.csv`: V86 = `the-child-my-wife-buried-in-lies`, V87 = `the-heiress-they-kept-prisoner`; mỗi truyện 10 dòng (A, B, C, D, L x 5 chapter / Hook 3 chapter) -> 160 file, `build/86/<mạng>/` và `build/87/<mạng>/`.
+- CSV `...clipboard-V86-87.csv`: V86 = `the-child-my-wife-buried-in-lies`, V87 = `the-heiress-they-kept-prisoner`; mỗi truyện 10 dòng (A, B, C, D, L x 5 chapter / Hook 3 chapter) -> 160 file, `build/V86/<mạng>/` và `build/V87/<mạng>/`.
 - Quy trình giống mục 16: `python automation/optimize-interactive-assets.py <slug>` cho từng truyện, rồi `node automation/build-csv.cjs --csv "<file.csv>"`.
 - Bản này đã có bản sửa Type D cho màn hình hẹp (`min-width` của body bỏ, `StorySelection`/`ReaderAppView` không cho trang rộng hơn màn hình).
+
+- **Tên folder build** (từ V83 trở đi): `build/V<số>/<mạng>/` (V28...V88); file cũ loose trong `build/` đã được chia vào `build/V<số>/`, bản nháp/backup vào `build/_old/`.
+
+## 18. V88 + V89 - event tracking (mọi Type A/B/C/D/L)
+
+- Code: `src/data/trackEvent.ts` (hàm `trackEvent(name, params)`), `src/components/useReadingEvents.ts` (đo đọc), gọi từ `useStoryTracker` (nên mọi view đều có) + `cta_click` ở `handleCallToAction(source)`.
+- **Đầu ra:** mỗi event vào `window.__playableEvents` (QA gõ ở console), bắn DOM event `playable:event`, và gọi `window.playableTrack(name, params, event)` nếu trang định nghĩa. **Mặc định không gửi đi đâu**; muốn gửi tới endpoint/GA thì định nghĩa `window.playableTrack` (hoặc chèn qua plugin của mạng). `CONFIGS.Dev.isDebug` bật thì log console.
+- **% đọc** = vị trí đáy màn hình trong truyện: 0% = đầu chương 1, 100% = cuối chương cuối (bản Hook = 3 chương, bản full = 5 chương); không tính phần đệm trống và nút CTA.
+- Tham số chung mỗi event: `story` (slug), `type` (A/B/C/D/L), `chapters` (3 hoặc 5), `format` (`hook3` | `full5`); `t` = ms từ lúc tải.
+- Events: `playable_ready`, `first_touch`, `chapter_view` (chapter, of, read_pct), `read_progress` (pct 10..100 mỗi 10%, một lần/mốc, kèm chapter), `skip_scroll` (cuộn quá 2 màn hình trong 1s: from_pct, to_pct), `time_10s/30s/60s`, `idle_5s` (tối đa 5 lần), `exit` (max_read_pct, max_chapter), `cta_click` (source = cta_button | sticky_button | search_bar | end_card | locked_option, read_pct, max_read_pct, chapter, copied).
+- Kiểm tra: `scratchpad/events_test.mjs` (mở trang, đọc, lướt nhanh, bấm CTA rồi in danh sách event).
+- **AppLovin** (`CONFIGS.Analytics.appLovinPlayableAnalytics`, mặc định bật): AppLovin KHÔNG nhận custom event, chỉ nhận tên có sẵn qua `window.ALPlayableAnalytics.trackEvent('<TÊN>')` (SDK của họ tự định nghĩa; code chỉ gọi khi có). Ánh xạ: `playable_ready` -> `DISPLAYED`; `first_touch` -> `CHALLENGE_STARTED`; đọc 25 / 50 / 75 % -> `CHALLENGE_PASS_25 / 50 / 75`; đọc tới cuối -> `CHALLENGE_SOLVED`; `endcard_shown` (bản có box interactive) -> `ENDCARD_SHOWN`; `cta_click` -> `CTA_CLICKED`. Mỗi event gửi một lần, không bao giờ gửi `CHALLENGE_FAILED`. Nguồn: https://support.applovin.com/en/app-discovery/creatives/playable-analytics-integration
+- **Lưu ý chính sách AppLovin:** họ khuyên KHÔNG dùng Playable Analytics cho playable không có "thử thách" (chỉ demo/đọc, không thắng/thua) và cho playable dưới 3 tương tác. Playable đọc truyện của mình thuộc loại đó; việc map % đọc thành CHALLENGE_PASS_* là cách dùng "mượn" ngữ nghĩa. Tắt bằng cách đặt cờ `false`.
+- Các mạng khác (TikTok, Mintegral, Mindwork, Unity, Google, Facebook, ironSource): chưa có tài liệu kênh event tùy ý nên chưa nối; event vẫn có ở `window.__playableEvents` / `playableTrack`.

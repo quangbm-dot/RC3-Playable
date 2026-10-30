@@ -40,7 +40,7 @@ export function LightView({
     interactive.pick(node.id, optionId);
   };
   // The other options of a decided card are locked: tapping one opens the store (CTA).
-  const handleLockedTap = () => handleCallToAction();
+  const handleLockedTap = () => handleCallToAction("locked_option");
 
   const [headerImage, setHeaderImage] = useState(story.image);
   const [storyTitleImage, setStoryTitleImage] = useState<"visible" | "hidden">("visible");
@@ -179,7 +179,7 @@ export function LightView({
         ))}
       </motion.div>
 
-      <EndCard show={interactive.ended} onCta={handleCallToAction} />
+      <EndCard show={interactive.ended} onCta={() => handleCallToAction("end_card")} />
 
       {/* ===== CTA Button ===== */}
       <motion.div className={clsx(styles.CTA_Button, "fixed bottom-0 left-0 right-0 z-10 text-center")} style={{ background: `linear-gradient(to top, ${BG_COLOR} 0%, rgba(255, 255, 255, 0.8) 60%, rgba(255, 255, 255, 0.1) 100%)` }}>

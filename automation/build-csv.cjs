@@ -40,11 +40,11 @@ function fileName(name) {
         .replace(/^(RC3_Playable_V\d+_)0(\d\d)_/, '$1$2_'); // typo guard: V84_010_ -> V84_10_
 }
 
-/** Output folder: --out <n> forces one folder; default `auto` = the version number inside the row name (V84 -> build/84). */
+/** Output folder: --out <n> forces one folder; default `auto` = the version number inside the row name (V84 -> build/V84). */
 function outFolder(row, forced) {
     if (forced && forced !== 'auto') return forced;
     const m = String(row.name).match(/_V(\d+)_/);
-    return m ? m[1] : 'out';
+    return m ? `V${m[1]}` : 'out';
 }
 
 function arg(name, fallback) {

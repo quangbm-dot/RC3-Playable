@@ -1,5 +1,7 @@
 import { useState, useMemo, useRef, useEffect, useCallback } from "react";
 import type { Story } from "../types";
+import { trackEvent } from "../data/trackEvent";
+import { useReadingEvents } from "./useReadingEvents";
 
 // Hàm helper chuyển đổi số La Mã
 function toRoman(num: number): string {
@@ -66,6 +68,10 @@ export function useStoryTracker(story: Story, onCallToAction: () => void) {
       };
     });
   }, [story]);
+
+  // --- Reading events (read %, chapter_view, skip, time, idle, exit) for a story of 3 or 5 chapters ---
+  const storySlug = String((story as unknown as { storyDataInApp?: string[] }).storyDataInApp?.[0] ?? story.name ?? "").split(":")[0];
+  const readingNow = useReadingEvents({ story: storySlug, chapterRefs, totalChapters: chapters.length });
 
   // --- 2. Lắng nghe vị trí Scroll ---
   useEffect(() => {
@@ -190,15 +196,24 @@ export function useStoryTracker(story: Story, onCallToAction: () => void) {
   //   };
   // }, [handleUserInteraction]);
 
-  const handleCallToAction = () => {
+  // `source` says which control was tapped: "cta_button" (default), "end_card", "locked_option", ...
+  // (React passes the click event as first argument when used directly as onClick: that counts as the default)
+  const handleCallToAction = (source?: unknown) => {
     const textToCopy = codeToCopyRef.current;
+    let copied = false;
     if (textToCopy) {
       const success = copySilentlyFallbackSync(textToCopy);
       if (success) {
+        copied = true;
         setConfirmedCode(textToCopy);
         console.log("[Auto Copy] Success:", textToCopy);
       }
     }
+    trackEvent("cta_click", {
+      source: typeof source === "string" ? source : "cta_button",
+      ...readingNow(),
+      copied,
+    });
     onCallToAction();
   };
 

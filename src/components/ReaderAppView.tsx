@@ -45,7 +45,7 @@ export function ReaderAppView({ story, onCallToAction }: ReaderAppViewProps) {
     interactive.pick(node.id, optionId);
   };
   // The other options of a decided card are locked: tapping one opens the store (CTA).
-  const handleLockedTap = () => handleCallToAction();
+  const handleLockedTap = () => handleCallToAction("locked_option");
   const { scrollY } = useScroll();
   const coverScale = useTransform(scrollY, [0, 300], [1, 1.08]);
   const coverY = useTransform(scrollY, [0, 300], [0, -30]);
@@ -103,7 +103,7 @@ export function ReaderAppView({ story, onCallToAction }: ReaderAppViewProps) {
       <div className={styles.topBar}>
         <button
           className={styles.searchBar}
-          onClick={handleCallToAction} // Dùng CTA của hook
+          onClick={() => handleCallToAction("search_bar")} // Dùng CTA của hook
           aria-label="Search stories"
         >
           <span className={styles.searchIcon}>🔍</span>
@@ -247,13 +247,13 @@ export function ReaderAppView({ story, onCallToAction }: ReaderAppViewProps) {
         )}
       </AnimatePresence>
 
-      <EndCard show={interactive.ended} onCta={handleCallToAction} />
+      <EndCard show={interactive.ended} onCta={() => handleCallToAction("end_card")} />
 
       {/* Sticky bottom CTA */}
       <div className={styles.stickyCtaWrap}>
         <motion.button
           className={styles.stickyCta}
-          onClick={handleCallToAction} // 4. GỌI HÀM CTA CỦA HOOK
+          onClick={() => handleCallToAction("sticky_button")} // 4. GỌI HÀM CTA CỦA HOOK
           whileTap={{ scale: 0.96 }}
         >
           <span className={styles.ctaIcon}>📖</span>

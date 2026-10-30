@@ -79,4 +79,15 @@ export class CONFIGS {
     static Interactive = {
         showBoxImages: false,
     }
+
+    /**
+     * Event tracking (src/data/trackEvent.ts).
+     * @param appLovinPlayableAnalytics true = also report the reading funnel to AppLovin through its predefined
+     *        ALPlayableAnalytics events (DISPLAYED, CHALLENGE_STARTED, CHALLENGE_PASS_25/50/75, CHALLENGE_SOLVED,
+     *        ENDCARD_SHOWN, CTA_CLICKED). AppLovin has no custom events and only calls it when its SDK defines
+     *        window.ALPlayableAnalytics, so other networks are unaffected.
+     */
+    static Analytics = {
+        appLovinPlayableAnalytics: true,
+    }
 }
