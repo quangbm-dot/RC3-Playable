@@ -214,3 +214,9 @@ Dev server `npm run dev`, rồi:
 - **AppLovin** (`CONFIGS.Analytics.appLovinPlayableAnalytics`, mặc định bật): AppLovin KHÔNG nhận custom event, chỉ nhận tên có sẵn qua `window.ALPlayableAnalytics.trackEvent('<TÊN>')` (SDK của họ tự định nghĩa; code chỉ gọi khi có). Ánh xạ: `playable_ready` -> `DISPLAYED`; `first_touch` -> `CHALLENGE_STARTED`; đọc 25 / 50 / 75 % -> `CHALLENGE_PASS_25 / 50 / 75`; đọc tới cuối -> `CHALLENGE_SOLVED`; `endcard_shown` (bản có box interactive) -> `ENDCARD_SHOWN`; `cta_click` -> `CTA_CLICKED`. Mỗi event gửi một lần, không bao giờ gửi `CHALLENGE_FAILED`. Nguồn: https://support.applovin.com/en/app-discovery/creatives/playable-analytics-integration
 - **Lưu ý chính sách AppLovin:** họ khuyên KHÔNG dùng Playable Analytics cho playable không có "thử thách" (chỉ demo/đọc, không thắng/thua) và cho playable dưới 3 tương tác. Playable đọc truyện của mình thuộc loại đó; việc map % đọc thành CHALLENGE_PASS_* là cách dùng "mượn" ngữ nghĩa. Tắt bằng cách đặt cờ `false`.
 - Các mạng khác (TikTok, Mintegral, Mindwork, Unity, Google, Facebook, ironSource): chưa có tài liệu kênh event tùy ý nên chưa nối; event vẫn có ở `window.__playableEvents` / `playableTrack`.
+
+## 19. V91 - build từ CSV (the-blind-surrogate)
+
+- CSV `...clipboard-V91.csv`: 1 truyện `the-blind-surrogate`, 10 dòng (A, B, C, D, L x 5 chapter / Hook 3 chapter) -> 80 file trong `build/V91/<mạng>/`.
+- Quy trình: kiểm tra ảnh đúng tên truyện (header / baner / text) -> `python automation/optimize-interactive-assets.py <slug>` -> `node automation/build-csv.cjs --csv "<file.csv>"`.
+- Có sẵn event tracking (mục 18), bản sửa Type D màn hình hẹp, bản sửa cụt tên truyện.
