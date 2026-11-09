@@ -15,13 +15,14 @@ import { WhisperView } from "./WhisperView";
 import { SearchCardView } from "./SearchCardView";
 import { HeaderBannerView } from "./HeaderBannerView";
 import { BrandHeadView } from "./BrandHeadView";
+import { AppBarView } from "./AppBarView";
 
 interface StoryViewProps {
   data: AppData;
   story: Story;
   onBack: () => void;
   onCallToAction: () => void;
-  typeOverride?: 'A' | 'B' | 'C' | 'D' | 'E' | 'F' | 'G' | 'H' | 'I' | 'K' | 'L' | 'M';
+  typeOverride?: 'A' | 'B' | 'C' | 'D' | 'E' | 'F' | 'G' | 'H' | 'I' | 'K' | 'L' | 'M' | 'N';
 }
 
 export function StoryView({
@@ -71,6 +72,9 @@ export function StoryView({
   }
   if (type === "M") {
     return <BrandHeadView data={data} story={story} onBack={onBack} onCallToAction={onCallToAction} />;
+  }
+  if (type === "N") {
+    return <AppBarView data={data} story={story} onBack={onBack} onCallToAction={onCallToAction} />;
   }
   return <DefaultView data={data} story={story} onBack={onBack} onCallToAction={onCallToAction} />;
 }

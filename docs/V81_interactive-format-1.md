@@ -237,3 +237,13 @@ Dev server `npm run dev`, rồi:
   - V44_31 là bản Type K trong build V44: dùng dòng Highlight 5 chapter của `the-wife-isnt-me` (dòng `V43_13` trong `rc2_creative_playable_V44.csv`).
   - V31_01 và V35_05 là bản 3 chapter -> `Hook3Chapters`. V53_05 là bản Rewrite một khối (không có tiêu đề chapter) -> `Rewrite`.
   - Ảnh `the-wife-he-lost`, `the-cull-order`, `the-betrayers-love-song` chép lại từ `D:\Quang\Works\RC3\Book\<slug>\Done\` (project chỉ còn `-header.png`), rồi `optimize-interactive-assets.py <slug>`.
+
+## 22. Type N (AppBarView) + V95
+
+- Type N = giao diện theo mẫu `Dreame - Read Best Romance` (playable AppLovin do user cung cấp), dùng icon/tên **RedChapters**: thanh app xám dính trên cùng (icon + tên + "Read the full story" + nút **Install**), tên truyện dính ngay dưới, cover vuông, chữ truyện sans-serif lớn, nút gradient to "What happens next? Click here to continue reading" cố định ở đáy (pulse). Kích thước theo `--w = min(100vw, 480px)` như mẫu (đơn vị vw).
+- Desktop (>= 740px): thanh xám tràn hết chiều ngang (nền đổ bằng `box-shadow` 100vmax + `clip-path`, vì khung cha co theo nội dung), cột đọc 720px, cover 16:10.
+- Không interactive. Tracking như các type khác: nút Install = `cta_click` source `sticky_button`, nút dưới = `cta_button`; cả hai chạy `handleCallToAction` -> `openLinkApp()`.
+- Bỏ khác mẫu: không `text-transform: capitalize` cho chữ truyện; màu nút đỏ-hồng thay vì tím-hồng; tiêu đề chapter lấy từ truyện (mẫu có câu hook riêng).
+- Dùng: dòng CSV `type = N` -> `node automation/build-csv.cjs --csv "<file>.csv"`.
+- **V95** (`...clipboard-V95.csv`, 11 dòng type N, 8 mạng -> `build/V95/<mạng>/`, 88 file): cùng danh sách V94 (V68_01, V57_06, V34_02, V50_01, V50_10, V31_01, V42_02, V41_03, V44_31, V53_05, V35_05), đánh số lại 01..11, hậu tố `Clone V<gốc>_<nn>`. Bỏ V41_01 / V41_02 vì giống hệt V41_03 (Axon chặn trùng file).
+- Sửa kèm cho Type M (màn ngang): hero có `margin-top` nhưng head `position: fixed` nên margin đó dồn ra ngoài, trang bị đẩy xuống 24px và lộ nền tối `#242424` ở trên cùng. Sửa bằng `display: flow-root` cho `.app` (`BrandHeadView.module.scss`).
