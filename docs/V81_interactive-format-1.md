@@ -220,3 +220,9 @@ Dev server `npm run dev`, rồi:
 - CSV `...clipboard-V91.csv`: 1 truyện `the-blind-surrogate`, 10 dòng (A, B, C, D, L x 5 chapter / Hook 3 chapter) -> 80 file trong `build/V91/<mạng>/`.
 - Quy trình: kiểm tra ảnh đúng tên truyện (header / baner / text) -> `python automation/optimize-interactive-assets.py <slug>` -> `node automation/build-csv.cjs --csv "<file.csv>"`.
 - Có sẵn event tracking (mục 18), bản sửa Type D màn hình hẹp, bản sửa cụt tên truyện.
+
+## 20. V92 / V93 - build từ CSV (2 truyện)
+
+- CSV `...clipboard-V92-93.csv`: 20 dòng. V92 = `the-wife-he-kept-in-the-shadows`, V93 = `the-surgeon-he-divorced`; mỗi truyện 10 dòng (A, B, C, D, L x 5 chapter / Hook 3 chapter) -> 80 file mỗi version trong `build/V92/<mạng>/` và `build/V93/<mạng>/`.
+- Quy trình giống mục 19: kiểm tra ảnh header / baner / text đúng tên truyện -> `python automation/optimize-interactive-assets.py <slug>` (cho từng truyện) -> `node automation/build-csv.cjs --csv "<file.csv>"`.
+- Build script để lại `src/data/{configs,data,headerBanner,interactiveData}.ts` ở trạng thái của lần build cuối: chạy `git checkout -- src/data` trước khi commit.
