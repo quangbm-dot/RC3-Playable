@@ -1,6 +1,8 @@
 export interface Story {
   id: string;
   name: string;
+  /** Readable story title (from the slug), used by Type M. `name` stays empty on purpose. */
+  displayName?: string;
   image: string;
   customImage?: string;
   thumbImage?: string;

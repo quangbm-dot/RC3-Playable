@@ -226,3 +226,14 @@ Dev server `npm run dev`, rồi:
 - CSV `...clipboard-V92-93.csv`: 20 dòng. V92 = `the-wife-he-kept-in-the-shadows`, V93 = `the-surgeon-he-divorced`; mỗi truyện 10 dòng (A, B, C, D, L x 5 chapter / Hook 3 chapter) -> 80 file mỗi version trong `build/V92/<mạng>/` và `build/V93/<mạng>/`.
 - Quy trình giống mục 19: kiểm tra ảnh header / baner / text đúng tên truyện -> `python automation/optimize-interactive-assets.py <slug>` (cho từng truyện) -> `node automation/build-csv.cjs --csv "<file.csv>"`.
 - Build script để lại `src/data/{configs,data,headerBanner,interactiveData}.ts` ở trạng thái của lần build cuối: chạy `git checkout -- src/data` trước khi commit.
+
+## 21. Type M (BrandHeadView) + V94
+
+- Type M = giao diện đọc truyện theo mẫu `GoodNovel - Booktok, Stories` (playable AppLovin do user cung cấp), dùng icon/tên **RedChapters**, không dùng brand của mẫu: head dính trên cùng (icon + tên app + tên truyện), cover cắt vuông (không có dải chữ), chữ truyện font mặc định (serif) không in đậm/nghiêng/đỏ, nút hồng "Continue reading" + mũi tên đôi chỉ xuống (SVG) ở góc dưới phải. Màn ngang/desktop: chữ ở cột trái (10-50%), head + nút cố định bên phải (60-100%), cả trang vẫn cuộn bằng window.
+- Không có interactive card / end card. Vẫn có event tracking như A-D/L (`useStoryTracker` -> `useReadingEvents`, `cta_click` source `cta_button`) và phần AppLovin ALPlayableAnalytics.
+- Tên truyện: ưu tiên cột CSV `title` (giữ dấu nháy), thiếu thì lấy từ slug (`Story.displayName`, thêm trong `types.ts` + `AppData.ts` vì `Story.name` để trống có chủ ý).
+- Dùng: dòng CSV `type = M` -> `node automation/build-csv.cjs --csv "<file>.csv" [--type M]`. Dev: `node automation/build-csv.cjs --csv ... --prepare-only` rồi `npm run dev` (nút `M · Brand Head`); xong `git checkout -- src/data/data.ts src/data/interactiveData.ts src/data/headerBanner.ts` và đưa `playableType` trong `configs.ts` về `'A'`.
+- **V94** (`...clipboard-V94.csv`, 11 dòng type M, 8 mạng -> `build/V94/<mạng>/`, 88 file; số thứ tự 11 và 12 bỏ trống): lấy nội dung của V68_01, V57_06, V34_02, V50_01, V50_10, V31_01, V42_02, V41_03, V44_31, V53_05, V41_01, V41_02, V35_05, đánh số 01..13 theo thứ tự đó. V94_11 (V41_01) và V94_12 (V41_02) đã bỏ: ở Type M chúng giống hệt từng byte V94_08 (V41_03) nên Axon từ chối vì trùng file. Tên file có hậu tố `Clone V<gốc>_<nn>`, ví dụ `RC3_Playable_V94_09_ClipboardOnClick_TypeM_5Chapters_the-wife-isnt-me Clone V44_31 QuangBMQuangBM`.
+  - V44_31 là bản Type K trong build V44: dùng dòng Highlight 5 chapter của `the-wife-isnt-me` (dòng `V43_13` trong `rc2_creative_playable_V44.csv`).
+  - V31_01 và V35_05 là bản 3 chapter -> `Hook3Chapters`. V53_05 là bản Rewrite một khối (không có tiêu đề chapter) -> `Rewrite`.
+  - Ảnh `the-wife-he-lost`, `the-cull-order`, `the-betrayers-love-song` chép lại từ `D:\Quang\Works\RC3\Book\<slug>\Done\` (project chỉ còn `-header.png`), rồi `optimize-interactive-assets.py <slug>`.

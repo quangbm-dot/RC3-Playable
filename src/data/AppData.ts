@@ -11,6 +11,7 @@ export const Data_Ver7_01: AppData = {
         {
             id: '1',
             name: '',
+            displayName: CurrentStory.name,
             image: CurrentStory.image,
             customImage: CurrentStory.customImg,
             thumbImage: CurrentStory.thumbImg,
