@@ -11,7 +11,7 @@ import { CONFIGS } from "../data/configs";
 interface StorySelectionProps {
   data: AppData;
   onCallToAction: () => void;
-  typeOverride?: 'A' | 'B' | 'C' | 'D' | 'E' | 'F' | 'G' | 'H' | 'I' | 'K' | 'L' | 'M' | 'N';
+  typeOverride?: 'A' | 'B' | 'C' | 'D' | 'E' | 'F' | 'G' | 'H' | 'I' | 'K' | 'L' | 'M' | 'N' | 'O';
   selectedStoryIndex?: number;
   // darkMode: boolean;
   // onDarkModeToggle: () => void;

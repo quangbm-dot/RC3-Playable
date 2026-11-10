@@ -7,7 +7,7 @@
  *   build/<out>/<network>/<name>.html|zip      (name = the CSV `name` column)
  *
  *   node automation/build-csv.cjs --csv "<file.csv>" [--out auto|<n>] [--networks a,b,c] [--zip-networks a,b]
- *                                 [--type A|B|C|D|L|M|N] [--only <row numbers 1,3,5>]
+ *                                 [--type A|B|C|D|L|M|N|O] [--only <row numbers 1,3,5>]
  *                                 [--prepare-only]   (write the story data for the FIRST selected row and stop: for `npm run dev`;
  *                                                     restore afterwards with git checkout -- src/data)
  *
@@ -30,7 +30,7 @@ const BUILD_DIR = path.join(PROJECT_ROOT, 'build');
 const DEFAULT_NETWORKS = 'applovin,unity,google,ironsource,mindwork,tiktok,mintegral,facebook';
 const DEFAULT_ZIP_NETWORKS = 'google,mintegral,tiktok,facebook,mindwork';
 const TIKTOK_CONFIG = { playable_orientation: 0 };
-const TYPES = ['A', 'B', 'C', 'D', 'L', 'M', 'N'];
+const TYPES = ['A', 'B', 'C', 'D', 'L', 'M', 'N', 'O'];
 
 /** CSV names start with RC3_V83_...; the delivered files are named RC3_Playable_V83_... (use --keep-csv-name to disable). */
 function fileName(name) {

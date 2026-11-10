@@ -16,13 +16,14 @@ import { SearchCardView } from "./SearchCardView";
 import { HeaderBannerView } from "./HeaderBannerView";
 import { BrandHeadView } from "./BrandHeadView";
 import { AppBarView } from "./AppBarView";
+import { BlurHeadView } from "./BlurHeadView";
 
 interface StoryViewProps {
   data: AppData;
   story: Story;
   onBack: () => void;
   onCallToAction: () => void;
-  typeOverride?: 'A' | 'B' | 'C' | 'D' | 'E' | 'F' | 'G' | 'H' | 'I' | 'K' | 'L' | 'M' | 'N';
+  typeOverride?: 'A' | 'B' | 'C' | 'D' | 'E' | 'F' | 'G' | 'H' | 'I' | 'K' | 'L' | 'M' | 'N' | 'O';
 }
 
 export function StoryView({
@@ -72,6 +73,9 @@ export function StoryView({
   }
   if (type === "M") {
     return <BrandHeadView data={data} story={story} onBack={onBack} onCallToAction={onCallToAction} />;
+  }
+  if (type === "O") {
+    return <BlurHeadView data={data} story={story} onBack={onBack} onCallToAction={onCallToAction} />;
   }
   if (type === "N") {
     return <AppBarView data={data} story={story} onBack={onBack} onCallToAction={onCallToAction} />;

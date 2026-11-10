@@ -247,3 +247,9 @@ Dev server `npm run dev`, rồi:
 - Dùng: dòng CSV `type = N` -> `node automation/build-csv.cjs --csv "<file>.csv"`.
 - **V95** (`...clipboard-V95.csv`, 11 dòng type N, 8 mạng -> `build/V95/<mạng>/`, 88 file): cùng danh sách V94 (V68_01, V57_06, V34_02, V50_01, V50_10, V31_01, V42_02, V41_03, V44_31, V53_05, V35_05), đánh số lại 01..11, hậu tố `Clone V<gốc>_<nn>`. Bỏ V41_01 / V41_02 vì giống hệt V41_03 (Axon chặn trùng file).
 - Sửa kèm cho Type M (màn ngang): hero có `margin-top` nhưng head `position: fixed` nên margin đó dồn ra ngoài, trang bị đẩy xuống 24px và lộ nền tối `#242424` ở trên cùng. Sửa bằng `display: flow-root` cho `.app` (`BrandHeadView.module.scss`).
+
+## 23. Type O (BlurHeadView) + V96
+
+- `BlurHeadView.tsx` / `.module.scss` (mẫu BestNovel): header ảnh bìa làm mờ + bìa nhỏ + tên truyện + 3 chỉ số, tờ trắng bo góc chứa chữ Arial thường, nút đỏ `#E12121` "Continue" cố định đáy (vòng sáng + bàn tay, ảnh ở `src/assets/typeO/`), tracking `cta_button`. Desktop: cột 560px, header / nền trắng tràn mép màn hình.
+- Dùng: dòng CSV `type = O` -> `node automation/build-csv.cjs --csv "<file>.csv"`. Dev: `--prepare-only` (CSV type `A`, vì `prepare-dev` chưa nhận O) rồi đặt `playableType: 'O'` trong `configs.ts`; xong đưa về `'A'`.
+- **V96** (`...clipboard-V96.csv`, 11 dòng type O, 8 mạng -> `build/V96/<mạng>/`, 88 file): cùng danh sách V94/V95, số 01..11, hậu tố `Clone V<gốc>_<nn>`.
