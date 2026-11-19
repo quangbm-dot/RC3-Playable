@@ -253,3 +253,9 @@ Dev server `npm run dev`, rồi:
 - `BlurHeadView.tsx` / `.module.scss` (mẫu BestNovel): header ảnh bìa làm mờ + bìa nhỏ + tên truyện + 3 chỉ số, tờ trắng bo góc chứa chữ Arial thường, nút đỏ `#E12121` "Continue" cố định đáy (vòng sáng + bàn tay, ảnh ở `src/assets/typeO/`), tracking `cta_button`. Desktop: cột 560px, header / nền trắng tràn mép màn hình.
 - Dùng: dòng CSV `type = O` -> `node automation/build-csv.cjs --csv "<file>.csv"`. Dev: `--prepare-only` (CSV type `A`, vì `prepare-dev` chưa nhận O) rồi đặt `playableType: 'O'` trong `configs.ts`; xong đưa về `'A'`.
 - **V96** (`...clipboard-V96.csv`, 11 dòng type O, 8 mạng -> `build/V96/<mạng>/`, 88 file): cùng danh sách V94/V95, số 01..11, hậu tố `Clone V<gốc>_<nn>`.
+
+## 24. V101 / V102 - build từ CSV (2 truyện, 7 type)
+
+- CSV `...clipboard-V101-102.csv`: 28 dòng. V101 = `carrying-the-billionaires-heir`, V102 = `the-bride-who-knew-last`; mỗi truyện 14 dòng (A, B, C, D, L, N, O x 5 chapter / Hook 3 chapter) -> 112 file mỗi version trong `build/V101/<mạng>/` và `build/V102/<mạng>/`.
+- Slug dòng V102 trong CSV có dấu cách đầu: build từ bản CSV đã `trim` slug (file CSV gốc không sửa).
+- Quy trình giống mục 19/20: kiểm tra ảnh -> `python automation/optimize-interactive-assets.py <slug>` -> `node automation/build-csv.cjs --csv "<file.csv>"`; xong `git checkout -- src/data` và `playableType` về `'A'`.
