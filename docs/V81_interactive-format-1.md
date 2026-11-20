@@ -259,3 +259,8 @@ Dev server `npm run dev`, rồi:
 - CSV `...clipboard-V101-102.csv`: 28 dòng. V101 = `carrying-the-billionaires-heir`, V102 = `the-bride-who-knew-last`; mỗi truyện 14 dòng (A, B, C, D, L, N, O x 5 chapter / Hook 3 chapter) -> 112 file mỗi version trong `build/V101/<mạng>/` và `build/V102/<mạng>/`.
 - Slug dòng V102 trong CSV có dấu cách đầu: build từ bản CSV đã `trim` slug (file CSV gốc không sửa).
 - Quy trình giống mục 19/20: kiểm tra ảnh -> `python automation/optimize-interactive-assets.py <slug>` -> `node automation/build-csv.cjs --csv "<file.csv>"`; xong `git checkout -- src/data` và `playableType` về `'A'`.
+
+## 25. V103 - build từ CSV (they-married-me-to-a-dying-alpha)
+
+- CSV `...clipboard-V103.csv`: 1 truyện, 14 dòng (A, B, C, D, L, N, O x 5 chapter / Hook 3 chapter) -> 112 file trong `build/V103/<mạng>/`.
+- Quy trình giống mục 24: `optimize-interactive-assets.py <slug>` -> `build-csv.cjs --csv ...`; xong `git checkout -- src/data`, `playableType` về `'A'`.
