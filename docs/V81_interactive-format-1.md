@@ -264,3 +264,7 @@ Dev server `npm run dev`, rồi:
 
 - CSV `...clipboard-V103.csv`: 1 truyện, 14 dòng (A, B, C, D, L, N, O x 5 chapter / Hook 3 chapter) -> 112 file trong `build/V103/<mạng>/`.
 - Quy trình giống mục 24: `optimize-interactive-assets.py <slug>` -> `build-csv.cjs --csv ...`; xong `git checkout -- src/data`, `playableType` về `'A'`.
+
+## 26. V104 - build từ CSV (the-lycan-kings-wolfless-bride)
+
+- CSV `...clipboard-V104.csv`: 1 truyện, 14 dòng (A, B, C, D, L, N, O x 5 chapter / Hook 3 chapter) -> 112 file trong `build/V104/<mạng>/`. Quy trình giống mục 25.
