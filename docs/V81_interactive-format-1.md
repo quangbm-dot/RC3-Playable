@@ -272,3 +272,7 @@ Dev server `npm run dev`, rồi:
 ## 27. V105 - build từ CSV (the-lycan-kings-unexpected-heir)
 
 - CSV `...clipboard-V105.csv`: 1 truyện, 14 dòng (A, B, C, D, L, N, O x 5 chapter / Hook 3 chapter) -> 112 file trong `build/V105/<mạng>/`. Quy trình giống mục 25.
+
+## 28. V108 - build từ CSV (the-billionaires-mistress-clause)
+
+- CSV `...clipboard-V108.csv`: 1 truyện, 14 dòng (A, B, C, D, L, N, O x 5 chapter / Hook 3 chapter) -> 112 file trong `build/V108/<mạng>/`. Quy trình giống mục 25.
