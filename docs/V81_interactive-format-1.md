@@ -280,4 +280,4 @@ Dev server `npm run dev`, rồi:
 ## 29. V109 - build từ CSV (the-wife-he-regretted-losing)
 
 - CSV `...clipboard-V109.csv`: 1 truyện, 14 dòng (A, B, C, D, L, N, O x 5 chapter / Hook 3 chapter) -> 112 file trong `build/V109/<mạng>/`. Quy trình giống mục 25.
-- Cover (`-cover.png`) lần này có sẵn chữ tiêu đề (khác V105/V108 chỉ có hình nền).
+- Cover (`-cover.png`) phải là ảnh KHÔNG có chữ (chỉ hình nền): playable tự chồng tiêu đề lên cover, nếu cover có sẵn chữ sẽ bị chồng 2 lớp chữ. Đã thay bằng `notext.png`.
