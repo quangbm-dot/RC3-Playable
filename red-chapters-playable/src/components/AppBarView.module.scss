@@ -1,0 +1,236 @@
+// Type N - grey sticky app bar + sticky title + square cover + big gradient bottom CTA.
+// Sizes follow the reference page (all in vw of the page width); the page is capped at 480px, so --w is
+// min(100vw, 480px) and 1vw of the reference = 1% of --w.
+$grad: linear-gradient(90deg, #ff5a3d 0%, #ff3d71 50%, #e8207f 100%);
+
+.page {
+  --w: min(100vw, 480px); // typography scale
+  --col: min(100vw, 480px); // reading column width (wider on desktop, see the media query at the end)
+  min-height: 100vh;
+  background: #ffffff;
+  color: rgba(0, 0, 0, 0.8);
+  font-family: Inter, -apple-system, "Segoe UI", Roboto, "Helvetica Neue", Arial, sans-serif;
+}
+
+.app {
+  position: relative;
+  width: 100%;
+}
+
+.installBar {
+  position: sticky;
+  top: 0;
+  z-index: 10;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  box-sizing: border-box;
+  width: 100%;
+  height: calc(var(--w) * 0.1536);
+  padding-block: calc(var(--w) * 0.01536);
+  // the grey bar spans the whole width, its content lines up with the reading column
+  padding-inline: calc((100% - var(--col)) / 2 + var(--w) * 0.0512);
+  background: #c2c2c2;
+}
+
+.info {
+  display: flex;
+  align-items: center;
+  gap: calc(var(--w) * 0.02048);
+  min-width: 0;
+}
+
+.logo {
+  flex: none;
+  width: calc(var(--w) * 0.12288);
+  height: calc(var(--w) * 0.12288);
+  border-radius: calc(var(--w) * 0.028);
+  object-fit: cover;
+}
+
+.infoText {
+  min-width: 0;
+}
+
+.appName {
+  font-size: calc(var(--w) * 0.04096);
+  line-height: calc(var(--w) * 0.04864);
+  font-weight: 700;
+  color: #000;
+}
+
+.appSub {
+  max-width: calc(var(--w) * 0.4608);
+  margin-top: calc(var(--w) * 0.01024);
+  font-size: calc(var(--w) * 0.03072);
+  line-height: calc(var(--w) * 0.04096);
+  font-weight: 400;
+  color: #000;
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+
+.installBtn {
+  flex: none;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  box-sizing: border-box;
+  width: calc(var(--w) * 0.22016);
+  height: calc(var(--w) * 0.08192);
+  border: 0;
+  border-radius: calc(var(--w) * 0.0512);
+  font-family: inherit;
+  font-size: calc(var(--w) * 0.04096);
+  font-weight: 500;
+  color: #ffffff;
+  background: $grad;
+  cursor: pointer;
+  -webkit-tap-highlight-color: transparent;
+}
+
+.titleWrap {
+  position: sticky;
+  top: calc(var(--w) * 0.1536);
+  z-index: 9;
+  box-sizing: border-box;
+  width: 100%;
+  padding: calc(var(--w) * 0.04096) calc(var(--w) * 0.0512);
+  background: #ffffff;
+}
+
+.bookTitle {
+  margin: 0;
+  font-size: calc(var(--w) * 0.048);
+  line-height: 1.5;
+  font-weight: 700;
+  text-align: center;
+  color: rgba(0, 0, 0, 0.8);
+}
+
+.cover {
+  width: 100%;
+  max-width: var(--col);
+  margin: 0 auto;
+  aspect-ratio: 1 / 1;
+  background: #111;
+  overflow: hidden;
+}
+
+.coverImg {
+  display: block;
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  object-position: top center;
+}
+
+.chapters {
+  box-sizing: border-box;
+  width: 100%;
+  max-width: var(--col);
+  margin: 0 auto;
+  padding: calc(var(--w) * 0.04096) calc(var(--w) * 0.0512) calc(var(--w) * 0.29696);
+}
+
+.chapter {
+  padding-bottom: calc(var(--w) * 0.03);
+}
+
+.chapterTitle {
+  margin-bottom: calc(var(--w) * 0.03072);
+  font-size: calc(var(--w) * 0.048);
+  line-height: 1.5;
+  font-weight: 700;
+  color: rgba(0, 0, 0, 0.8);
+}
+
+.chapterBody {
+  font-size: calc(var(--w) * 0.048);
+  line-height: 1.5;
+  font-weight: 400;
+  color: rgba(0, 0, 0, 0.8);
+
+  p {
+    margin: 0 0 calc(var(--w) * 0.048);
+  }
+}
+
+.bottom {
+  position: fixed;
+  left: 50%;
+  bottom: 0;
+  transform: translateX(-50%);
+  z-index: 10;
+  box-sizing: border-box;
+  width: 100%;
+  max-width: var(--col);
+  padding: 0 calc(var(--w) * 0.0512) calc(var(--w) * 0.07168 + env(safe-area-inset-bottom, 0px));
+  background: #ffffff;
+}
+
+.bottomBtn {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  box-sizing: border-box;
+  width: 100%;
+  min-height: calc(var(--w) * 0.13312);
+  margin: 0 auto;
+  padding: calc(var(--w) * 0.03072);
+  border: 0;
+  border-radius: calc(var(--w) * 0.03072);
+  font-family: inherit;
+  font-size: calc(var(--w) * 0.04608);
+  line-height: 150%;
+  font-weight: 700;
+  color: #ffffff;
+  background: $grad;
+  cursor: pointer;
+  -webkit-tap-highlight-color: transparent;
+  animation: downloadPulse 1.5s ease-in-out infinite;
+}
+
+@keyframes downloadPulse {
+  0%,
+  100% {
+    transform: scale(1);
+  }
+  50% {
+    transform: scale(1.05);
+  }
+}
+
+// Desktop / tablet: a 720px reading column under a full-width grey bar, wide cover, gradient button at the
+// bottom of the column. (The reference page only scales with the screen width, which is far too big on a PC.)
+@media (min-width: 740px) {
+  .page {
+    --col: 720px;
+    // The parent shrinks to the column, so the white page and the grey bar are bled to the screen edges
+    // sideways with a huge spread shadow that is clipped top and bottom (no layout / scroll side effects).
+    box-shadow: 0 0 0 100vmax #ffffff;
+    clip-path: inset(0 -100vmax);
+  }
+
+  .installBar {
+    box-shadow: 0 0 0 100vmax #c2c2c2;
+    clip-path: inset(0 -100vmax);
+  }
+
+  .cover {
+    aspect-ratio: 16 / 10;
+    margin-top: 4px;
+    border-radius: 12px;
+  }
+
+  .bottomBtn {
+    cursor: pointer;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .bottomBtn {
+    animation: none;
+  }
+}

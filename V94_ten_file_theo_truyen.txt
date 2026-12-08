@@ -1,0 +1,29 @@
+the-betrayers-love-song: Video (V56 - 2 videos) + Playable (V94,V95,V96 Rewrite - 3 playables)
+the-betrayers-love-song: Playable Only (V94,V95,V96 Rewrite - 3 playables)
+
+blood-deep: Video (V29,V31 - 3 videos) + Playable (V94,V95,V96 Hook3Chapters - 6 playables)
+blood-deep: Playable Only (V94,V95,V96 Hook3Chapters - 6 playables)
+
+my-sister-stole-my-husband: Video (V71 - 4 videos) + Playable (V94,V95,V96 5Chapters - 3 playables)
+my-sister-stole-my-husband: Playable Only (V94,V95,V96 5Chapters - 3 playables)
+
+the-cull-order: Video (V54 - 2 videos) + Playable (V94,V95,V96 5Chapters - 3 playables)
+the-cull-order: Playable Only (V94,V95,V96 5Chapters - 3 playables)
+
+the-cursed-blood: Video (V28,V50,V61 - 3 videos) + Playable (V94,V95,V96 5Chapters - 3 playables)
+the-cursed-blood: Playable Only (V94,V95,V96 5Chapters - 3 playables)
+
+the-seventh-time: Video (V33,V50 - 3 videos) + Playable (V94,V95,V96 5Chapters - 3 playables)
+the-seventh-time: Playable Only (V94,V95,V96 5Chapters - 3 playables)
+
+the-spare-they-came-begging-for: Video (V44 - 3 videos) + Playable (V94,V95,V96 5Chapters - 3 playables)
+the-spare-they-came-begging-for: Playable Only (V94,V95,V96 5Chapters - 3 playables)
+
+the-thirteenth-moon: Video (V43,V50 - 3 videos) + Playable (V94,V95,V96 5Chapters - 3 playables)
+the-thirteenth-moon: Playable Only (V94,V95,V96 5Chapters - 3 playables)
+
+the-wife-he-lost: Video (V54 - 4 videos) + Playable (V94,V95,V96 5Chapters - 3 playables)
+the-wife-he-lost: Playable Only (V94,V95,V96 5Chapters - 3 playables)
+
+the-wife-isnt-me: Video (V45,V47,53,61 - 5 videos) + Playable (V94,V95,V96 5Chapters - 3 playables)
+the-wife-isnt-me: Playable Only (V94,V95,V96 5Chapters - 3 playables)

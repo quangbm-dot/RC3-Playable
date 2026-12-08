@@ -1,0 +1,312 @@
+// Type O - blurred-cover header + stats, white rounded reading sheet, red "Free Reading" pill with ring + hand.
+// Sizes are the reference page's (px); on a PC the content column is capped at 560px and the dark header is
+// bled to the screen edges.
+.page {
+  min-height: 100vh;
+  background: #ffffff;
+  color: #1e1e1e;
+  font-family: Arial, "PingFang SC", "Microsoft YaHei", sans-serif;
+}
+
+.app {
+  position: relative;
+  display: flow-root;
+  padding-bottom: 77px;
+}
+
+.inner {
+  width: 100%;
+  max-width: 560px;
+  margin: 0 auto;
+}
+
+.header {
+  position: relative;
+  overflow: hidden;
+  padding: 18px 18px 28px;
+  color: #ffffff;
+  background: #181313;
+
+  &::after {
+    content: "";
+    position: absolute;
+    inset: 0;
+    background: rgba(0, 0, 0, 0.5);
+  }
+}
+
+.headerBg {
+  position: absolute;
+  inset: 0;
+
+  img {
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+    filter: blur(24px);
+  }
+}
+
+.header .inner {
+  position: relative;
+  z-index: 1;
+}
+
+.bookInfo {
+  display: flex;
+  align-items: center;
+  min-height: 63px;
+}
+
+.cover {
+  flex: none;
+  width: 52px;
+  height: 63px;
+  border-radius: 6px;
+  background: #403531;
+  object-fit: cover;
+}
+
+.bookTitle {
+  margin-left: 13px;
+  font-size: 15px;
+  font-weight: bold;
+  line-height: 20px;
+}
+
+.stats {
+  display: flex;
+  justify-content: space-between;
+  margin-top: 11px;
+  text-align: center;
+}
+
+.statsItem {
+  min-width: 30%;
+}
+
+.statsValue {
+  display: block;
+  height: 22px;
+  font-size: 20px;
+  font-weight: bold;
+  line-height: 22px;
+  white-space: nowrap;
+}
+
+.statsUnit {
+  margin-left: 1px;
+  font-size: 0.65em;
+}
+
+.statsLabel {
+  display: block;
+  margin-top: 1px;
+  font-size: 11px;
+  line-height: 16px;
+}
+
+.stars {
+  display: inline-flex;
+  gap: 1px;
+  margin-left: 3px;
+  color: #ffffff;
+  vertical-align: 1px;
+
+  svg {
+    width: 12px;
+    height: 12px;
+  }
+}
+
+.starFill {
+  fill: none;
+}
+
+.starOutline {
+  fill: none;
+  stroke: currentColor;
+  stroke-width: 2;
+  stroke-linejoin: round;
+}
+
+.filled .starFill {
+  fill: currentColor;
+}
+
+.filled .starOutline {
+  stroke: none;
+}
+
+.half .starFill {
+  fill: currentColor;
+  clip-path: inset(0 50% 0 0);
+}
+
+.content {
+  position: relative;
+  z-index: 2;
+  min-height: calc(100vh - 155px);
+  margin-top: -16px;
+  padding: 17px 16px 24px;
+  background: #ffffff;
+  border-radius: 20px 20px 0 0;
+  overflow: hidden;
+}
+
+.chapter {
+  white-space: pre-wrap;
+  word-break: break-word;
+  font-size: 15px;
+  line-height: 25px;
+  color: #1e1e1e;
+
+  p {
+    margin: 0 0 12px;
+  }
+}
+
+.chapterTitle {
+  font-size: 15px;
+  line-height: 25px;
+}
+
+.gap {
+  display: block;
+  height: 12px;
+}
+
+.bottom {
+  position: fixed;
+  z-index: 10;
+  right: 0;
+  bottom: 0;
+  left: 0;
+  padding: 14px 16px calc(14px + env(safe-area-inset-bottom, 0px));
+  background: #ffffff;
+}
+
+.button {
+  position: relative;
+  display: block;
+  width: 100%;
+  height: 48px;
+  padding: 0;
+  border: 0;
+  border-radius: 9999px;
+  font-family: inherit;
+  font-size: 16px;
+  font-weight: bold;
+  line-height: 48px;
+  text-align: center;
+  color: #ffffff;
+  background: #e12121;
+  cursor: pointer;
+  -webkit-tap-highlight-color: transparent;
+}
+
+.ring {
+  position: absolute;
+  top: 50%;
+  right: 30px;
+  z-index: 100;
+  width: 30px;
+  height: 30px;
+  margin-top: -15px;
+  border-radius: 50%;
+  pointer-events: none;
+  animation: ringScale 0.75s linear infinite;
+}
+
+.hand {
+  position: absolute;
+  top: 35px;
+  right: 10px;
+  z-index: 2;
+  width: 35px;
+  height: 35px;
+  pointer-events: none;
+  animation: handTap 0.75s linear infinite;
+}
+
+@keyframes ringScale {
+  0%,
+  100% {
+    transform: scale(1);
+    opacity: 0;
+  }
+  25% {
+    transform: scale(1.5);
+    opacity: 1;
+  }
+  50% {
+    transform: scale(2);
+    opacity: 0.8;
+  }
+  75% {
+    transform: scale(2);
+    opacity: 0.1;
+  }
+}
+
+@keyframes handTap {
+  0%,
+  100% {
+    top: 20px;
+    right: 15px;
+  }
+  50% {
+    top: 44px;
+    right: 5px;
+  }
+}
+
+// Desktop / tablet: larger reading column, full-width dark header and white sheet.
+@media (min-width: 740px) {
+  // The parent shrinks to the column: bleed the white page / dark header to the screen edges sideways with a
+  // huge spread shadow clipped top and bottom (no layout side effects).
+  .page {
+    box-shadow: 0 0 0 100vmax #ffffff;
+    clip-path: inset(0 -100vmax);
+  }
+
+  .header {
+    padding: 28px 24px 40px;
+    overflow: visible;
+
+    &::after {
+      inset: 0 -100vmax;
+    }
+  }
+
+  .headerBg {
+    inset: 0 -100vmax;
+    overflow: hidden;
+  }
+
+  .content {
+    padding: 28px 24px 32px;
+  }
+
+  .chapter,
+  .chapterTitle {
+    font-size: 17px;
+    line-height: 29px;
+  }
+
+  .bookTitle {
+    font-size: 18px;
+    line-height: 24px;
+  }
+
+  .bottom .inner {
+    max-width: 560px;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .ring,
+  .hand {
+    animation: none;
+  }
+}

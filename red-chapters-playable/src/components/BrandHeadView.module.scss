@@ -1,0 +1,285 @@
+// Type M - reading-app look: sticky brand head, square cover, large text, pink "Continue reading" + hand.
+$pink: #ee3799;
+
+.page {
+  min-height: 100vh;
+  width: 100%;
+  background: #ffffff;
+  color: #000;
+  // Same as the reference page: the browser's default (serif) font, nothing custom.
+  font-family: "Times New Roman", Times, serif;
+}
+
+.app {
+  max-width: 480px;
+  margin: 0 auto;
+  padding-bottom: 150px;
+  // Keep the children's margins inside the white page. In the landscape layout the head is fixed, so the hero
+  // is the first in-flow child and its top margin would collapse out and show the dark page background above.
+  display: flow-root;
+}
+
+// Sticky (not fixed): keeps its own height, so a 1-line or 2-line title never needs a spacer. The fade
+// below the head lets the text slide under it softly.
+.head {
+  position: sticky;
+  top: 0;
+  z-index: 20;
+  background: #ffffff;
+  padding: 14px 20px 6px;
+
+  &::after {
+    content: "";
+    position: absolute;
+    left: 0;
+    right: 0;
+    bottom: -28px;
+    height: 28px;
+    background: linear-gradient(to bottom, #ffffff, rgba(255, 255, 255, 0));
+    pointer-events: none;
+  }
+}
+
+.logo {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 10px;
+  margin-bottom: 8px;
+}
+
+.logoImg {
+  width: 46px;
+  height: 46px;
+  border-radius: 11px;
+  object-fit: cover;
+}
+
+.logoText {
+  display: flex;
+  flex-direction: column;
+  line-height: 1.15;
+
+  strong {
+    font-size: 18px;
+    font-weight: 700;
+  }
+
+  span {
+    font-size: 13px;
+    color: #8c8a8a;
+    font-weight: 400;
+  }
+}
+
+.title {
+  margin: 0;
+  padding: 0 4px;
+  font-size: 24px;
+  line-height: 28px;
+  font-weight: 700;
+  text-align: center;
+  overflow: hidden;
+  text-overflow: ellipsis;
+  display: -webkit-box;
+  -webkit-line-clamp: 2;
+  -webkit-box-orient: vertical;
+}
+
+.hero {
+  position: relative;
+  margin: 18px 24px 22px;
+  aspect-ratio: 1 / 1;
+  border-radius: 12px;
+  overflow: hidden;
+  background: #111;
+}
+
+.heroImg {
+  display: block;
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  object-position: top center;
+}
+
+.center {
+  padding: 0 24px;
+}
+
+.chapter {
+  padding-bottom: 8px;
+}
+
+.chapterTitle {
+  margin: 8px 0 18px;
+  font-size: 24px;
+  line-height: 1.35;
+  font-weight: 700;
+}
+
+.chapterBody {
+  font-size: 20px;
+  line-height: 24px;
+  font-weight: 500;
+
+  p {
+    margin: 0 0 24px;
+    line-height: 24px;
+  }
+}
+
+.foot {
+  position: fixed;
+  left: 50%;
+  bottom: 0;
+  transform: translateX(-50%);
+  z-index: 20;
+  width: 100%;
+  max-width: 480px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  padding: 10px 0 calc(16px + env(safe-area-inset-bottom, 0px));
+  pointer-events: none;
+
+  &::before {
+    content: "";
+    position: absolute;
+    left: 0;
+    right: 0;
+    top: -50px;
+    bottom: 0;
+    background: linear-gradient(to top, #ffffff 55%, rgba(255, 255, 255, 0));
+  }
+}
+
+.btn {
+  position: relative;
+  z-index: 1;
+  border: 0;
+  padding: 20px 40px;
+  margin-right: 14px;
+  border-radius: 8px;
+  font-size: 18px;
+  font-weight: 600;
+  font-family: Arial, Helvetica, sans-serif;
+  color: #ffffff;
+  background: $pink;
+  box-shadow: 0 8px 20px rgba(238, 55, 153, 0.35);
+  cursor: pointer;
+  pointer-events: auto;
+  -webkit-tap-highlight-color: transparent;
+  animation: btnPulse 2s linear infinite;
+}
+
+// Double down arrow at the bottom right of the button (like the reference), the two chevrons fade in turn.
+.arrow {
+  position: relative;
+  z-index: 1;
+  width: 34px;
+  height: 44px;
+  flex: none;
+  fill: none;
+  stroke: $pink;
+  stroke-width: 6;
+  stroke-linecap: round;
+  stroke-linejoin: round;
+  pointer-events: none;
+}
+
+.chev1 {
+  animation: chevFade 1.2s ease-in-out infinite;
+}
+
+.chev2 {
+  animation: chevFade 1.2s ease-in-out infinite 0.3s;
+}
+
+@keyframes btnPulse {
+  0%,
+  100% {
+    transform: scale(0.94);
+  }
+  25%,
+  75% {
+    transform: scale(1);
+  }
+  50% {
+    transform: scale(0.94);
+  }
+}
+
+@keyframes chevFade {
+  0%,
+  100% {
+    opacity: 0.25;
+  }
+  50% {
+    opacity: 1;
+  }
+}
+
+// Desktop / landscape (same split as the reference): story text on the left (10-50 % of the width), the
+// brand head and the Continue reading button fixed on the right (60-100 %). The page itself still scrolls.
+@media (orientation: landscape) {
+  .app {
+    max-width: none;
+    padding-bottom: 80px;
+  }
+
+  .head {
+    position: fixed;
+    top: 0;
+    right: 0;
+    left: auto;
+    width: 40%;
+    box-sizing: border-box;
+    padding: 24px;
+    background: transparent;
+
+    &::after {
+      display: none;
+    }
+  }
+
+  .title {
+    margin-top: 35px;
+    font-size: 26px;
+    line-height: 30px;
+  }
+
+  .hero {
+    width: 40%;
+    margin: 24px 0 22px 10%;
+  }
+
+  .center {
+    width: 40%;
+    margin-left: 10%;
+    padding: 0;
+  }
+
+  .foot {
+    left: auto;
+    right: 0;
+    bottom: 35px;
+    transform: none;
+    width: 40%;
+    max-width: none;
+    box-sizing: border-box;
+    padding: 0 24px;
+
+    &::before {
+      display: none;
+    }
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .btn,
+  .chev1,
+  .chev2 {
+    animation: none;
+  }
+}

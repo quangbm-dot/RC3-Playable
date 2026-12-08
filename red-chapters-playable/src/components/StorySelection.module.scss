@@ -1,0 +1,53 @@
+// @media (orientation: landscape) {
+    .container {
+        background-color:#000000;
+        // never wider than the screen (a nowrap child must not stretch the whole page on narrow phones)
+        width: 100%;
+        min-width: 0;
+        max-width: 100vw;
+    }
+
+    .wrapper {
+        padding-top: 6rem;
+        height: 100%;
+    }
+
+    .inner {
+        display: flex;
+        flex-direction: column;
+    }
+
+    .header {
+        position: fixed;
+        top: 0;
+        left: 0;
+        width: 100%;
+        z-index: 9999;
+        display: flex;
+        flex-direction: row;
+        gap: 1rem;
+        justify-content: center;
+        align-items: center;
+        padding: 0.25rem 0.5rem;
+        background-color: rgba(0, 0, 0, 0.2);
+        backdrop-filter: blur(5px);
+    }
+
+    .header img {
+        width: 3.8rem;
+        height: 3.8rem;
+    }
+
+    .header h1 {
+        font-size: 1.5rem;
+    }
+
+    .header p {
+        font-size: 0.75rem;
+    }
+
+    .darkModeBtn {
+        position: absolute;
+        right: 0;
+    }
+// }

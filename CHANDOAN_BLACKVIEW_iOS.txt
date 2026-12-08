@@ -1,0 +1,202 @@
+================================================================================
+CHẨN ĐOÁN: BLACK VIEW TRÊN iOS — RED CHAPTERS PLAYABLE (TẤT CẢ CÁC TYPE)
+================================================================================
+Người lập: (Dev)        Ngày: 2026-06-08
+Phạm vi: red-chapters-playable/ (React + Vite playable)
+Hiện trạng: Ad network báo "black view" ~5-6% trên iOS. Nặng nhất ở Type B và D,
+            nhưng MỌI type đều có rủi ro (giải thích bên dưới).
+Lưu ý: Đây là tài liệu CHẨN ĐOÁN. Chưa thay đổi code nào.
+
+
+--------------------------------------------------------------------------------
+0. "BLACK VIEW" LÀ GÌ
+--------------------------------------------------------------------------------
+Ad network (AppLovin/Mintegral...) chụp 1 frame sau vài giây hiển thị. Nếu frame
+đó đen/trống thì tính là "black view". Nguyên nhân luôn rơi vào 1 trong 2:
+   (a) Creative CHƯA KỊP PAINT (first-paint chậm), hoặc
+   (b) Creative bị TRONG SUỐT / CRASH nên LỘ NỀN ĐEN bên dưới.
+Tỷ lệ 5-6% là cao.
+
+Bản đồ Type -> Component (src/components/):
+   A = DefaultViewe.tsx     B = LightView.tsx       C = MagazineView.tsx
+   D = ReaderAppView.tsx    E = HotSearchView.tsx   F = HomeFormatView.tsx
+   G = DefaultGView.tsx     H = LightHView.tsx       I = WhisperView.tsx
+   K = SearchCardView.tsx
+
+
+================================================================================
+PHẦN 1 — NGUYÊN NHÂN CHUNG (ÁP DỤNG CHO MỌI TYPE)
+================================================================================
+
+[C1] CONTAINER BỌC CẢ APP BỊ ĐEN — bug comment @media  ***QUAN TRỌNG NHẤT***
+--------------------------------------------------------------------------------
+File: src/components/StorySelection.module.scss  (dòng 1 và 49)
+
+    // @media (orientation: landscape) {     <-- dòng MỞ @media bị comment
+        .container { background-color:#000000; }
+        .header   { backdrop-filter: blur(5px); }
+        ...
+    // }                                      <-- dòng ĐÓNG } cũng bị comment
+
+Cả dòng mở "@media (orientation: landscape) {" lẫn dòng "}" đóng đều bị "//".
+=> Tất cả rule bên trong KHÔNG còn nằm trong media query -> áp dụng cho MỌI hướng
+   màn hình (kể cả PORTRAIT — hướng mà quảng cáo chạy), thay vì chỉ landscape.
+
+HỆ QUẢ: .container bọc TOÀN BỘ <StoryView> (StorySelection.tsx dòng 46) -> nền
+toàn app là #000000 ở portrait. Bất kỳ khoảng hở nào của view (lúc fade, lúc load
+ảnh, lúc crash) đều lộ MÀN ĐEN. Đây là "nền đen" chung biến mọi sự cố hiển thị
+thành màu ĐEN thay vì trắng. Ảnh hưởng TẤT CẢ các type.
+
+[C2] PATTERN FADE-IN opacity:0 -> 1 (gần như mọi view)
+--------------------------------------------------------------------------------
+Hầu hết view bắt đầu bằng initial={{opacity:0}} animate={{opacity:1}} (0.3s):
+   A: DefaultViewe.tsx:90   B: LightView.tsx:59     C: MagazineView.tsx:91
+   H: LightHView.tsx:59     I: WhisperView.tsx:41    K: SearchCardView.tsx:65
+Trong suốt khoảng fade (hoặc nếu framer-motion KHÔNG kịp/không chạy animation trên
+một số iOS WebView), view đang TRONG SUỐT -> lộ nền #000000 của [C1] -> BLACK VIEW.
+Nếu animation stall hẳn -> đen vĩnh viễn.
+
+[C3] NỀN MẶC ĐỊNH CỦA TRANG = #242424
+--------------------------------------------------------------------------------
+File: src/index.css (:root) — nền đen xám, chỉ đổi sang trắng khi
+@media (prefers-color-scheme: light). iOS để Dark Mode -> nền trang ĐÃ đen sẵn
+TRƯỚC cả khi React mount.
+
+[C4] PAYLOAD NẶNG: dist/index.html = 3.9 MB (inline 1 file, base64 phình ~33%)
+--------------------------------------------------------------------------------
+iOS WebView (MRAID) giới hạn RAM -> parse/exec lâu -> kéo dài cửa sổ đen; máy yếu/
+iOS cũ có thể OOM -> đen vĩnh viễn. Ảnh cover/banner PNG rất nặng (600KB-777KB/file).
+(Riêng Type K còn nhồi 3 PNG banner/text/custom ~1.3MB mà KHÔNG hiển thị.)
+
+[C5] KHÔNG CÓ ErrorBoundary
+--------------------------------------------------------------------------------
+File: src/main.tsx render thẳng <App/>. Một exception lúc render sẽ unmount cả cây
+React -> lộ nền đen, không có fallback UI.
+
+[C6] CSS NẶNG GPU TRÊN iOS (backdrop-filter / filter:blur / aspect-ratio)
+--------------------------------------------------------------------------------
+- backdrop-filter (iOS-killer, gây blank compositing trên iOS cũ):
+    StorySelection.module.scss:29 blur(5px)  [luôn bật do bug C1]
+    ReaderAppView.module.scss:35-36 saturate(180%) blur(10px)   (Type D)
+    WhisperView.module.scss:151-152 blur(8px)                   (Type I)
+- filter: blur nặng:
+    WhisperView.module.scss:29 blur(40px), :99 blur(30px)       (Type I)
+    SearchCardView.module.scss:156 blur(26px)                   (Type K)
+- aspect-ratio (KHÔNG hỗ trợ iOS < 15 -> khung ảnh có thể sụp chiều cao):
+    DefaultView.module.scss:38,46 (A/B/H) ; ReaderAppView:109 (D) ;
+    HomeFormatView:216 (F) ; SearchCardView:142 (K)
+
+
+================================================================================
+PHẦN 2 — CHẨN ĐOÁN THEO TỪNG TYPE
+================================================================================
+
+------ TYPE A (DefaultViewe.tsx) — Dark reader ------ Mức độ: TRUNG BÌNH
+  - Nền: bg-black khi CONFIGS.Layout.V10_Layout.isUse, ngược lại bg-white
+    (DefaultViewe.tsx:64-67). Fade opacity:0 (dòng 90).
+  - Vì là reader nền TỐI, màn đen vừa là chủ ý vừa dễ trùng với "black view":
+    lúc fade/đợi ảnh, detector có thể flag dù đây là theme tối có chữ.
+  - Hero aspect-ratio 16/6 (DefaultView.module.scss:38) -> rủi ro iOS<15.
+
+------ TYPE B (LightView.tsx) — White reader ------ Mức độ: CAO  ***
+  - Nền TRẮNG #FFFFFF nhưng FADE opacity:0->1 (LightView.tsx:58-59) trên nền đen
+    [C1] -> lộ đen lúc fade / nếu animation không chạy.
+  - Hero ảnh cover PNG lớn, position:fixed cao 50vh, điều khiển bằng
+    useSpring/useScroll (useTransform "50vh"<->"10vh", dòng 49-51) — fragile iOS.
+  - Đây là 1 trong 2 type bị báo nhiều nhất.
+
+------ TYPE C (MagazineView.tsx) — Cream editorial ------ Mức độ: THẤP-TB
+  - Nền kem #F2EADD (dòng 24), fade opacity:0 (dòng 91). Vẫn lộ nền đen [C1] lúc
+    fade nhưng nền sáng nên ít nghiêm trọng hơn B.
+
+------ TYPE D (ReaderAppView.tsx) — Reader-app mockup ------ Mức độ: CAO  ***
+  - Hero = Ô VUÔNG ĐEN full-width: .heroWrap { aspect-ratio:1/1; background:#000 }
+    (ReaderAppView.module.scss:106-112). Ảnh hero (cover.png ~777KB) đè lên; khi
+    ảnh chưa decode kịp / lỗi / OOM -> ô đen chiếm gần hết khung -> black view.
+  - backdrop-filter saturate(180%) blur(10px) trên topBar (scss:35-36) -> iOS GPU.
+  - aspect-ratio 1/1 -> sụp khung trên iOS<15.
+  - Đây là 1 trong 2 type bị báo nhiều nhất.
+
+------ TYPE E (HotSearchView.tsx) — Hot Search rotating deck ------ Mức độ: CAO
+  - Các card cover có NỀN ĐEN: .card { background:#000 } (HotSearchView:175).
+    Khi ảnh cover (jpg) chưa load -> card đen.
+  - Deck XOAY liên tục (interval 2600ms), nhiều ảnh cover nạp đồng thời + animation
+    opacity/scale/translate nặng (framer-motion) -> áp lực bộ nhớ + cửa sổ đen.
+
+------ TYPE F (HomeFormatView.tsx) — Hot Home grid ------ Mức độ: CAO
+  - Mỗi ô cover trong lưới 2x2: .cover { aspect-ratio:3/4; background:#000;
+    animation: coverZoomPulse } (HomeFormatView:214-222). 4 ảnh cover cùng load ->
+    4 ô ĐEN trong lúc decode -> black view. aspect-ratio -> rủi ro iOS<15.
+
+------ TYPE G (DefaultGView.tsx) — biến thể của A ------ Mức độ: TRUNG BÌNH
+  - Cùng pattern A: bg-black khi V10_Layout, ngược lại bg-white
+    (DefaultGView.tsx:104-107). Rủi ro tương tự A (nền tối + fade trên container đen).
+
+------ TYPE H (LightHView.tsx) — biến thể của B ------ Mức độ: CAO
+  - Y hệt B: nền trắng #FFFFFF, fade opacity:0 (LightHView.tsx:58-59), dùng chung
+    DefaultView.module.scss (dòng 13). Cùng rủi ro lộ nền đen lúc fade.
+
+------ TYPE I (WhisperView.tsx) — dùng slug.jpg ------ Mức độ: CAO
+  - CHỒNG nhiều lớp blur nặng — "iOS-killer":
+      filter: blur(40px)  (WhisperView.module.scss:29)
+      filter: blur(30px) brightness(0.62)  (:99)
+      backdrop-filter: blur(8px)  (:151-152)
+  - .root không set nền (scss:11), phụ thuộc lớp bgBlur (fixed, blur 40px). Trên
+    iOS cũ, blur stack dễ ra tile trống/blank -> black view. Fade opacity:0 (tsx:41).
+
+------ TYPE K (SearchCardView.tsx) — Search code ------ Mức độ: TRUNG BÌNH
+  - Nền root TRẮNG #fff (an toàn hơn). Nhưng có filter: blur(26px) brightness(0.7)
+    trên .sceneBlurBg (SearchCardView.module.scss:156) + aspect-ratio 16/10 (:142).
+  - Fade opacity:0 (tsx:65). Rủi ro chủ yếu từ blur + aspect-ratio iOS<15.
+
+
+================================================================================
+PHẦN 3 — BẢNG TÓM TẮT
+================================================================================
+ Type | Mức độ   | Nguyên nhân chính riêng của type
+ -----+----------+--------------------------------------------------------------
+  A   | TB       | Reader tối + fade; hero aspect-ratio
+  B   | CAO ***  | Nền trắng FADE trên container đen + hero fixed useSpring
+  C   | Thấp-TB  | Nền kem + fade (nền sáng nên nhẹ hơn)
+  D   | CAO ***  | Hero box background:#000 + ảnh nặng + backdrop-filter
+  E   | CAO      | Card background:#000 + deck xoay nhiều ảnh + anim nặng
+  F   | CAO      | 4 ô grid background:#000 + ảnh nặng + aspect-ratio
+  G   | TB       | Như A (biến thể tối)
+  H   | CAO      | Như B (nền trắng FADE trên container đen)
+  I   | CAO      | Chồng nhiều lớp blur(40/30/8px) — iOS blank
+  K   | TB       | blur(26px) + aspect-ratio; nền root trắng nên đỡ hơn
+
+ CHUNG cho mọi type: [C1] container #000 (bug @media) ; [C2] fade opacity:0 ;
+ [C3] nền trang #242424 ; [C4] payload 3.9MB ; [C5] no ErrorBoundary ;
+ [C6] backdrop-filter / blur / aspect-ratio.
+
+
+================================================================================
+PHẦN 4 — CÁCH KIỂM CHỨNG NHANH (chưa cần sửa code)
+================================================================================
+4.1. Mở build trên iPhone (PORTRAIT) + Safari Web Inspector -> kiểm tra .container
+     có đang nhận background #000000 không (gần như chắc chắn CÓ -> xác nhận [C1]).
+4.2. Bật Network/CPU throttling -> quan sát: vệt ĐEN lúc B/H fade-in; ô ĐEN hero
+     của D; các ô ĐEN cover của E/F trước khi ảnh hiện; blank của I do blur.
+4.3. Đối chiếu dữ liệu black view theo iOS version / RAM thiết bị: nếu tập trung ở
+     iOS cũ/máy yếu -> củng cố giả thuyết OOM (C4) + aspect-ratio/blur iOS<15 (C6).
+
+
+================================================================================
+PHẦN 5 — HƯỚNG XỬ LÝ ĐỀ XUẤT (chưa thực hiện — chờ duyệt)
+================================================================================
+ (1) SỬA BUG GỐC [C1]: bỏ comment lỗi @media trong StorySelection.module.scss để
+     .container KHÔNG còn nền đen ở portrait (đặt nền trắng rõ ràng cho portrait).
+     => Fix tác động lớn nhất, rủi ro thấp, áp dụng cho MỌI type.
+ (2) [C2] Bỏ/giảm fade opacity-0 cho B/H/C/K (hoặc đặt nền view solid ngay frame đầu).
+ (3) [D/E/F] Đổi các background:#000 (hero/card/cover) sang màu skeleton sáng thay
+     vì đen; cân nhắc thêm fallback height cho aspect-ratio (iOS<15).
+ (4) [I/K] Giảm/loại bớt lớp filter:blur & backdrop-filter chồng nhau trên iOS.
+ (5) [C4] Nén/giảm kích thước ảnh cover-PNG; bỏ import ảnh không hiển thị (vd 3 PNG
+     thừa của Type K) để giảm bộ nhớ iOS.
+ (6) [C3/C5] Đặt nền trắng mặc định + splash tĩnh trong index.html; thêm
+     ErrorBoundary để có fallback thay vì màn đen khi crash.
+
+================================================================================
+HẾT
+================================================================================
