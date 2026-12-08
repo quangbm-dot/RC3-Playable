@@ -276,3 +276,8 @@ Dev server `npm run dev`, rồi:
 ## 28. V108 - build từ CSV (the-billionaires-mistress-clause)
 
 - CSV `...clipboard-V108.csv`: 1 truyện, 14 dòng (A, B, C, D, L, N, O x 5 chapter / Hook 3 chapter) -> 112 file trong `build/V108/<mạng>/`. Quy trình giống mục 25.
+
+## 29. V109 - build từ CSV (the-wife-he-regretted-losing)
+
+- CSV `...clipboard-V109.csv`: 1 truyện, 14 dòng (A, B, C, D, L, N, O x 5 chapter / Hook 3 chapter) -> 112 file trong `build/V109/<mạng>/`. Quy trình giống mục 25.
+- Cover (`-cover.png`) lần này có sẵn chữ tiêu đề (khác V105/V108 chỉ có hình nền).
