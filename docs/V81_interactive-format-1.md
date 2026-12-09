@@ -281,3 +281,8 @@ Dev server `npm run dev`, rồi:
 
 - CSV `...clipboard-V109.csv`: 1 truyện, 14 dòng (A, B, C, D, L, N, O x 5 chapter / Hook 3 chapter) -> 112 file trong `build/V109/<mạng>/`. Quy trình giống mục 25.
 - Cover (`-cover.png`) phải là ảnh KHÔNG có chữ (chỉ hình nền): playable tự chồng tiêu đề lên cover, nếu cover có sẵn chữ sẽ bị chồng 2 lớp chữ. Đã thay bằng `notext.png`.
+
+## 30. V110 - build từ CSV (no-girls-after-midnight)
+
+- CSV `...clipboard-V110.csv`: 1 truyện, 14 dòng (A, B, C, D, L, N, O x 5 chapter / Hook 3 chapter) -> 112 file trong `build/V110/<mạng>/`. Quy trình giống mục 25.
+- CSV V110 chia nội dung 5 chapter ra 2 cột (`contenteachchapterx` + `contenteachchaptery`); script ghép 2 cột nên vẫn ra đúng 5 / 3 chapter.
