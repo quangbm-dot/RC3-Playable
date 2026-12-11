@@ -1,0 +1,60 @@
+.screen,
+.container {
+  pointer-events: none;
+  overflow: hidden;
+}
+
+// Above the page content, below the CTA bar (z-10) and debug tools.
+.screen {
+  position: fixed;
+  inset: 0;
+  z-index: 5;
+}
+
+// Fills the nearest positioned parent (Type O header), above its blur + dark overlay.
+.container {
+  position: absolute;
+  inset: 0;
+  z-index: 1;
+}
+
+// The span only moves (falls); the visible dot is ::after, which sways.
+// `top` in % is relative to the overlay, so flakes cross exactly the overlay height
+// in both modes (full screen for Type A, the header for Type O).
+.flake {
+  position: absolute;
+  top: -10px;
+  animation-name: snow-fall;
+  animation-timing-function: linear;
+  animation-iteration-count: infinite;
+
+  &::after {
+    content: "";
+    position: absolute;
+    inset: 0;
+    border-radius: 50%;
+    background: #ffffff;
+    box-shadow: 0 0 4px rgba(255, 255, 255, 0.8);
+    animation: snow-sway var(--sway-duration, 3s) ease-in-out infinite alternate;
+  }
+}
+
+@keyframes snow-fall {
+  from {
+    top: -10px;
+    margin-left: 0;
+  }
+  to {
+    top: calc(100% + 10px);
+    margin-left: var(--drift, 0px);
+  }
+}
+
+@keyframes snow-sway {
+  from {
+    transform: translateX(-6px);
+  }
+  to {
+    transform: translateX(6px);
+  }
+}

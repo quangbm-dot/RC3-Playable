@@ -18,6 +18,8 @@ import { EndCard } from "./EndCard";
 import { useTitleBottom } from "./useTitleBottom";
 import type { InteractiveNode } from "../data/interactiveTypes";
 import { useStoryTracker } from "./useStoryTracker"; // <-- 1. IMPORT HOOK BẠN VỪA TẠO
+import { SnowOverlay } from "./SnowOverlay";
+import { seasonalEffectFor } from "../data/seasonalEffects";
 
 interface DefaultViewProps {
   data: AppData;
@@ -106,6 +108,11 @@ export function DefaultView({
       exit={{ opacity: 0 }}
       transition={{ duration: 0.3, ease: "easeInOut" }}
     >
+      {/* Seasonal snow: only for stories listed in data/seasonalEffects.ts, dark mode only */}
+      {CONFIGS.Layout.Options.isUseDarkMode && seasonalEffectFor(story) === "snow" && (
+        <SnowOverlay mode="screen" />
+      )}
+
       {/* ===== TESTER DEBUG TOOL (Dùng data từ Hook) ===== */}
       {CONFIGS.Dev.isDebug && (
         <div className="fixed top-20 right-4 z-[100] bg-black/80 p-4 rounded-lg border border-yellow-500 shadow-xl w-72">

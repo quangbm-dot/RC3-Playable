@@ -4,6 +4,8 @@ import "../styles/animations.css";
 import { CONFIGS } from "../data/configs";
 import styles from "./BlurHeadView.module.scss";
 import { useStoryTracker } from "./useStoryTracker";
+import { SnowOverlay } from "./SnowOverlay";
+import { seasonalEffectFor } from "../data/seasonalEffects";
 import ringImg from "../assets/typeO/ring.png";
 import handImg from "../assets/typeO/hand.png";
 
@@ -85,6 +87,8 @@ export function BlurHeadView({ story, onCallToAction }: BlurHeadViewProps) {
           <div className={styles.headerBg}>
             <img src={story.image} alt="" draggable={false} />
           </div>
+          {/* Seasonal snow over the dark header only (data/seasonalEffects.ts) */}
+          {seasonalEffectFor(story) === "snow" && <SnowOverlay mode="container" count={25} />}
           <div className={styles.inner}>
             <div className={styles.bookInfo}>
               <img className={styles.cover} src={story.image} alt={title} draggable={false} />
