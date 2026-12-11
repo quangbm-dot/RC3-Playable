@@ -1,4 +1,5 @@
-// Artwork is 760 x 155 (aspect ~4.9 : 1). Sparkle positions are % of that box.
+// Layered Christmas CTA. Box = the base artwork, 760 x 155 (aspect ~4.9 : 1).
+// Tree / gift / sparkle positions are % of that box (from automation/make-xmas-cta.py).
 
 .wrap {
   position: relative;
@@ -6,11 +7,17 @@
   width: 100%;
   max-width: 440px;
   margin: 0 auto;
+}
+
+// Button body: heartbeat + glow + light sweep.
+.pulse {
+  position: relative;
+  display: block;
   transform-origin: 50% 60%;
   animation: xmas-heartbeat 1.6s ease-in-out infinite;
 }
 
-.art {
+.base {
   display: block;
   width: 100%;
   height: auto;
@@ -18,7 +25,6 @@
   animation: xmas-glow 1.6s ease-in-out infinite;
 }
 
-// Light sweep, clipped to the button shape by the mask set inline (same image).
 .shine {
   position: absolute;
   inset: 0;
@@ -30,15 +36,41 @@
   background: linear-gradient(
     105deg,
     rgba(255, 255, 255, 0) 40%,
-    rgba(255, 255, 255, 0.7) 50%,
+    rgba(255, 255, 255, 0.75) 50%,
     rgba(255, 255, 255, 0) 60%
   );
   background-size: 300% 100%;
   background-repeat: no-repeat;
-  animation: xmas-shine 2.6s ease-in-out infinite;
+  animation: xmas-shine 2.4s ease-in-out infinite;
 }
 
-// Four-point sparkle drawn with two crossed gradients.
+// Pine tree: sways from its trunk.
+.tree {
+  position: absolute;
+  left: -1%;
+  top: -4%;
+  width: 17.5%;
+  height: auto;
+  pointer-events: none;
+  transform-origin: 50% 95%;
+  filter: drop-shadow(0 2px 3px rgba(0, 0, 0, 0.35));
+  animation: xmas-tree-sway 1.6s ease-in-out infinite alternate;
+}
+
+// Gift box: hops, squashes on landing and wiggles.
+.gift {
+  position: absolute;
+  left: 84.5%;
+  bottom: 2%;
+  width: 15.5%;
+  height: auto;
+  pointer-events: none;
+  transform-origin: 50% 100%;
+  filter: drop-shadow(0 3px 3px rgba(0, 0, 0, 0.35));
+  animation: xmas-gift-hop 1.6s ease-in-out infinite;
+}
+
+// Four-point sparkle.
 .sparkle {
   position: absolute;
   width: 18px;
@@ -50,36 +82,56 @@
     linear-gradient(0deg, rgba(255, 255, 255, 0) 40%, #fff 50%, rgba(255, 255, 255, 0) 60%) center / 2px 100% no-repeat,
     linear-gradient(90deg, rgba(255, 255, 255, 0) 40%, #fff 50%, rgba(255, 255, 255, 0) 60%) center / 100% 2px no-repeat;
   filter: drop-shadow(0 0 3px rgba(255, 230, 140, 0.95));
-  animation: xmas-twinkle 1.5s ease-in-out infinite;
+  animation: xmas-twinkle 1.4s ease-in-out infinite;
 }
 
 .star {
-  left: 7.9%;
-  top: 7%;
-  animation-delay: 0s;
+  left: 7.6%;
+  top: 4%;
 }
 
 .snowA {
   left: 34%;
-  top: 14%;
+  top: 12%;
   width: 14px;
   height: 14px;
   animation-delay: 0.5s;
 }
 
 .snowB {
-  left: 71%;
-  top: 9%;
+  left: 72%;
+  top: 8%;
   width: 14px;
   height: 14px;
   animation-delay: 1s;
 }
 
 .bow {
-  left: 92.5%;
-  top: 36%;
-  animation-delay: 0.75s;
+  left: 92%;
+  top: 30%;
+  animation-delay: 0.7s;
 }
+
+// A few snowflakes drifting down over the button.
+.flake {
+  position: absolute;
+  top: -12%;
+  width: 5px;
+  height: 5px;
+  border-radius: 50%;
+  background: #fff;
+  box-shadow: 0 0 4px rgba(255, 255, 255, 0.9);
+  pointer-events: none;
+  opacity: 0;
+  animation: xmas-flake 3s linear infinite;
+}
+
+.f0 { left: 22%; animation-delay: 0s; }
+.f1 { left: 41%; animation-delay: 0.6s; width: 4px; height: 4px; }
+.f2 { left: 57%; animation-delay: 1.2s; }
+.f3 { left: 66%; animation-delay: 1.8s; width: 3px; height: 3px; }
+.f4 { left: 30%; animation-delay: 2.3s; width: 4px; height: 4px; }
+.f5 { left: 78%; animation-delay: 0.9s; width: 3px; height: 3px; }
 
 @keyframes xmas-heartbeat {
   0%,
@@ -101,7 +153,7 @@
     filter: drop-shadow(0 0 3px rgba(255, 214, 90, 0.4));
   }
   50% {
-    filter: drop-shadow(0 0 12px rgba(255, 214, 90, 0.95));
+    filter: drop-shadow(0 0 14px rgba(255, 214, 90, 1));
   }
 }
 
@@ -115,6 +167,43 @@
   }
 }
 
+@keyframes xmas-tree-sway {
+  from {
+    transform: rotate(-6deg);
+  }
+  to {
+    transform: rotate(6deg);
+  }
+}
+
+@keyframes xmas-gift-hop {
+  0%,
+  100% {
+    transform: translateY(0) scale(1, 1) rotate(0deg);
+  }
+  12% {
+    transform: translateY(0) scale(1.08, 0.9) rotate(0deg); // crouch
+  }
+  30% {
+    transform: translateY(-22%) scale(0.95, 1.06) rotate(-8deg); // jump
+  }
+  45% {
+    transform: translateY(0) scale(1.1, 0.88) rotate(0deg); // land
+  }
+  55% {
+    transform: translateY(0) scale(1, 1) rotate(7deg);
+  }
+  65% {
+    transform: translateY(0) rotate(-5deg);
+  }
+  75% {
+    transform: translateY(0) rotate(3deg);
+  }
+  85% {
+    transform: translateY(0) rotate(0deg);
+  }
+}
+
 @keyframes xmas-twinkle {
   0%,
   100% {
@@ -123,6 +212,23 @@
   }
   50% {
     opacity: 1;
-    transform: scale(1.1) rotate(45deg);
+    transform: scale(1.15) rotate(45deg);
+  }
+}
+
+@keyframes xmas-flake {
+  0% {
+    opacity: 0;
+    transform: translate(0, 0);
+  }
+  15% {
+    opacity: 1;
+  }
+  85% {
+    opacity: 1;
+  }
+  100% {
+    opacity: 0;
+    transform: translate(10px, 900%);
   }
 }
