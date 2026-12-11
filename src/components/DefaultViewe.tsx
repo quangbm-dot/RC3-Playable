@@ -22,6 +22,7 @@ import { SnowOverlay } from "./SnowOverlay";
 import { ChristmasCtaButton } from "./ChristmasCtaButton";
 import { seasonalEffectFor } from "../data/seasonalEffects";
 
+import { coverFocusFor } from "../data/coverFocus";
 interface DefaultViewProps {
   data: AppData;
   story: Story;
@@ -192,7 +193,7 @@ export function DefaultView({
       {/* ===== Half Cover Header ===== */}
       {CONFIGS.Layout.halfCoverBook.isUse && (
         <motion.div className="fixed top-0 left-0 right-0 z-10 overflow-hidden" style={{ height: smoothHeight }}>
-          <motion.img src={headerImage} alt={story.name} className="h-full w-full object-cover" style={{ scale }} />
+          <motion.img src={headerImage} alt={story.name} className="h-full w-full object-cover" style={{ scale, objectPosition: headerImage === story.image ? coverFocusFor(story) : undefined }} />
           {CONFIGS.Layout.V10_Layout.isUse && (
             <div className={clsx(styles.storyTitle_Wrap, styles[storyTitleImage])} style={{ bottom: titleBottom }}>
               <motion.img src={story.storyTitle} alt="" className={clsx(styles.storyTitle)} />

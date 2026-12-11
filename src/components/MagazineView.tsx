@@ -19,6 +19,7 @@ import { useTitleBottom } from "./useTitleBottom";
 import { EndCard } from "./EndCard";
 import type { InteractiveNode } from "../data/interactiveTypes";
 
+import { coverFocusFor } from "../data/coverFocus";
 interface MagazineViewProps {
   data: AppData;
   story: Story;
@@ -199,7 +200,7 @@ export function MagazineView({
             src={headerImage}
             alt={story.name}
             className="h-full w-full object-cover"
-            style={{ scale }}
+            style={{ scale, objectPosition: headerImage === story.image ? coverFocusFor(story) : undefined }}
           />
 
           <div className={clsx(styles.storyTitle_Wrap, styles[storyTitleImage])} style={{ bottom: titleBottom }}>

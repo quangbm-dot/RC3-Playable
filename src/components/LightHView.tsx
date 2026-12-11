@@ -12,6 +12,7 @@ import { useState } from "react";
 import clsx from "clsx";
 import styles from "./DefaultView.module.scss";
 import { RichText } from "./RichText";
+import { coverFocusFor } from "../data/coverFocus";
 import { useStoryTracker } from "./useStoryTracker"; // <-- IMPORT HOOK
 
 interface LightHViewProps {
@@ -109,7 +110,7 @@ export function LightHView({
       {/* ===== Header Image ===== */}
       {CONFIGS.Layout.halfCoverBook.isUse && (
         <motion.div className="fixed top-0 left-0 right-0 z-10 overflow-hidden" style={{ height: smoothHeight }}>
-          <motion.img src={headerImage} alt={story.name} className="h-full w-full object-cover" style={{ scale }} />
+          <motion.img src={headerImage} alt={story.name} className="h-full w-full object-cover" style={{ scale, objectPosition: headerImage === story.image ? coverFocusFor(story) : undefined }} />
           {/* ... Các thành phần UI header giữ nguyên ... */}
         </motion.div>
       )}
