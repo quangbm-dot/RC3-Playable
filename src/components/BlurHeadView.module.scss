@@ -310,3 +310,51 @@
     animation: none;
   }
 }
+
+// Christmas artwork CTA (data/seasonalEffects.ts): transparent button around the image.
+.xmasButton {
+  position: relative;
+  display: block;
+  width: 100%;
+  padding: 0;
+  border: 0;
+  background: none;
+  cursor: pointer;
+  -webkit-tap-highlight-color: transparent;
+}
+
+// Tap hint sits between the label and the gift box.
+.xmasRing {
+  position: absolute;
+  top: 58%;
+  left: 77%;
+  z-index: 100;
+  width: 30px;
+  height: 30px;
+  margin: -15px 0 0 -15px;
+  border-radius: 50%;
+  pointer-events: none;
+  animation: ringScale 0.75s linear infinite;
+}
+
+.xmasHand {
+  position: absolute;
+  top: 58%;
+  left: 77%;
+  z-index: 2;
+  width: 35px;
+  height: 35px;
+  margin: 2px 0 0 -8px;
+  pointer-events: none;
+  animation: xmasHandTap 0.75s linear infinite;
+}
+
+@keyframes xmasHandTap {
+  0%,
+  100% {
+    transform: translate(6px, 14px);
+  }
+  50% {
+    transform: translate(0, 0);
+  }
+}

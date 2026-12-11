@@ -1,0 +1,128 @@
+// Artwork is 760 x 155 (aspect ~4.9 : 1). Sparkle positions are % of that box.
+
+.wrap {
+  position: relative;
+  display: block;
+  width: 100%;
+  max-width: 440px;
+  margin: 0 auto;
+  transform-origin: 50% 60%;
+  animation: xmas-heartbeat 1.6s ease-in-out infinite;
+}
+
+.art {
+  display: block;
+  width: 100%;
+  height: auto;
+  pointer-events: none;
+  animation: xmas-glow 1.6s ease-in-out infinite;
+}
+
+// Light sweep, clipped to the button shape by the mask set inline (same image).
+.shine {
+  position: absolute;
+  inset: 0;
+  pointer-events: none;
+  -webkit-mask-size: 100% 100%;
+  mask-size: 100% 100%;
+  -webkit-mask-repeat: no-repeat;
+  mask-repeat: no-repeat;
+  background: linear-gradient(
+    105deg,
+    rgba(255, 255, 255, 0) 40%,
+    rgba(255, 255, 255, 0.7) 50%,
+    rgba(255, 255, 255, 0) 60%
+  );
+  background-size: 300% 100%;
+  background-repeat: no-repeat;
+  animation: xmas-shine 2.6s ease-in-out infinite;
+}
+
+// Four-point sparkle drawn with two crossed gradients.
+.sparkle {
+  position: absolute;
+  width: 18px;
+  height: 18px;
+  margin: -9px 0 0 -9px;
+  pointer-events: none;
+  background:
+    radial-gradient(circle, #fff 0 2px, rgba(255, 255, 255, 0) 3px),
+    linear-gradient(0deg, rgba(255, 255, 255, 0) 40%, #fff 50%, rgba(255, 255, 255, 0) 60%) center / 2px 100% no-repeat,
+    linear-gradient(90deg, rgba(255, 255, 255, 0) 40%, #fff 50%, rgba(255, 255, 255, 0) 60%) center / 100% 2px no-repeat;
+  filter: drop-shadow(0 0 3px rgba(255, 230, 140, 0.95));
+  animation: xmas-twinkle 1.5s ease-in-out infinite;
+}
+
+.star {
+  left: 7.9%;
+  top: 7%;
+  animation-delay: 0s;
+}
+
+.snowA {
+  left: 34%;
+  top: 14%;
+  width: 14px;
+  height: 14px;
+  animation-delay: 0.5s;
+}
+
+.snowB {
+  left: 71%;
+  top: 9%;
+  width: 14px;
+  height: 14px;
+  animation-delay: 1s;
+}
+
+.bow {
+  left: 92.5%;
+  top: 36%;
+  animation-delay: 0.75s;
+}
+
+@keyframes xmas-heartbeat {
+  0%,
+  40%,
+  100% {
+    transform: scale(1);
+  }
+  15% {
+    transform: scale(1.06);
+  }
+  28% {
+    transform: scale(1.02);
+  }
+}
+
+@keyframes xmas-glow {
+  0%,
+  100% {
+    filter: drop-shadow(0 0 3px rgba(255, 214, 90, 0.4));
+  }
+  50% {
+    filter: drop-shadow(0 0 12px rgba(255, 214, 90, 0.95));
+  }
+}
+
+@keyframes xmas-shine {
+  0% {
+    background-position: 150% 0;
+  }
+  60%,
+  100% {
+    background-position: -50% 0;
+  }
+}
+
+@keyframes xmas-twinkle {
+  0%,
+  100% {
+    opacity: 0;
+    transform: scale(0.4) rotate(0deg);
+  }
+  50% {
+    opacity: 1;
+    transform: scale(1.1) rotate(45deg);
+  }
+}

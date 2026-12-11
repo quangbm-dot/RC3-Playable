@@ -5,7 +5,7 @@ import { CONFIGS } from "../data/configs";
 import styles from "./BlurHeadView.module.scss";
 import { useStoryTracker } from "./useStoryTracker";
 import { SnowOverlay } from "./SnowOverlay";
-import { ChristmasCtaDecor } from "./ChristmasCtaDecor";
+import { ChristmasCtaButton } from "./ChristmasCtaButton";
 import { seasonalEffectFor } from "../data/seasonalEffects";
 import ringImg from "../assets/typeO/ring.png";
 import handImg from "../assets/typeO/hand.png";
@@ -143,12 +143,20 @@ export function BlurHeadView({ story, onCallToAction }: BlurHeadViewProps) {
 
         <div className={styles.bottom}>
           <div className={styles.inner}>
-            <button type="button" className={styles.button} onClick={() => handleCallToAction("cta_button")}>
-              {isSnow && <ChristmasCtaDecor giftSide="left" capInset={22} />}
-              Continue
-              <img className={styles.ring} src={ringImg} alt="" draggable={false} />
-              <img className={styles.hand} src={handImg} alt="" draggable={false} />
-            </button>
+            {isSnow ? (
+              // Christmas artwork button (data/seasonalEffects.ts); ring + hand moved below the gift.
+              <button type="button" className={styles.xmasButton} onClick={() => handleCallToAction("cta_button")}>
+                <ChristmasCtaButton variant="red" />
+                <img className={styles.xmasRing} src={ringImg} alt="" draggable={false} />
+                <img className={styles.xmasHand} src={handImg} alt="" draggable={false} />
+              </button>
+            ) : (
+              <button type="button" className={styles.button} onClick={() => handleCallToAction("cta_button")}>
+                Continue
+                <img className={styles.ring} src={ringImg} alt="" draggable={false} />
+                <img className={styles.hand} src={handImg} alt="" draggable={false} />
+              </button>
+            )}
           </div>
         </div>
       </div>

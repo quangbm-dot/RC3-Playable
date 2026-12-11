@@ -2,6 +2,11 @@
 .container {
   pointer-events: none;
   overflow: hidden;
+  transition: opacity 0.8s ease-out;
+}
+
+.fading {
+  opacity: 0;
 }
 
 // Above the page content, below the CTA bar (z-10) and debug tools.

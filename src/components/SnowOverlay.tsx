@@ -5,6 +5,8 @@ interface SnowOverlayProps {
   /** "screen": fixed over the whole viewport. "container": fills the nearest positioned parent. */
   mode: "screen" | "container";
   count?: number;
+  /** Fade the snow out (the parent unmounts it afterwards). */
+  fading?: boolean;
 }
 
 /** Deterministic pseudo-random so flakes do not jump around between renders. */
@@ -14,7 +16,7 @@ function rand(seed: number) {
 }
 
 /** Decorative falling snow (CSS only, no images). Never blocks taps or scrolling. */
-export function SnowOverlay({ mode, count = 40 }: SnowOverlayProps) {
+export function SnowOverlay({ mode, count = 40, fading = false }: SnowOverlayProps) {
   // Full screen falls slowly; the short Type O header needs a shorter trip to look the same speed.
   const [minFall, spread] = mode === "screen" ? [7, 7] : [3, 3];
   const flakes = useMemo(
@@ -36,7 +38,10 @@ export function SnowOverlay({ mode, count = 40 }: SnowOverlayProps) {
   );
 
   return (
-    <div className={mode === "screen" ? styles.screen : styles.container} aria-hidden="true">
+    <div
+      className={`${mode === "screen" ? styles.screen : styles.container} ${fading ? styles.fading : ""}`}
+      aria-hidden="true"
+    >
       {flakes.map((f, i) => (
         <span
           key={i}

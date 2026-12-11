@@ -8,7 +8,7 @@ import {
 } from "framer-motion";
 import "../styles/animations.css";
 import { CONFIGS } from "../data/configs";
-import { useState } from "react";
+import { useEffect, useState } from "react";
 import clsx from "clsx";
 import styles from "./DefaultView.module.scss";
 import { RichText } from "./RichText";
@@ -19,7 +19,7 @@ import { useTitleBottom } from "./useTitleBottom";
 import type { InteractiveNode } from "../data/interactiveTypes";
 import { useStoryTracker } from "./useStoryTracker"; // <-- 1. IMPORT HOOK BẠN VỪA TẠO
 import { SnowOverlay } from "./SnowOverlay";
-import { ChristmasCtaDecor } from "./ChristmasCtaDecor";
+import { ChristmasCtaButton } from "./ChristmasCtaButton";
 import { seasonalEffectFor } from "../data/seasonalEffects";
 
 interface DefaultViewProps {
@@ -58,8 +58,16 @@ export function DefaultView({
   let CTAButtonOverlay = `from-black/100 via-black/80 to-black/10`;
   // Christmas look (snow + decorated CTA) for stories listed in data/seasonalEffects.ts, dark mode only.
   const isSnow = CONFIGS.Layout.Options.isUseDarkMode && seasonalEffectFor(story) === "snow";
+  // Snow only welcomes the reader: once they scroll down to read it fades out and stays off.
+  const [snowPhase, setSnowPhase] = useState<"on" | "fading" | "off">("on");
+  useEffect(() => {
+    if (snowPhase !== "fading") return;
+    const t = setTimeout(() => setSnowPhase("off"), 900);
+    return () => clearTimeout(t);
+  }, [snowPhase]);
 
   useMotionValueEvent(scrollY, "change", (latest) => {
+    if (isSnow && snowPhase === "on" && latest > 60) setSnowPhase("fading");
     if (latest >= 400) {
       setHeaderImage(story.titleImage);
       setStoryTitleImage("hidden");
@@ -197,7 +205,7 @@ export function DefaultView({
           )}
           <div className={`absolute inset-0 bg-gradient-to-t ${CONFIGS.Layout.V10_Layout.isUse ? "from-black/100 via-black/10 to-black/30" : "from-black/80 via-black/20 to-black/30"}`} />
           {/* Seasonal snow over the cover header only, so the reading area stays clean (data/seasonalEffects.ts) */}
-          {isSnow && <SnowOverlay mode="container" />}
+          {isSnow && snowPhase !== "off" && <SnowOverlay mode="container" fading={snowPhase === "fading"} />}
           <motion.h1 className="absolute bottom-0 left-0 right-0 text-3xl sm:text-5xl font-semibold text-center my-3 px-4 text-white" style={{ opacity: titleOpacity, y: titleY }}>
             {story.name}
           </motion.h1>
@@ -258,16 +266,25 @@ export function DefaultView({
       <EndCard show={interactive.ended} onCta={() => handleCallToAction("end_card")} />
 
       {/* ===== CTA Button ===== */}
-      <motion.div className={clsx(styles.CTA_Button, "fixed bottom-0 left-0 right-0 z-10 text-center bg-gradient-to-t", CTAButtonOverlay)}>
-        <motion.div
-          onClick={handleCallToAction} // <-- KÍCH HOẠT HÀM CTA TỪ HOOK
-          className={clsx(styles.CTA_btns_inner, "relative px-8 sm:px-12 py-2 sm:py-4 text-xl sm:text-4xl font-semibold text-black bg-yellow-300 rounded-xl mx-6 cursor-pointer")}
-          whileHover={{ scale: 1.05 }}
-          whileTap={{ scale: 0.95 }}
-        >
-          {isSnow && <ChristmasCtaDecor giftSide="right" />}
-          CONTINUE READING
-        </motion.div>
+      <motion.div
+        className={clsx(styles.CTA_Button, "fixed bottom-0 left-0 right-0 z-10 text-center bg-gradient-to-t", CTAButtonOverlay)}
+        style={isSnow ? { animation: "none" } : undefined} // the Christmas button has its own pulse
+      >
+        {isSnow ? (
+          // Christmas artwork button (data/seasonalEffects.ts)
+          <motion.div onClick={handleCallToAction} className="mx-3 cursor-pointer" whileTap={{ scale: 0.95 }}>
+            <ChristmasCtaButton variant="yellow" />
+          </motion.div>
+        ) : (
+          <motion.div
+            onClick={handleCallToAction} // <-- KÍCH HOẠT HÀM CTA TỪ HOOK
+            className={clsx(styles.CTA_btns_inner, "px-8 sm:px-12 py-2 sm:py-4 text-xl sm:text-4xl font-semibold text-black bg-yellow-300 rounded-xl mx-6 cursor-pointer")}
+            whileHover={{ scale: 1.05 }}
+            whileTap={{ scale: 0.95 }}
+          >
+            CONTINUE READING
+          </motion.div>
+        )}
       </motion.div>
     </motion.div>
   );
