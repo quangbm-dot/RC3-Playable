@@ -1,0 +1,137 @@
+// Decorations live inside the CTA button (position: relative). They sit above the button
+// background but stay small and at the edges so the label remains readable.
+
+.glow {
+  position: absolute;
+  inset: 0;
+  border-radius: inherit;
+  pointer-events: none;
+  animation: xmas-glow 1.6s ease-in-out infinite;
+}
+
+.cap {
+  position: absolute;
+  top: -7px;
+  height: 14px;
+
+  z-index: 3;
+  pointer-events: none;
+  filter: drop-shadow(0 1px 1px rgba(0, 0, 0, 0.25));
+}
+
+.tree {
+  position: absolute;
+  left: -12px;
+  bottom: -2px;
+  width: 38px;
+  height: 50px;
+  z-index: 3;
+  filter: drop-shadow(0 2px 2px rgba(0, 0, 0, 0.35));
+  animation: xmas-sway 2.4s ease-in-out infinite alternate;
+  transform-origin: 50% 100%;
+}
+
+.giftRight,
+.giftLeft {
+  position: absolute;
+  bottom: -4px;
+  width: 32px;
+  height: 32px;
+  z-index: 3;
+  filter: drop-shadow(0 2px 2px rgba(0, 0, 0, 0.35));
+  animation: xmas-hop 1.8s ease-in-out infinite;
+  transform-origin: 50% 100%;
+}
+
+.giftRight {
+  right: -10px;
+}
+
+// Next to the tree (Type O keeps the right side for its ring + hand).
+.giftLeft {
+  left: 22px;
+  bottom: -6px;
+  width: 28px;
+  height: 28px;
+}
+
+.star {
+  transform-origin: 20px 5px;
+  animation: xmas-twinkle 1.2s ease-in-out infinite;
+}
+
+.sparkle {
+  position: absolute;
+  width: 10px;
+  height: 10px;
+  z-index: 3;
+  pointer-events: none;
+  animation: xmas-twinkle 1.4s ease-in-out infinite;
+}
+
+.s1 {
+  top: -12px;
+  left: 30%;
+  animation-delay: 0s;
+}
+
+.s2 {
+  top: -14px;
+  left: 62%;
+  width: 8px;
+  height: 8px;
+  animation-delay: 0.5s;
+}
+
+.s3 {
+  bottom: -8px;
+  left: 46%;
+  width: 7px;
+  height: 7px;
+  animation-delay: 0.9s;
+}
+
+@keyframes xmas-glow {
+  0%,
+  100% {
+    box-shadow: 0 0 6px 1px rgba(255, 210, 63, 0.45);
+  }
+  50% {
+    box-shadow: 0 0 18px 6px rgba(255, 210, 63, 0.85);
+  }
+}
+
+@keyframes xmas-twinkle {
+  0%,
+  100% {
+    opacity: 0.25;
+    transform: scale(0.7);
+  }
+  50% {
+    opacity: 1;
+    transform: scale(1.15);
+  }
+}
+
+@keyframes xmas-sway {
+  from {
+    transform: rotate(-4deg);
+  }
+  to {
+    transform: rotate(4deg);
+  }
+}
+
+@keyframes xmas-hop {
+  0%,
+  70%,
+  100% {
+    transform: translateY(0);
+  }
+  80% {
+    transform: translateY(-5px) rotate(-6deg);
+  }
+  90% {
+    transform: translateY(0) rotate(4deg);
+  }
+}

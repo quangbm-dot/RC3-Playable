@@ -5,6 +5,7 @@ import { CONFIGS } from "../data/configs";
 import styles from "./BlurHeadView.module.scss";
 import { useStoryTracker } from "./useStoryTracker";
 import { SnowOverlay } from "./SnowOverlay";
+import { ChristmasCtaDecor } from "./ChristmasCtaDecor";
 import { seasonalEffectFor } from "../data/seasonalEffects";
 import ringImg from "../assets/typeO/ring.png";
 import handImg from "../assets/typeO/hand.png";
@@ -30,6 +31,8 @@ interface BlurHeadViewProps {
 export function BlurHeadView({ story, onCallToAction }: BlurHeadViewProps) {
   const { chapters, chapterRefs, handleCallToAction, handleUserInteraction, debug } = useStoryTracker(story, onCallToAction);
   const title = (story.title || story.displayName || "").trim();
+  // Christmas look (snow in the header + decorated CTA) for stories listed in data/seasonalEffects.ts.
+  const isSnow = seasonalEffectFor(story) === "snow";
   const star = (cls: string, k: number) => (
     <svg key={k} className={cls} viewBox="0 0 24 24" aria-hidden="true">
       <path className={styles.starFill} d={STAR} />
@@ -88,7 +91,7 @@ export function BlurHeadView({ story, onCallToAction }: BlurHeadViewProps) {
             <img src={story.image} alt="" draggable={false} />
           </div>
           {/* Seasonal snow over the dark header only (data/seasonalEffects.ts) */}
-          {seasonalEffectFor(story) === "snow" && <SnowOverlay mode="container" count={25} />}
+          {isSnow && <SnowOverlay mode="container" count={25} />}
           <div className={styles.inner}>
             <div className={styles.bookInfo}>
               <img className={styles.cover} src={story.image} alt={title} draggable={false} />
@@ -141,6 +144,7 @@ export function BlurHeadView({ story, onCallToAction }: BlurHeadViewProps) {
         <div className={styles.bottom}>
           <div className={styles.inner}>
             <button type="button" className={styles.button} onClick={() => handleCallToAction("cta_button")}>
+              {isSnow && <ChristmasCtaDecor giftSide="left" capInset={22} />}
               Continue
               <img className={styles.ring} src={ringImg} alt="" draggable={false} />
               <img className={styles.hand} src={handImg} alt="" draggable={false} />

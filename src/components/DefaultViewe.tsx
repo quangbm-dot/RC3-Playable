@@ -19,6 +19,7 @@ import { useTitleBottom } from "./useTitleBottom";
 import type { InteractiveNode } from "../data/interactiveTypes";
 import { useStoryTracker } from "./useStoryTracker"; // <-- 1. IMPORT HOOK BẠN VỪA TẠO
 import { SnowOverlay } from "./SnowOverlay";
+import { ChristmasCtaDecor } from "./ChristmasCtaDecor";
 import { seasonalEffectFor } from "../data/seasonalEffects";
 
 interface DefaultViewProps {
@@ -55,6 +56,8 @@ export function DefaultView({
   let textColorClassList: string = "";
   let pagePaddingTop = CONFIGS.Layout.halfCoverBook.isUse ? "pt-[50vh]" : "pt-[30vh]";
   let CTAButtonOverlay = `from-black/100 via-black/80 to-black/10`;
+  // Christmas look (snow + decorated CTA) for stories listed in data/seasonalEffects.ts, dark mode only.
+  const isSnow = CONFIGS.Layout.Options.isUseDarkMode && seasonalEffectFor(story) === "snow";
 
   useMotionValueEvent(scrollY, "change", (latest) => {
     if (latest >= 400) {
@@ -108,11 +111,6 @@ export function DefaultView({
       exit={{ opacity: 0 }}
       transition={{ duration: 0.3, ease: "easeInOut" }}
     >
-      {/* Seasonal snow: only for stories listed in data/seasonalEffects.ts, dark mode only */}
-      {CONFIGS.Layout.Options.isUseDarkMode && seasonalEffectFor(story) === "snow" && (
-        <SnowOverlay mode="screen" />
-      )}
-
       {/* ===== TESTER DEBUG TOOL (Dùng data từ Hook) ===== */}
       {CONFIGS.Dev.isDebug && (
         <div className="fixed top-20 right-4 z-[100] bg-black/80 p-4 rounded-lg border border-yellow-500 shadow-xl w-72">
@@ -198,6 +196,8 @@ export function DefaultView({
             </div>
           )}
           <div className={`absolute inset-0 bg-gradient-to-t ${CONFIGS.Layout.V10_Layout.isUse ? "from-black/100 via-black/10 to-black/30" : "from-black/80 via-black/20 to-black/30"}`} />
+          {/* Seasonal snow over the cover header only, so the reading area stays clean (data/seasonalEffects.ts) */}
+          {isSnow && <SnowOverlay mode="container" />}
           <motion.h1 className="absolute bottom-0 left-0 right-0 text-3xl sm:text-5xl font-semibold text-center my-3 px-4 text-white" style={{ opacity: titleOpacity, y: titleY }}>
             {story.name}
           </motion.h1>
@@ -261,10 +261,11 @@ export function DefaultView({
       <motion.div className={clsx(styles.CTA_Button, "fixed bottom-0 left-0 right-0 z-10 text-center bg-gradient-to-t", CTAButtonOverlay)}>
         <motion.div
           onClick={handleCallToAction} // <-- KÍCH HOẠT HÀM CTA TỪ HOOK
-          className={clsx(styles.CTA_btns_inner, "px-8 sm:px-12 py-2 sm:py-4 text-xl sm:text-4xl font-semibold text-black bg-yellow-300 rounded-xl mx-6 cursor-pointer")}
+          className={clsx(styles.CTA_btns_inner, "relative px-8 sm:px-12 py-2 sm:py-4 text-xl sm:text-4xl font-semibold text-black bg-yellow-300 rounded-xl mx-6 cursor-pointer")}
           whileHover={{ scale: 1.05 }}
           whileTap={{ scale: 0.95 }}
         >
+          {isSnow && <ChristmasCtaDecor giftSide="right" />}
           CONTINUE READING
         </motion.div>
       </motion.div>

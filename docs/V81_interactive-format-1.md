@@ -290,4 +290,4 @@ Dev server `npm run dev`, rồi:
 ## 31. V111 - build từ CSV (the-enemy-alphas-christmas-truce)
 
 - CSV `...clipboard-V111.csv`: 1 truyện, 14 dòng (A, B, C, D, L, N, O x 5 chapter / Hook 3 chapter) -> 112 file trong `build/V111/<mạng>/`. Quy trình giống mục 25.
-- Hiệu ứng tuyết rơi (chỉ truyện này): bật qua `src/data/seasonalEffects.ts` (slug -> "snow"). Type A: tuyết toàn màn hình (chỉ dark mode); Type O: tuyết chỉ trong header tối. Component `src/components/SnowOverlay.tsx` (CSS thuần, không ảnh, không chặn chạm). Muốn bật cho truyện khác: thêm slug vào file đó.
+- Hiệu ứng Noel (chỉ truyện này): bật qua `src/data/seasonalEffects.ts` (slug -> "snow"). Type A (dark mode) + Type O: tuyết rơi CHỈ trong phần đầu (cover header của A, header tối của O) để không ảnh hưởng vùng đọc; nút CTA được trang trí (`ChristmasCtaDecor`: tuyết phủ mép nút, cây thông, hộp quà, lấp lánh, viền sáng vàng; Type O để hộp quà bên trái vì bên phải có ring + hand). SVG/CSS thuần, không ảnh. Muốn bật cho truyện khác: thêm slug vào file đó.
