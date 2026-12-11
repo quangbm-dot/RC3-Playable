@@ -60,6 +60,8 @@ def is_body(p, variant):
 
 
 GIFT_BOX = (1495, 92, 1748, 370)  # sample gift area (yellow coords)
+MIRROR_LEFT, CAP_END_LEFT = 330, 120     # cap continues behind the tree, mirrored around x=330
+MIRROR_RIGHT, CAP_END_RIGHT = 1440, 1690  # ... and behind the gift, mirrored around x=1440
 
 
 def tree_mask():
@@ -108,14 +110,56 @@ def build_base(variant, dy, tmask):
             removed.add((x, y))  # the old gift is replaced by its own layer
     for (x, y) in removed:
         b[x, y] = row_ref[y] if in_body(x, y) and y in row_ref else (0, 0, 0, 0)
-    # Taper the snow cap into the gift instead of a hard vertical cut (the new gift is smaller).
-    fade0 = gx0 - 70
-    for y in range(0, min(BODY_TOP + 20, rows)):
-        for x in range(fade0, gx0):
-            p = b[x, y]
-            if p[3] and is_white(p):
-                k = (gx0 - x) / (gx0 - fade0)
-                b[x, y] = (p[0], p[1], p[2], int(p[3] * k))
+    # Snow cap behind the tree and the gift: continue it by mirroring the real cap next to it
+    # (keeps the texture and drips), then round the end off like a snow mound. Tree and gift sit
+    # in front, so whatever shows when they move is snow, not a cut edge.
+    cap_rows = min(BODY_TOP + 30, rows)
+
+    def fill_mirror(x_from, x_to, axis):
+        for x in range(x_from, x_to):
+            sx = 2 * axis - x
+            for y in range(cap_rows):
+                src = px[sx, y + dy]
+                if src[3] > 20 and not is_body(src, variant):  # snow incl. its grey shading
+                    b[x, y] = src
+                elif in_body(x, y) and y in row_ref:
+                    b[x, y] = row_ref[y]
+                else:
+                    b[x, y] = (0, 0, 0, 0)
+
+    def round_end(x_end, outward):
+        """Round the cap end at x_end; outward = -1 for the left end, +1 for the right end."""
+        # semi-ellipse end: radius RX horizontally, cap height vertically
+        rx = 70
+        cx = x_end - outward * rx
+        top, bot = 40, BODY_TOP + 8
+        cy, ry = (top + bot) / 2, (bot - top) / 2
+        for x in range(min(cx, x_end), max(cx, x_end) + 1):
+            for y in range(cap_rows):
+                p = b[x, y]
+                if not (p[3] > 20 and not is_body(p, variant)):
+                    continue
+                if ((x - cx) / rx) ** 2 + ((y - cy) / ry) ** 2 > 1:
+                    b[x, y] = row_ref[y] if in_body(x, y) and y in row_ref else (0, 0, 0, 0)
+        # and nothing past the end
+        for x in range(x_end, x_end + outward * 400, outward):
+            if not (0 <= x < im.width):
+                break
+            for y in range(cap_rows):
+                p = b[x, y]
+                if p[3] > 20 and not is_body(p, variant):
+                    b[x, y] = row_ref[y] if in_body(x, y) and y in row_ref else (0, 0, 0, 0)
+
+    # Repaint both body ends completely (under the tree / gift) so the pill outline is clean.
+    for zone in ((0, 312), (1470, im.width)):  # stop before the "C" of CONTINUE (x~322)
+        for x in range(*zone):
+            for y in range(BODY_TOP, min(BODY_BOT + 1, rows)):
+                b[x, y] = row_ref[y] if in_body(x, y) else (0, 0, 0, 0)
+
+    fill_mirror(CAP_END_LEFT, MIRROR_LEFT, MIRROR_LEFT)
+    fill_mirror(MIRROR_RIGHT, CAP_END_RIGHT + 1, MIRROR_RIGHT)
+    round_end(CAP_END_LEFT, -1)
+    round_end(CAP_END_RIGHT, 1)
     out = base.crop((CROP[0], CROP[1], CROP[2], CROP[3]))
     return out.resize((760, round(out.height * SCALE)), Image.LANCZOS)
 
