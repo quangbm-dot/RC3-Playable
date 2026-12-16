@@ -298,3 +298,4 @@ Dev server `npm run dev`, rồi:
 - CSV `...clipboard-V112.csv`: 1 truyện, 14 dòng (A, B, C, D, L, N, O x 5 chapter / Hook 3 chapter) -> 112 file trong `build/V112/<mạng>/`. Quy trình giống mục 25.
 - Cột `name` trong CSV V112 đã có sẵn tiền tố `RC3_Playable_V112_`; script giữ nguyên, vẫn ra folder `build/V112`.
 - Cover không chữ. Mặt nhân vật nằm ở nửa trên ảnh -> thêm slug vào `src/data/coverFocus.ts` ("50% 0%") để Type A/B/C không cắt mất mặt người mẹ.
+- Bị reject "Adult Content" (A/B/C Hook do blurb hiện ngay màn đầu, và Type O): nội dung bỏ thuốc + qua đêm với người lạ. Đã build lại từ `src/assets/csv/...clipboard-V112-safe.csv` (bản sửa nhẹ: bỏ chi tiết bỏ thuốc/drugged/spiked, "slept together" -> "stayed together until morning", bỏ "stripped naked", "heat started in me", "skin was burning"). Sheet gốc vẫn là text cũ.
