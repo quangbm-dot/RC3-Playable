@@ -1,4 +1,4 @@
-// @ts-nocheck -- WIP: Type G view chưa hoàn thiện (return <div/> rỗng). Bỏ dòng này khi đã dựng xong JSX.
+// @ts-nocheck -- WIP: Type G view chưa hoàn thiện UI (return <div/> rỗng). Bỏ dòng này khi đã dựng xong JSX.
 import type { AppData, Story } from "../types";
 import {
   AnimatePresence,
@@ -10,12 +10,12 @@ import {
 } from "framer-motion";
 import "../styles/animations.css";
 import { CONFIGS } from "../data/configs";
-import { useState, useMemo, useRef, useEffect } from "react";
+import { useState } from "react";
 import clsx from "clsx";
 import styles from "./DefaultView.module.scss";
 import tutorialImg from "../assets/cover/tutorial.png";
 import { RichText } from "./RichText";
-import { div } from "framer-motion/client";
+import { useStoryTracker } from "./useStoryTracker"; // <-- IMPORT HOOK
 
 interface DefaultGViewProps {
   data: AppData;
@@ -24,51 +24,19 @@ interface DefaultGViewProps {
   onCallToAction: () => void;
 }
 
-function toRoman(num: number): string {
-  const pairs: Array<[number, string]> = [
-    [1000, "M"], [900, "CM"], [500, "D"], [400, "CD"], [100, "C"], [90, "XC"],
-    [50, "L"], [40, "XL"], [10, "X"], [9, "IX"], [5, "V"], [4, "IV"], [1, "I"],
-  ];
-  let n = Math.max(1, Math.floor(num));
-  let out = "";
-  for (const [val, sym] of pairs) {
-    while (n >= val) {
-      out += sym;
-      n -= val;
-    }
-  }
-  return out;
-}
-
 export function DefaultGView({
   data,
   story,
   onBack,
   onCallToAction,
 }: DefaultGViewProps) {
+  // <-- GỌI HOOK Ở ĐÂY (tracking + copy + chapters, giống A/B/C/D/H/I/K/L/M/N/O)
+  const { chapters, chapterRefs, handleCallToAction, handleUserInteraction, debug } = useStoryTracker(story, onCallToAction);
+
   const [headerImage, setHeaderImage] = useState(story.image);
   const [storyTitleImage, setStoryTitleImage] = useState<"visible" | "hidden">("visible");
   const [hasInteracted, setHasInteracted] = useState(false);
   const { scrollY } = useScroll();
-
-  const codeToCopyRef = useRef<string>("");
-  const chapterRefs = useRef<(HTMLElement | null)[]>([]);
-
-  const [inputValue, setInputValue] = useState("");
-  const [confirmedCode, setConfirmedCode] = useState("");
-
-  const handleConfirmCode = () => {
-    if (inputValue.trim() !== "") {
-      codeToCopyRef.current = inputValue;
-      setConfirmedCode(inputValue);
-    }
-  };
-
-  const handleClearCode = () => {
-    setInputValue("");
-    setConfirmedCode("");
-    codeToCopyRef.current = "";
-  };
 
   let wrapperClassList: string = "";
   let textColorClassList: string = "";
@@ -123,121 +91,6 @@ export function DefaultGView({
   });
   const ribbonX = useSpring(useTransform(progress, [0, 1], [-3, -12]));
   const ribbonY = useSpring(useTransform(progress, [0, 1], [-3, -6]));
-
-  const chapters = useMemo(() => {
-    if (story.chapterHeaders && story.contentEachChapter) {
-      return story.chapterHeaders.map((header, idx) => {
-        let chapterData = "";
-        if (story.storyDataInApp) {
-          chapterData = Array.isArray(story.storyDataInApp)
-            ? story.storyDataInApp[idx]
-            : (story.storyDataInApp as any)[`chapter${idx + 1}`];
-        }
-        return {
-          title: header,
-          body: story.contentEachChapter![idx] || "",
-          data: chapterData || "",
-        };
-      });
-    }
-
-    const entries = Object.entries(story)
-      .filter(([k, v]) => /^chapter\d+$/i.test(k) && typeof v === "string" && v.trim().length)
-      .sort((a, b) => {
-        const na = parseInt(a[0].match(/\d+/)![0], 10);
-        const nb = parseInt(b[0].match(/\d+/)![0], 10);
-        return na - nb;
-      });
-
-    return entries.map(([k, body], idx) => {
-      let chapterData = "";
-      if (story.storyDataInApp) {
-        chapterData = Array.isArray(story.storyDataInApp)
-          ? story.storyDataInApp[idx]
-          : (story.storyDataInApp as any)[k];
-      }
-      return {
-        title: `CHAPTER ${toRoman(idx + 1)}`,
-        body: body as string,
-        data: chapterData || "",
-      };
-    });
-  }, [story]);
-
-  useEffect(() => {
-    if (chapters.length > 0 && !codeToCopyRef.current) {
-      codeToCopyRef.current = chapters[0].data;
-    }
-
-    const observer = new IntersectionObserver(
-      (entries) => {
-        entries.forEach((entry) => {
-          if (entry.isIntersecting) {
-            const chapterIndex = chapterRefs.current.findIndex(
-              (ref) => ref === entry.target
-            );
-
-            if (chapterIndex !== -1 && chapters[chapterIndex]?.data) {
-              codeToCopyRef.current = chapters[chapterIndex].data;
-              console.warn(`StoryDataInApp: `, codeToCopyRef.current);
-            }
-          }
-        });
-      },
-      {
-        root: null,
-        rootMargin: "-20% 0px -60% 0px",
-        threshold: 0,
-      }
-    );
-
-    const currentRefs = chapterRefs.current;
-    currentRefs.forEach((ref) => {
-      if (ref) observer.observe(ref);
-    });
-
-    return () => {
-      currentRefs.forEach((ref) => {
-        if (ref) observer.unobserve(ref);
-      });
-    };
-  }, [chapters]);
-
-  const handleCallToAction = async () => {
-    const textToCopy = codeToCopyRef.current;
-
-    if (!textToCopy) {
-      onCallToAction();
-      return;
-    }
-
-    try {
-      if (navigator.clipboard && window.isSecureContext) {
-        await navigator.clipboard.writeText(textToCopy);
-        console.log("Copy thành công (Cách 1):", textToCopy);
-      } else {
-        const textArea = document.createElement("textarea");
-        textArea.value = textToCopy;
-        textArea.style.position = "absolute";
-        textArea.style.left = "-999999px";
-        textArea.style.top = "-999999px";
-        document.body.appendChild(textArea);
-        textArea.focus();
-        textArea.select();
-        const successful = document.execCommand("copy");
-        textArea.remove();
-        if (successful) {
-          console.log("Copy thành công (Cách 2):", textToCopy);
-        } else {
-          throw new Error("Cả 2 cách copy đều bị Webview chặn!");
-        }
-      }
-    } catch (err) {
-      console.warn("Lỗi khi copy ngầm (chấp nhận bỏ qua để user tải game):", err);
-    } finally {
-      onCallToAction();
-    }
-  };
 
   return (
     <div></div>

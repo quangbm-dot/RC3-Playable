@@ -7,11 +7,12 @@
  *   build/<out>/<network>/<name>.html|zip      (name = the CSV `name` column)
  *
  *   node automation/build-csv.cjs --csv "<file.csv>" [--out auto|<n>] [--networks a,b,c] [--zip-networks a,b]
- *                                 [--type A|B|C|D|L|M|N|O] [--only <row numbers 1,3,5>]
+ *                                 [--type A|B|C|D|I|K|L|M|N|O] [--only <row numbers 1,3,5>]
  *                                 [--prepare-only]   (write the story data for the FIRST selected row and stop: for `npm run dev`;
  *                                                     restore afterwards with git checkout -- src/data)
  *
- * Types A,B,C,D,L. Type L uses the story header banner (<slug>-header.png) and the app logo.
+ * Types A,B,C,D,I,K,L,M,N,O. Type L uses the story header banner (<slug>-header.png) and the app logo.
+ * Types I/K prefer the standalone <slug>.jpg cover (fallback to <slug>-cover.png) - same rule as automate.cjs.
  * Images are swapped for the size-optimised JPGs (automation/optimize-interactive-assets.py <slug>), so each
  * playable stays around 2.5 MB. Zip networks get a .zip with index.html at the root (tiktok + config.json).
  * The interactive layer is switched off (stub data), the clipboard-on-CTA behaviour is unchanged.
@@ -30,7 +31,7 @@ const BUILD_DIR = path.join(PROJECT_ROOT, 'build');
 const DEFAULT_NETWORKS = 'applovin,unity,google,ironsource,mindwork,tiktok,mintegral,facebook';
 const DEFAULT_ZIP_NETWORKS = 'google,mintegral,tiktok,facebook,mindwork';
 const TIKTOK_CONFIG = { playable_orientation: 0 };
-const TYPES = ['A', 'B', 'C', 'D', 'L', 'M', 'N', 'O'];
+const TYPES = ['A', 'B', 'C', 'D', 'I', 'K', 'L', 'M', 'N', 'O'];
 
 /** CSV names start with RC3_V83_...; the delivered files are named RC3_Playable_V83_... (use --keep-csv-name to disable). */
 function fileName(name) {
@@ -123,6 +124,9 @@ async function main() {
         await validateAssets({ projectRoot: PROJECT_ROOT, slug: row.slug, type: row.type });
         await setPlayableType({ projectRoot: PROJECT_ROOT, type: row.type });
         const hasCustomImage = await hasCustomAsset({ projectRoot: PROJECT_ROOT, slug: row.slug });
+        // Type I và K dùng ảnh standalone <slug>.jpg thay cho <slug>-cover.png (fallback về cover.png nếu chưa có).
+        const jpgPath = path.join(PROJECT_ROOT, 'src', 'assets', 'cover', `${row.slug}.jpg`);
+        const coverFile = ['I', 'K'].includes(row.type) && fs.existsSync(jpgPath) ? `${row.slug}.jpg` : '';
         const content = generateDataTs({
             slug: row.slug,
             blurb: row.blurb || '',
@@ -131,7 +135,7 @@ async function main() {
             hasCustomImage,
             title: row.title || '',
             code: row.code || '',
-            coverFile: '',
+            coverFile,
         });
         write('src/data/data.ts', swapOptimized(content, row.slug));
         writeInteractiveStub();
