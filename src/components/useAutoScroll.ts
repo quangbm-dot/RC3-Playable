@@ -1,15 +1,15 @@
 import { useEffect } from "react";
 
 /**
- * Type M: slowly scrolls the page for the reader while they are not scrolling themselves.
- * - starts after START_DELAY ms with no input, at SPEED px/s
- * - any touch / wheel / click / key, or a scroll we did not make, pauses it
- * - resumes after IDLE_RESUME ms without input
+ * Type M: slowly scrolls the page for the reader whenever they are not scrolling themselves.
+ * - starts START_DELAY ms after load, at SPEED px/s
+ * - while the reader is touching or scrolling (wheel, drag, momentum), it stays out of the way
+ * - as soon as their own scrolling stops (RESUME_AFTER ms without input or foreign scroll), it carries on
  * - stops for good at the bottom of the page
  */
-const START_DELAY = 2500;
-const IDLE_RESUME = 3000;
-const SPEED = 28; // px per second, about a comfortable reading pace on a phone
+const START_DELAY = 2000;
+const RESUME_AFTER = 400; // short gap so momentum scroll finishes first, then auto-scroll resumes right away
+const SPEED = 20; // px per second: slower than skimming, still keeps the text moving
 
 export function useAutoScroll(enabled: boolean) {
   useEffect(() => {
@@ -20,19 +20,28 @@ export function useAutoScroll(enabled: boolean) {
     let carry = 0; // sub-pixel distance not yet applied (scrollBy rounds to whole pixels)
     let expectedY = window.scrollY;
     let resumeAt = performance.now() + START_DELAY;
+    let touching = false;
     let finished = false;
 
-    const pause = () => {
-      resumeAt = performance.now() + IDLE_RESUME;
+    const hold = () => {
+      resumeAt = Math.max(resumeAt, performance.now() + RESUME_AFTER);
       carry = 0;
+    };
+    const onTouchStart = () => {
+      touching = true;
+      hold();
+    };
+    const onTouchEnd = () => {
+      touching = false;
+      hold();
     };
 
     const atBottom = () =>
       window.scrollY + window.innerHeight >= document.documentElement.scrollHeight - 2;
 
     const onScroll = () => {
-      // A scroll we did not cause (finger, momentum, scrollbar) counts as the reader taking over.
-      if (Math.abs(window.scrollY - expectedY) > 2) pause();
+      // A scroll we did not cause (finger, momentum, wheel, scrollbar) means the reader is scrolling.
+      if (Math.abs(window.scrollY - expectedY) > 2) hold();
       expectedY = window.scrollY;
     };
 
@@ -40,7 +49,7 @@ export function useAutoScroll(enabled: boolean) {
       raf = requestAnimationFrame(tick);
       const dt = lastFrame ? Math.min(now - lastFrame, 100) : 0;
       lastFrame = now;
-      if (finished || now < resumeAt) return;
+      if (finished || touching || now < resumeAt) return;
       if (atBottom()) {
         finished = true;
         return;
@@ -54,14 +63,20 @@ export function useAutoScroll(enabled: boolean) {
       }
     };
 
-    const inputEvents = ["touchstart", "touchmove", "wheel", "pointerdown", "keydown"] as const;
-    inputEvents.forEach((e) => window.addEventListener(e, pause, { passive: true }));
+    const holdEvents = ["touchmove", "wheel", "pointerdown", "keydown"] as const;
+    holdEvents.forEach((e) => window.addEventListener(e, hold, { passive: true }));
+    window.addEventListener("touchstart", onTouchStart, { passive: true });
+    window.addEventListener("touchend", onTouchEnd, { passive: true });
+    window.addEventListener("touchcancel", onTouchEnd, { passive: true });
     window.addEventListener("scroll", onScroll, { passive: true });
     raf = requestAnimationFrame(tick);
 
     return () => {
       cancelAnimationFrame(raf);
-      inputEvents.forEach((e) => window.removeEventListener(e, pause));
+      holdEvents.forEach((e) => window.removeEventListener(e, hold));
+      window.removeEventListener("touchstart", onTouchStart);
+      window.removeEventListener("touchend", onTouchEnd);
+      window.removeEventListener("touchcancel", onTouchEnd);
       window.removeEventListener("scroll", onScroll);
     };
   }, [enabled]);
