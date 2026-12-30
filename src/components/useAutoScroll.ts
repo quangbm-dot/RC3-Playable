@@ -2,12 +2,12 @@ import { useEffect } from "react";
 
 /**
  * Type M: slowly scrolls the page for the reader whenever they are not scrolling themselves.
- * - starts START_DELAY ms after load, at SPEED px/s
+ * - does nothing at first: the reader starts by scrolling on their own
+ * - once they have scrolled the first time, it takes over at SPEED px/s whenever they stop
  * - while the reader is touching or scrolling (wheel, drag, momentum), it stays out of the way
  * - as soon as their own scrolling stops (RESUME_AFTER ms without input or foreign scroll), it carries on
  * - stops for good at the bottom of the page
  */
-const START_DELAY = 2000;
 const RESUME_AFTER = 400; // short gap so momentum scroll finishes first, then auto-scroll resumes right away
 const SPEED = 20; // px per second: slower than skimming, still keeps the text moving
 
@@ -19,11 +19,13 @@ export function useAutoScroll(enabled: boolean) {
     let lastFrame = 0;
     let carry = 0; // sub-pixel distance not yet applied (scrollBy rounds to whole pixels)
     let expectedY = window.scrollY;
-    let resumeAt = performance.now() + START_DELAY;
+    let armed = false; // becomes true after the reader's first own scroll
+    let resumeAt = Infinity;
     let touching = false;
     let finished = false;
 
     const hold = () => {
+      if (!armed) return;
       resumeAt = Math.max(resumeAt, performance.now() + RESUME_AFTER);
       carry = 0;
     };
@@ -41,7 +43,13 @@ export function useAutoScroll(enabled: boolean) {
 
     const onScroll = () => {
       // A scroll we did not cause (finger, momentum, wheel, scrollbar) means the reader is scrolling.
-      if (Math.abs(window.scrollY - expectedY) > 2) hold();
+      if (Math.abs(window.scrollY - expectedY) > 2) {
+        if (!armed) {
+          armed = true;
+          resumeAt = 0;
+        }
+        hold();
+      }
       expectedY = window.scrollY;
     };
 
@@ -49,7 +57,7 @@ export function useAutoScroll(enabled: boolean) {
       raf = requestAnimationFrame(tick);
       const dt = lastFrame ? Math.min(now - lastFrame, 100) : 0;
       lastFrame = now;
-      if (finished || touching || now < resumeAt) return;
+      if (!armed || finished || touching || now < resumeAt) return;
       if (atBottom()) {
         finished = true;
         return;
