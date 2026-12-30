@@ -9,6 +9,7 @@ export const COVER_FOCUS: Record<string, string> = {
   "the-enemy-alphas-christmas-truce": "50% 0%",
   "the-ceos-secret-son": "50% 0%",
   "the-mafia-wife-walked-away": "50% 25%",
+  "the-three-alphas-who-begged-for-me": "50% 0%",
 };
 
 /** object-position for the cover of this story, or undefined for the default (centre). */

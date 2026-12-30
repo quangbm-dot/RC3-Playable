@@ -304,3 +304,9 @@ Dev server `npm run dev`, rồi:
 
 - CSV `...clipboard-V113.csv`: 1 truyện, 14 dòng (A, B, C, D, L, N, O x 5 chapter / Hook 3 chapter) -> 112 file trong `build/V113/<mạng>/`. Quy trình giống mục 25.
 - Cover không chữ. Thêm `coverFocus` "50% 25%" để Type A/B/C thấy trọn mặt 2 nhân vật mà tiêu đề không che miệng.
+
+## 34. V114 - build từ CSV (the-three-alphas-who-begged-for-me)
+
+- CSV `...clipboard-V114.csv`: 1 truyện, 14 dòng (A, B, C, D, L, N, O x 5 chapter / Hook 3 chapter) -> 112 file trong `build/V114/<mạng>/`. Asset lấy từ `Desktop\Phần mềm\Ảnh bìa truyện RC\<slug>\` (bỏ qua tinified.zip).
+- Chương 1 gốc có cảnh quan hệ tả chi tiết -> build từ `src/assets/csv/...clipboard-V114-safe.csv`: giữ cảnh nhưng viết gợi tả (hôn, hỏi ý, cảm xúc), bỏ tả cơ thể/cởi đồ/tư thế; blurb bỏ "plied with alcohol", "abort"; câu mở đầu "plied me with heather mead" -> "shared their heather mead with me". Sheet gốc vẫn là text cũ.
+- Thêm `coverFocus` "50% 0%" để Type A/B/C thấy đủ mặt 4 nhân vật.
