@@ -8,7 +8,7 @@ import {
 } from "framer-motion";
 import "../styles/animations.css";
 import { CONFIGS } from "../data/configs";
-import { useEffect, useState } from "react";
+import { useEffect, useRef, useState } from "react";
 import clsx from "clsx";
 import styles from "./DefaultView.module.scss";
 import { RichText } from "./RichText";
@@ -40,7 +40,8 @@ export function DefaultView({
   onCallToAction,
   autoScroll = false,
 }: DefaultViewProps) {
-  useAutoScroll(autoScroll);
+  const contentRef = useRef<HTMLDivElement>(null);
+  useAutoScroll(autoScroll, contentRef);
   // <-- 2. GỌI HOOK: Lấy toàn bộ dữ liệu chapters, refs, sự kiện CTA và debug tool
   const { chapters, chapterRefs, handleCallToAction, handleUserInteraction, debug } = useStoryTracker(story, onCallToAction);
 
@@ -221,6 +222,7 @@ export function DefaultView({
       {/* ===== Chapter Content ===== */}
       {/* LƯU Ý: Ở đây không cần onClick hay onTouchEnd nữa vì Hook đã lắng nghe sự kiện Click/Touch toàn diện trên Document */}
       <motion.div 
+        ref={contentRef}
         className={`mx-auto max-w-3xl px-6 pb-40 z-10 pt-10 ${CONFIGS.Layout.fullCorverBook.isUse ? "relative text-white" : ""}`}
         onTouchEnd={handleUserInteraction} // <-- BẮT SỰ KIỆN CHẠM TOÀN BỘ KHU VỰC NỘI DUNG
         >
