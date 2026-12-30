@@ -23,11 +23,14 @@ import { ChristmasCtaButton } from "./ChristmasCtaButton";
 import { seasonalEffectFor } from "../data/seasonalEffects";
 
 import { coverFocusFor } from "../data/coverFocus";
+import { useAutoScroll } from "./useAutoScroll";
 interface DefaultViewProps {
   data: AppData;
   story: Story;
   onBack: () => void;
   onCallToAction: () => void;
+  /** Type M: slowly auto-scroll while the reader is idle. */
+  autoScroll?: boolean;
 }
 
 export function DefaultView({
@@ -35,7 +38,9 @@ export function DefaultView({
   story,
   onBack,
   onCallToAction,
+  autoScroll = false,
 }: DefaultViewProps) {
+  useAutoScroll(autoScroll);
   // <-- 2. GỌI HOOK: Lấy toàn bộ dữ liệu chapters, refs, sự kiện CTA và debug tool
   const { chapters, chapterRefs, handleCallToAction, handleUserInteraction, debug } = useStoryTracker(story, onCallToAction);
 

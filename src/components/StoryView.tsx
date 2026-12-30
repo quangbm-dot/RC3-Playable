@@ -14,7 +14,6 @@ import { LightHView } from "./LightHView";
 import { WhisperView } from "./WhisperView";
 import { SearchCardView } from "./SearchCardView";
 import { HeaderBannerView } from "./HeaderBannerView";
-import { BrandHeadView } from "./BrandHeadView";
 import { AppBarView } from "./AppBarView";
 import { BlurHeadView } from "./BlurHeadView";
 
@@ -72,7 +71,8 @@ export function StoryView({
     return <HeaderBannerView data={data} story={story} onBack={onBack} onCallToAction={onCallToAction} />;
   }
   if (type === "M") {
-    return <BrandHeadView data={data} story={story} onBack={onBack} onCallToAction={onCallToAction} />;
+    // Type M = Type A (dark DefaultView) + slow auto-scroll while the reader is idle. (BrandHeadView retired.)
+    return <DefaultView data={data} story={story} onBack={onBack} onCallToAction={onCallToAction} autoScroll />;
   }
   if (type === "O") {
     return <BlurHeadView data={data} story={story} onBack={onBack} onCallToAction={onCallToAction} />;

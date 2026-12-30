@@ -310,3 +310,11 @@ Dev server `npm run dev`, rồi:
 - CSV `...clipboard-V114.csv`: 1 truyện, 14 dòng (A, B, C, D, L, N, O x 5 chapter / Hook 3 chapter) -> 112 file trong `build/V114/<mạng>/`. Asset lấy từ `Desktop\Phần mềm\Ảnh bìa truyện RC\<slug>\` (bỏ qua tinified.zip).
 - Chương 1 gốc có cảnh quan hệ tả chi tiết -> build từ `src/assets/csv/...clipboard-V114-safe.csv`: giữ cảnh nhưng viết gợi tả (hôn, hỏi ý, cảm xúc), bỏ tả cơ thể/cởi đồ/tư thế; blurb bỏ "plied with alcohol", "abort"; câu mở đầu "plied me with heather mead" -> "shared their heather mead with me". Sheet gốc vẫn là text cũ.
 - Thêm `coverFocus` "50% 0%" để Type A/B/C thấy đủ mặt 4 nhân vật.
+
+## 35. V116 - build từ CSV (the-alphas-daughter-he-discarded) + Type M mới
+
+- Branch `RC3-V116` tạo từ `RC3-V115` (đồng nghiệp quangbm, tạo từ V113) và merge thêm `RC3-V114`.
+- CSV `...clipboard-V116.csv`: 16 dòng (A, B, C, D, L, N, O, M x 5 chapter / Hook 3 chapter) -> 128 file trong `build/V116/<mạng>/`. Sheet đánh số trùng: M 5 chapter là `_06_` (trùng N), M Hook là `_14_` (trùng O); tên file vẫn khác nhau nhờ `TypeM`, build giữ nguyên.
+- **Type M định nghĩa lại**: = Type A (DefaultView tối) + tự cuộn chậm (`src/components/useAutoScroll.ts`): bắt đầu sau 2.5s không thao tác, ~28px/s; chạm / lăn chuột / tự cuộn thì dừng, 3s không thao tác thì cuộn tiếp; tới cuối trang thì dừng hẳn. BrandHeadView (Type M cũ, V94/V115) không còn được dùng.
+- Text: build từ `...clipboard-V116-safe.csv` (chương 1 bỏ chi tiết tình dục cảnh bắt gặp ngoại tình, chương 4 "warm run between my thighs" -> "a sharp cramp tear through my belly"). Sheet gốc vẫn là text cũ.
+- Asset lấy từ `src/assets/Cover_RC1/Creative_VuNQ/` (chép sang `src/assets/cover/`, sửa tên `" -text.png"`, `"(1).jpg"`). Cover không chữ, mặt nhân vật không bị cắt -> không cần coverFocus.
