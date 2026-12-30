@@ -20,7 +20,8 @@ export function useAutoScroll(enabled: boolean) {
 
     let raf = 0;
     let lastFrame = 0;
-    let carry = 0; // sub-pixel distance not yet applied (scrollBy rounds to whole pixels)
+    let pos = window.scrollY; // exact (fractional) position we are driving; moving a little every frame keeps it smooth
+    let driving = false; // true while we are the ones moving the page
     let expectedY = window.scrollY;
     let armed = false; // becomes true after the reader's first own scroll
     let resumeAt = Infinity;
@@ -32,7 +33,7 @@ export function useAutoScroll(enabled: boolean) {
       lastActivity = performance.now();
       if (!armed) return;
       resumeAt = Math.max(resumeAt, lastActivity + RESUME_AFTER);
-      carry = 0;
+      driving = false;
     };
     const press = () => {
       touching = true;
@@ -67,15 +68,18 @@ export function useAutoScroll(enabled: boolean) {
       if (!armed || finished || touching || now < resumeAt) return;
       if (atBottom()) {
         finished = true;
+        driving = false;
         return;
       }
-      carry += (SPEED * dt) / 1000;
-      const step = Math.floor(carry);
-      if (step >= 1) {
-        carry -= step;
-        expectedY = window.scrollY + step;
-        window.scrollBy(0, step);
+      if (!driving) {
+        pos = window.scrollY; // pick up from wherever the reader left the page
+        driving = true;
       }
+      // Move by a fraction of a pixel every frame (not 1px every few frames): browsers on high-DPI
+      // screens render fractional scroll offsets, so the text glides instead of ticking.
+      pos += (SPEED * dt) / 1000;
+      expectedY = pos;
+      window.scrollTo({ top: pos, behavior: "instant" as ScrollBehavior });
     };
 
     const opts: AddEventListenerOptions = { passive: true, capture: true };
